@@ -1,4 +1,4 @@
-import CoreGraphics
+import Foundation
 
 enum Padding {
     static let none: CGFloat = 0
