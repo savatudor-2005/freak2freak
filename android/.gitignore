@@ -1,0 +1,22 @@
+# Build
+build/
+
+# Local configuration (sdk path, signing, etc.)
+local.properties
+
+# Gradle generated files
+.gradle/
+
+# IDE — exclude everything, whitelist only shared config
+.idea/
+!.idea/.gitignore
+!.idea/compiler.xml
+!.idea/inspectionProfiles/
+!.idea/inspectionProfiles/**
+*.iml
+
+# OS-specific
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
