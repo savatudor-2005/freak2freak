@@ -16,7 +16,7 @@ struct HomeView: View {
                     .font(.body())
             }
         }
-        .padding(Padding.medium)
+        .padding(Padding.md)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             await viewModel.load()

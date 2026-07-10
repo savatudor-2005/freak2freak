@@ -1,8 +1,22 @@
 import Foundation
 
 enum Padding {
+    /// 0 pts
     static let none: CGFloat = 0
-    static let small: CGFloat = 8
-    static let medium: CGFloat = 16
-    static let large: CGFloat = 24
+    /// 4 pts
+    static let xs: CGFloat = 4
+    /// 8 pts
+    static let sm: CGFloat = 8
+    /// 10 pts
+    static let sm2: CGFloat = 10
+    /// 12 pts
+    static let md: CGFloat = 12
+    /// 16 pts
+    static let lg: CGFloat = 16
+    /// 24 pts
+    static let xl: CGFloat = 24
+    /// 32 pts
+    static let xxl: CGFloat = 32
+    /// 44 pts
+    static let xxxl: CGFloat = 44
 }

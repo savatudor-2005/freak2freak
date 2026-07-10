@@ -12,22 +12,22 @@ struct LoginView: View {
                 Spacer(minLength: topSpacing)
 
                 Image("logo")
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, Padding.xl)
 
                 Text(text)
                     .font(.largeTitle)
                     .foregroundStyle(.textPrimary)
-                    .padding(.horizontal, 32)
-                    .padding(.top, 12)
+                    .padding(.horizontal, Padding.xxl)
+                    .padding(.top, Padding.md)
 
                 Text("Feedback, not evaluations.")
                     .foregroundStyle(.textSecondary)
-                    .padding(.horizontal, 32)
-                    .padding(.top, 10)
+                    .padding(.horizontal, Padding.xxl)
+                    .padding(.top, Padding.sm2)
 
                 Text("From one freak to another.")
                     .foregroundStyle(.textSecondary)
-                    .padding(.horizontal, 32)
+                    .padding(.horizontal, Padding.xxl)
                 
                 Spacer(minLength: .infinity)
             }
