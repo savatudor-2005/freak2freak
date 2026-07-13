@@ -14,7 +14,7 @@ struct SplashView: View {
                     .cornerRadius(20)
                 
                 Text("freak2freak")
-                    .padding(.top, 20)
+                    .padding(.top, Padding.xl)
                     .font(.system(size: 32))
                     .foregroundColor(Color.textPrimary)
                     .multilineTextAlignment(.center)
@@ -23,7 +23,7 @@ struct SplashView: View {
                     Text("Feedback, not evaluations.")
                     Text("From one freak to another.")
                 }
-                .padding(.top, 12)
+                .padding(.top, Padding.md)
                 .font(.system(size: 16))
                 .foregroundColor(Color.textSecondary)
                 .multilineTextAlignment(.center)
