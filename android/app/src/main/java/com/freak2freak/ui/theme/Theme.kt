@@ -5,7 +5,20 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 
-private val FreakColorScheme = darkColorScheme()
+private val FreakColorScheme = darkColorScheme(
+    primary = accentDefault,
+    onPrimary = textPrimary,
+    background = bgBase,
+    onBackground = textPrimary,
+    surface = bgSurface,
+    onSurface = textPrimary,
+    surfaceVariant = bgSurface,
+    onSurfaceVariant = textSecondary,
+    error = destructive,
+    onError = textPrimary,
+    outline = textMuted,
+    scrim = scrim
+)
 
 @Composable
 fun FreakTheme(content: @Composable () -> Unit) {
