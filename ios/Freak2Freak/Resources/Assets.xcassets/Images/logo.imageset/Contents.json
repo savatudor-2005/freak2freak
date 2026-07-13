@@ -1,7 +1,6 @@
 {
   "images" : [
     {
-<<<<<<< HEAD
       "filename" : "logo.png",
       "idiom" : "universal",
       "scale" : "1x"
@@ -13,10 +12,6 @@
     {
       "idiom" : "universal",
       "scale" : "3x"
-=======
-      "filename" : "logo.pdf",
-      "idiom" : "universal"
->>>>>>> 85d7327 (Create Splash)
     }
   ],
   "info" : {
