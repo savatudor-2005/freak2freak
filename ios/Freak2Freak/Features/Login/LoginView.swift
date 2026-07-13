@@ -1,13 +1,18 @@
 import SwiftUI
 
 struct LoginView: View {
+    @State private var email: String = ""
+    @State private var password: String = ""
+    @State private var isSecure = true
+    
     let text: String = "freak\n2freak"
     let topSpacing: CGFloat = 180
-    
+    let textAreaMaxWidth: CGFloat = 326
+
     var body: some View {
-        ZStack {
+        ZStack(alignment: .center) {
             Color.bgBase
-            
+
             VStack(alignment: .leading) {
                 Spacer(minLength: topSpacing)
 
@@ -28,13 +33,39 @@ struct LoginView: View {
                 Text("From one freak to another.")
                     .foregroundStyle(.textSecondary)
                     .padding(.horizontal, Padding.xxl)
-                
+
                 Spacer(minLength: .infinity)
+
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+
+            VStack {
+                Spacer()
+
+                TextField(
+                    "",
+                    text: $email,
+                    prompt: Text("Enter your email")
+                        .foregroundColor(.textMuted)
+                )
+                .frame(maxWidth: textAreaMaxWidth)
+                .padding(.vertical, Padding.lg2)
+                .padding(.leading, Padding.lg2)
+                .foregroundColor(.white)
+                .foregroundStyle(Color.textPrimary)
+                .background(
+                    RoundedRectangle(cornerRadius: Radius.card)
+                        .fill(Color.bgSurface)
+                )
+
+                CustomSecureField()
+
+            }
+            .padding(.bottom, Padding.lg2)
         }
         .ignoresSafeArea()
     }
+
 }
 
 #Preview {
