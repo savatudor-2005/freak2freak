@@ -19,6 +19,7 @@
 		78F447431D41459E95269F4B /* GreetingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29E401EF12F7E02581DBFCC7 /* GreetingModel.swift */; };
 		835F0911158B45E028818581 /* GreetingDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B8D7CBC227C34C76929FB7A /* GreetingDecodingTests.swift */; };
 		954D21910BDFB357100F9724 /* Padding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DABBC7E5D805F3B9116F5A5 /* Padding.swift */; };
+		A1BCC4C13000E25600FFE131 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BCC4C03000E25600FFE131 /* SplashView.swift */; };
 		EB4B2A3EFE827B2211597B87 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70280773EB40796D5BBFCAC9 /* Typography.swift */; };
 /* End PBXBuildFile section */
 
@@ -42,6 +43,7 @@
 		87D1F151250A9FF7B6372D46 /* Freak2FreakTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Freak2FreakTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		89A00DF38EAAFC0E52E87333 /* HomeRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRepository.swift; sourceTree = "<group>"; };
 		9B8D7CBC227C34C76929FB7A /* GreetingDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingDecodingTests.swift; sourceTree = "<group>"; };
+		A1BCC4C03000E25600FFE131 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		B7FF0C1DEE63C59E34F8822D /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
 		BE1CD5EAD37EE7672BF0382E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		D9D17B574B9C48AA951289B7 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
@@ -148,11 +150,20 @@
 			path = DesignSystem;
 			sourceTree = "<group>";
 		};
+		A1BCC4BF3000E20700FFE131 /* Splash */ = {
+			isa = PBXGroup;
+			children = (
+				A1BCC4C03000E25600FFE131 /* SplashView.swift */,
+			);
+			path = Splash;
+			sourceTree = "<group>";
+		};
 		B7F8735A54CE2AE6B7B9D54B /* Features */ = {
 			isa = PBXGroup;
 			children = (
-				97508B8B3000E17B00609FD0 /* Login */,
 				1FBC008C063A24B3458A977E /* Home */,
+				A1BCC4BF3000E20700FFE131 /* Splash */,
+				97508B8B3000E17B00609FD0 /* Login */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -280,6 +291,7 @@
 				144CDD0CB25F6523E59467F6 /* Router.swift in Sources */,
 				954D21910BDFB357100F9724 /* Padding.swift in Sources */,
 				EB4B2A3EFE827B2211597B87 /* Typography.swift in Sources */,
+				A1BCC4C13000E25600FFE131 /* SplashView.swift in Sources */,
 				3AA6B3F864A61AB561025EC5 /* NetworkService.swift in Sources */,
 				63438A21D3F726C2B606658E /* NetworkError.swift in Sources */,
 				78F447431D41459E95269F4B /* GreetingModel.swift in Sources */,
