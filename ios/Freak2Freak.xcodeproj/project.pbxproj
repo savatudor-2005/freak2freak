@@ -20,8 +20,8 @@
 		835F0911158B45E028818581 /* GreetingDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B8D7CBC227C34C76929FB7A /* GreetingDecodingTests.swift */; };
 		954D21910BDFB357100F9724 /* Padding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DABBC7E5D805F3B9116F5A5 /* Padding.swift */; };
 		A11307593004D580006FD673 /* HeaderHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11307583004D580006FD673 /* HeaderHomeView.swift */; };
-		A1BCC4C13000E25600FFE131 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BCC4C03000E25600FFE131 /* SplashView.swift */; };
 		97AC27633004D405009328F9 /* Radius.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97AC27623004D405009328F9 /* Radius.swift */; };
+		A1BCC4C13000E25600FFE131 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BCC4C03000E25600FFE131 /* SplashView.swift */; };
 		EB4B2A3EFE827B2211597B87 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70280773EB40796D5BBFCAC9 /* Typography.swift */; };
 /* End PBXBuildFile section */
 
@@ -58,6 +58,7 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		97508B8B3000E17B00609FD0 /* Login */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Login; sourceTree = "<group>"; };
+		97662C2730050F7F00280FFC /* Components */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Components; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -111,6 +112,7 @@
 		1FBC008C063A24B3458A977E /* Home */ = {
 			isa = PBXGroup;
 			children = (
+				97662C2730050F7F00280FFC /* Components */,
 				DBA4FA07034B8666374FEEE9 /* HomeView.swift */,
 				D9D17B574B9C48AA951289B7 /* HomeViewModel.swift */,
 				89A00DF38EAAFC0E52E87333 /* HomeRepository.swift */,
@@ -217,6 +219,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				97508B8B3000E17B00609FD0 /* Login */,
+				97662C2730050F7F00280FFC /* Components */,
 			);
 			name = Freak2Freak;
 			productName = Freak2Freak;
