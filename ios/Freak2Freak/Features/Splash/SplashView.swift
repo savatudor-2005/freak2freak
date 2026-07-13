@@ -1,16 +1,9 @@
-//
-//  SplashView.swift
-//  Freak2Freak
-//
-//  Created by freak on 10.07.2026.
-//
 
 import SwiftUI
 
 struct SplashView: View {
     var body: some View {
         ZStack {
-            // Fundalul negru
             Color.bgBase
                 .ignoresSafeArea()
             VStack {
