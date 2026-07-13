@@ -5,6 +5,8 @@ enum Padding {
     static let none: CGFloat = 0
     /// 4 pts
     static let xs: CGFloat = 4
+    /// 6 pts
+    static let xs2: CGFloat = 6
     /// 8 pts
     static let sm: CGFloat = 8
     /// 10 pts
