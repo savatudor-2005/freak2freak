@@ -4,10 +4,11 @@ struct LoginView: View {
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var isSecure = true
-    
+
     let text: String = "freak\n2freak"
     let topSpacing: CGFloat = 180
     let textAreaMaxWidth: CGFloat = 326
+    let logInButtonPadding: CGFloat = 56
 
     var body: some View {
         ZStack(alignment: .center) {
@@ -59,9 +60,27 @@ struct LoginView: View {
                 )
 
                 CustomSecureField()
-
+                    .padding(.top, Padding.md)
+                
+                Button(action: {
+                     //Future implementation
+                }) {
+                    Text("Log In")
+                    Image(systemName: "arrow.right")
+                        .padding(.leading, Padding.sm)
+                }
+                .foregroundColor(.white)
+                .frame(maxWidth: textAreaMaxWidth)
+                .padding(.vertical, Padding.lg2)
+                .padding(.leading, Padding.lg2)
+                .background(
+                    RoundedRectangle(cornerRadius: Radius.card)
+                        .fill(Color.accentDefault)
+                )
+                .font(.body).fontWeight(.bold)
+                .padding(.top, Padding.lg)
             }
-            .padding(.bottom, Padding.lg2)
+            .padding(.bottom, logInButtonPadding)
         }
         .ignoresSafeArea()
     }
