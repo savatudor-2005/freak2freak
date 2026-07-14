@@ -21,7 +21,6 @@ struct FeedbackCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: Radius.card))
             
             VStack(alignment: .leading, spacing: 12) {
-               
                     HStack() {
                         Text(userInitials)
                             .font(.system(size: 12))
@@ -38,12 +37,13 @@ struct FeedbackCard: View {
                                 .fontWeight(.semibold)
                                 .foregroundColor(Color.textPrimary)
                                 .padding(.top, Padding.lg)
+                            
                             Text(timeAgo)
                                 .font(.system(size: 12))
                                 .foregroundColor(Color.textMuted)
                         }
                         .padding(.leading, Padding.md)
-                        
+
                         Spacer()
                         
                         Text(badgeText)
@@ -64,25 +64,30 @@ struct FeedbackCard: View {
                         .lineSpacing(2)
                         .padding(.trailing, Padding.xxxl)
                         .lineLimit(2)
+
                 if message.count > 85 {
                     HStack {
-                        
                         Spacer()
+                        
                         Button(action: {
                             isExpanded = true
                         }) {
-                            Text("Read more")
-                                .font(.system(size: 13))
-                                .fontWeight(.medium)
-                                .foregroundColor(Color.accentDefault)
-                                .padding(.trailing, Padding.xxxl)
-                                .padding(.bottom, Padding.sm2)
+                            readMore
                         }
                     }
                 }
             }
             .padding(.leading, Padding.xxxl)
         }
+    }
+    
+    private var readMore: some View {
+        Text("Read more")
+            .font(.system(size: 13))
+            .fontWeight(.medium)
+            .foregroundColor(Color.accentDefault)
+            .padding(.trailing, Padding.xxxl)
+            .padding(.bottom, Padding.sm2)
     }
 }
 
