@@ -21,49 +21,17 @@ struct FeedbackCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: Radius.card))
             
             VStack(alignment: .leading, spacing: 12) {
-                    HStack() {
-                        Text(userInitials)
-                            .font(.system(size: 12))
-                            .fontWeight(.bold)
-                            .foregroundColor(Color.bgBase)
-                            .frame(width: frameSize, height: frameSize)
-                            .background(Color.avatar1)
-                            .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
-                            .padding(.top, Padding.lg)
+                HStack() {
+                    iconUserInitials
                             
-                        VStack(alignment: .leading, spacing: Padding.xs) {
-                            Text(userName)
-                                .font(.system(size: 15))
-                                .fontWeight(.semibold)
-                                .foregroundColor(Color.textPrimary)
-                                .padding(.top, Padding.lg)
-                            
-                            Text(timeAgo)
-                                .font(.system(size: 12))
-                                .foregroundColor(Color.textMuted)
-                        }
-                        .padding(.leading, Padding.md)
+                    authorDetailsStack
 
-                        Spacer()
+                    Spacer()
                         
-                        Text(badgeText)
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundColor(badgeText == "KUDOS" ? .textPrimary : .textSecondary)
-                            .padding(.horizontal, Padding.md)
-                            .padding(.vertical, Padding.xs2)
-                            .background(badgeText == "KUDOS" ? Color.accentDefault : Color.bgSurface)
-                            .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
-                            .multilineTextAlignment(.center)
-                            .padding(.trailing, Padding.xxxl)
-                            .padding(.top, Padding.lg2)
-                    }
+                    feedbackBadge
+                }
                 
-                Text(message)
-                        .font(.system(size: 14))
-                        .foregroundColor(Color.textSecondary)
-                        .lineSpacing(2)
-                        .padding(.trailing, Padding.xxxl)
-                        .lineLimit(2)
+                messageBody
 
                 if message.count > 85 {
                     HStack {
@@ -88,6 +56,54 @@ struct FeedbackCard: View {
             .foregroundColor(Color.accentDefault)
             .padding(.trailing, Padding.xxxl)
             .padding(.bottom, Padding.sm2)
+    }
+    
+    private var iconUserInitials: some View {
+        Text(userInitials)
+            .font(.system(size: 12))
+            .fontWeight(.bold)
+            .foregroundColor(Color.bgBase)
+            .frame(width: frameSize, height: frameSize)
+            .background(Color.avatar1)
+            .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
+            .padding(.top, Padding.lg)
+    }
+    
+    private var authorDetailsStack: some View {
+        VStack(alignment: .leading, spacing: Padding.xs) {
+            Text(userName)
+                .font(.system(size: 15))
+                .fontWeight(.semibold)
+                .foregroundColor(Color.textPrimary)
+                .padding(.top, Padding.lg)
+            
+            Text(timeAgo)
+                .font(.system(size: 12))
+                .foregroundColor(Color.textMuted)
+        }
+        .padding(.leading, Padding.md)
+    }
+    
+    private var feedbackBadge: some View {
+        Text(badgeText)
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundColor(badgeText == "KUDOS" ? .textPrimary : .textSecondary)
+            .padding(.horizontal, Padding.md)
+            .padding(.vertical, Padding.xs2)
+            .background(badgeText == "KUDOS" ? Color.accentDefault : Color.bgSurface)
+            .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
+            .multilineTextAlignment(.center)
+            .padding(.trailing, Padding.xxxl)
+            .padding(.top, Padding.lg2)
+    }
+    
+    private var messageBody: some View {
+        Text(message)
+                .font(.system(size: 14))
+                .foregroundColor(Color.textSecondary)
+                .lineSpacing(2)
+                .padding(.trailing, Padding.xxxl)
+                .lineLimit(2)
     }
 }
 
