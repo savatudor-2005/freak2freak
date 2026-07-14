@@ -7,18 +7,22 @@ struct FeedbackCard: View {
     let message: String
     let badgeText: String
     let frameSize: CGFloat = 36
+    let padding: CGFloat = 28
     
     @State private var isExpanded = false
     
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: Radius.card)
-                .foregroundStyle(.accent)
-                .frame(maxWidth: .infinity, maxHeight: 120)
+                .foregroundStyle(.bgSurface)
+                .frame(maxWidth: .infinity, maxHeight: 140)
+                .padding(.trailing, padding)
+                .padding(.leading, padding)
+                .clipShape(RoundedRectangle(cornerRadius: Radius.card))
             
             VStack(alignment: .leading, spacing: 12) {
                
-                    HStack(alignment: .top, spacing: Padding.md) {
+                    HStack() {
                         Text(userInitials)
                             .font(.system(size: 12))
                             .fontWeight(.bold)
@@ -26,12 +30,14 @@ struct FeedbackCard: View {
                             .frame(width: frameSize, height: frameSize)
                             .background(Color.avatar1)
                             .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
+                            .padding(.top, Padding.lg)
                             
                         VStack(alignment: .leading, spacing: Padding.xs) {
                             Text(userName)
                                 .font(.system(size: 15))
                                 .fontWeight(.semibold)
                                 .foregroundColor(Color.textPrimary)
+                                .padding(.top, Padding.lg)
                             Text(timeAgo)
                                 .font(.system(size: 12))
                                 .foregroundColor(Color.textMuted)
@@ -49,17 +55,33 @@ struct FeedbackCard: View {
                             .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
                             .multilineTextAlignment(.center)
                             .padding(.trailing, Padding.xxxl)
+                            .padding(.top, Padding.lg2)
                     }
-                Text(isExpanded || message.count <= 89 ? message : ("\(message.prefix(89))"))
+                
+                Text(message)
                         .font(.system(size: 14))
                         .foregroundColor(Color.textSecondary)
-                        .lineSpacing(4)
+                        .lineSpacing(2)
                         .padding(.trailing, Padding.xxxl)
-                
-                    
+                        .lineLimit(2)
+                if message.count > 85 {
+                    HStack {
+                        
+                        Spacer()
+                        Button(action: {
+                            isExpanded = true
+                        }) {
+                            Text("Read more")
+                                .font(.system(size: 13))
+                                .fontWeight(.medium)
+                                .foregroundColor(Color.accentDefault)
+                                .padding(.trailing, Padding.xxxl)
+                                .padding(.bottom, Padding.sm2)
+                        }
+                    }
+                }
             }
             .padding(.leading, Padding.xxxl)
-            
         }
     }
 }
