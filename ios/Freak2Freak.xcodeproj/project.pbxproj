@@ -19,6 +19,11 @@
 		78F447431D41459E95269F4B /* GreetingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29E401EF12F7E02581DBFCC7 /* GreetingModel.swift */; };
 		835F0911158B45E028818581 /* GreetingDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B8D7CBC227C34C76929FB7A /* GreetingDecodingTests.swift */; };
 		954D21910BDFB357100F9724 /* Padding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DABBC7E5D805F3B9116F5A5 /* Padding.swift */; };
+		975E742F30066A6900331704 /* Inter18pt-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 975E742B30066A6900331704 /* Inter18pt-Medium.ttf */; };
+		975E743030066A6900331704 /* Inter18pt-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 975E742C30066A6900331704 /* Inter18pt-Regular.ttf */; };
+		975E743130066A6900331704 /* Inter18pt-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 975E742D30066A6900331704 /* Inter18pt-SemiBold.ttf */; };
+		975E743230066A6900331704 /* SpaceGrotesk-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 975E742E30066A6900331704 /* SpaceGrotesk-Bold.ttf */; };
+		975E743E30066B4B00331704 /* Font+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 975E743D30066B4B00331704 /* Font+Extension.swift */; };
 		97AC27633004D405009328F9 /* Radius.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97AC27623004D405009328F9 /* Radius.swift */; };
 		A11307593004D580006FD673 /* HeaderHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11307583004D580006FD673 /* HeaderHomeView.swift */; };
 		A1BCC4C13000E25600FFE131 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BCC4C03000E25600FFE131 /* SplashView.swift */; };
@@ -45,6 +50,11 @@
 		70280773EB40796D5BBFCAC9 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
 		87D1F151250A9FF7B6372D46 /* Freak2FreakTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Freak2FreakTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		89A00DF38EAAFC0E52E87333 /* HomeRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRepository.swift; sourceTree = "<group>"; };
+		975E742B30066A6900331704 /* Inter18pt-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter18pt-Medium.ttf"; sourceTree = "<group>"; };
+		975E742C30066A6900331704 /* Inter18pt-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter18pt-Regular.ttf"; sourceTree = "<group>"; };
+		975E742D30066A6900331704 /* Inter18pt-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter18pt-SemiBold.ttf"; sourceTree = "<group>"; };
+		975E742E30066A6900331704 /* SpaceGrotesk-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Bold.ttf"; sourceTree = "<group>"; };
+		975E743D30066B4B00331704 /* Font+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Font+Extension.swift"; sourceTree = "<group>"; };
 		97AC27623004D405009328F9 /* Radius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Radius.swift; sourceTree = "<group>"; };
 		9B8D7CBC227C34C76929FB7A /* GreetingDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingDecodingTests.swift; sourceTree = "<group>"; };
 		A11307583004D580006FD673 /* HeaderHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderHomeView.swift; sourceTree = "<group>"; };
@@ -154,11 +164,24 @@
 		963E4BF6B41052EB0FA620F3 /* DesignSystem */ = {
 			isa = PBXGroup;
 			children = (
+				975E743C30066B1800331704 /* Fonts */,
 				6DABBC7E5D805F3B9116F5A5 /* Padding.swift */,
-				70280773EB40796D5BBFCAC9 /* Typography.swift */,
 				97AC27623004D405009328F9 /* Radius.swift */,
+				70280773EB40796D5BBFCAC9 /* Typography.swift */,
 			);
 			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		975E743C30066B1800331704 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				975E743D30066B4B00331704 /* Font+Extension.swift */,
+				975E742B30066A6900331704 /* Inter18pt-Medium.ttf */,
+				975E742C30066A6900331704 /* Inter18pt-Regular.ttf */,
+				975E742D30066A6900331704 /* Inter18pt-SemiBold.ttf */,
+				975E742E30066A6900331704 /* SpaceGrotesk-Bold.ttf */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		A1BCC4BF3000E20700FFE131 /* Splash */ = {
@@ -272,6 +295,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				975E742F30066A6900331704 /* Inter18pt-Medium.ttf in Resources */,
+				975E743030066A6900331704 /* Inter18pt-Regular.ttf in Resources */,
+				975E743130066A6900331704 /* Inter18pt-SemiBold.ttf in Resources */,
+				975E743230066A6900331704 /* SpaceGrotesk-Bold.ttf in Resources */,
 				1029A0BE8FBD5986A9935B4D /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -304,6 +331,7 @@
 				144CDD0CB25F6523E59467F6 /* Router.swift in Sources */,
 				954D21910BDFB357100F9724 /* Padding.swift in Sources */,
 				EB4B2A3EFE827B2211597B87 /* Typography.swift in Sources */,
+				975E743E30066B4B00331704 /* Font+Extension.swift in Sources */,
 				A1BCC4C13000E25600FFE131 /* SplashView.swift in Sources */,
 				3AA6B3F864A61AB561025EC5 /* NetworkService.swift in Sources */,
 				63438A21D3F726C2B606658E /* NetworkError.swift in Sources */,
