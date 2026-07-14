@@ -21,8 +21,6 @@
 		954D21910BDFB357100F9724 /* Padding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DABBC7E5D805F3B9116F5A5 /* Padding.swift */; };
 		97AC27633004D405009328F9 /* Radius.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97AC27623004D405009328F9 /* Radius.swift */; };
 		A11307593004D580006FD673 /* HeaderHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11307583004D580006FD673 /* HeaderHomeView.swift */; };
-		97AC27633004D405009328F9 /* Radius.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97AC27623004D405009328F9 /* Radius.swift */; };
-		A1BCC4C13000E25600FFE131 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BCC4C03000E25600FFE131 /* SplashView.swift */; };
 		A1BCC4C13000E25600FFE131 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BCC4C03000E25600FFE131 /* SplashView.swift */; };
 		A1FAEDEC3004FCFC0094835B /* FeedbackCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FAEDEB3004FCFC0094835B /* FeedbackCard.swift */; };
 		EB4B2A3EFE827B2211597B87 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70280773EB40796D5BBFCAC9 /* Typography.swift */; };
