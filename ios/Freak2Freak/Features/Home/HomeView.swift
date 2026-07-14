@@ -9,8 +9,7 @@ struct HomeView: View {
                 ProgressView()
             } else if let greeting = viewModel.greeting {
                 Text(greeting)
-                    .font(.title())
-                    .foregroundStyle(Color.brandPrimary)
+                    .font(.inter(.medium, size: 40))              
             } else if let error = viewModel.error {
                 Text(error.localizedDescription)
                     .font(.body())
