@@ -1,18 +1,346 @@
 package com.freak2freak.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
+import androidx.compose.material3.SecondaryScrollableTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import com.freak2freak.data.fake.mockGivenFeedback
+import com.freak2freak.data.fake.mockReceivedFeedback
+import com.freak2freak.data.fake.mockUser
+import com.freak2freak.domain.model.Feedback
+import com.freak2freak.domain.model.User
+import com.freak2freak.ui.components.Avatar
+import com.freak2freak.ui.components.CategoryTag
+import com.freak2freak.ui.components.FeedbackDetailsContent
+import com.freak2freak.ui.theme.FreakTheme
+import com.freak2freak.ui.theme.accentDefault
+import com.freak2freak.ui.theme.bgSurface
+import com.freak2freak.ui.theme.cardShape
+import com.freak2freak.ui.theme.pillShape
+import com.freak2freak.ui.theme.scrim
+import com.freak2freak.ui.theme.sheetShape
+import com.freak2freak.ui.theme.spaceLg
+import com.freak2freak.ui.theme.spaceMd
+import com.freak2freak.ui.theme.spaceSm
+import com.freak2freak.ui.theme.spaceXl
+import com.freak2freak.ui.theme.spaceXs
+import com.freak2freak.ui.theme.textMuted
+import com.freak2freak.ui.theme.textPrimary
+import com.freak2freak.ui.theme.textSecondary
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen(
+    onNavigateToProfile: () -> Unit = {}
+) {
+    val currentUser = mockUser
+    val receivedFeedback = mockReceivedFeedback
+    val givenFeedback = mockGivenFeedback
+
+    var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedFeedback by remember { mutableStateOf<Feedback?>(null) }
+    val tabs = listOf("Received", "Given")
+
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = spaceXl),
+        ) {
+            Spacer(modifier = Modifier.height(spaceXl))
+
+            // Top Section: date + greeting + avatar
+            TopSection(
+                user = currentUser,
+                onNavigateToProfile = onNavigateToProfile
+            )
+
+            Spacer(modifier = Modifier.height(spaceXl))
+
+            // Tab Row
+            FeedbackTabRow(
+                tabs = tabs,
+                selectedIndex = selectedTab,
+                onTabSelected = { selectedTab = it },
+            )
+
+            Spacer(modifier = Modifier.height(spaceLg))
+
+            // Feedback List
+            val items = if (selectedTab == 0) receivedFeedback else givenFeedback
+
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(spaceMd),
+            ) {
+                items(items, key = { it.id }) { feedback ->
+                    FeedbackCard(
+                        feedback = feedback,
+                        onCardClick = { selectedFeedback = feedback },
+                        onNavigateToProfile = onNavigateToProfile,
+                    )
+                }
+            }
+        }
+
+        // Feedback Details Bottom Sheet
+        selectedFeedback?.let { feedback ->
+            val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+            ModalBottomSheet(
+                onDismissRequest = { selectedFeedback = null },
+                sheetState = sheetState,
+                containerColor = bgSurface,
+                scrimColor = scrim,
+                shape = sheetShape,
+                dragHandle = null,
+            ) {
+                Spacer(modifier = Modifier.height(spaceLg))
+
+                // Drag handle
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .width(32.dp)
+                        .height(4.dp)
+                        .background(
+                            color = textMuted.copy(alpha = 0.4f),
+                            shape = pillShape,
+                        ),
+                )
+
+                Spacer(modifier = Modifier.height(spaceLg))
+
+                FeedbackDetailsContent(
+                    feedback = feedback,
+                    isReceivedTab = selectedTab == 0,
+                    onNavigateToProfile = onNavigateToProfile,
+                )
+            }
+        }
+    }
+}
 
 @Composable
-fun HomeScreen(){
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ){
-        Text(text = "HOME SCREEN")
+private fun TopSection(
+    user: User,
+    onNavigateToProfile: () -> Unit = {}
+) {
+    val currentDate = remember {
+        SimpleDateFormat("EEEE, MMM d", Locale.getDefault()).format(Date())
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Top,
+    ) {
+        Column {
+            Text(
+                text = currentDate,
+                style = FreakTheme.textStyles.bodyMedium,
+                color = textSecondary,
+            )
+            Spacer(modifier = Modifier.height(spaceXs))
+            Text(
+                text = "Hey ${user.fullName.split(" ").first()}",
+                style = FreakTheme.textStyles.headingLarge,
+                color = textPrimary,
+            )
+        }
+
+        Avatar(
+            initials = user.initials,
+            avatarColor = user.avatarColor,
+            size = 44.dp,
+            onClick = onNavigateToProfile,
+        )
+    }
+}
+
+// Tab Row
+
+@Composable
+private fun FeedbackTabRow(
+    tabs: List<String>,
+    selectedIndex: Int,
+    onTabSelected: (Int) -> Unit,
+) {
+    SecondaryScrollableTabRow(
+        selectedTabIndex = selectedIndex,
+        containerColor = Color.Transparent,
+        contentColor = textPrimary,
+        edgePadding = 0.dp,
+        indicator = {
+            TabRowDefaults.SecondaryIndicator(
+                modifier = Modifier.tabIndicatorOffset(selectedIndex),
+                color = accentDefault,
+            )
+        },
+        divider = {
+            HorizontalDivider(color = textMuted.copy(alpha = 0.3f), thickness = 1.dp)
+        },
+    ) {
+        tabs.forEachIndexed { index, title ->
+            Tab(
+                selected = selectedIndex == index,
+                onClick = { onTabSelected(index) }
+            ) {
+                Text(
+                    text = title,
+                    style = FreakTheme.textStyles.labelSemibold,
+                    color = if (selectedIndex == index) textPrimary else textMuted,
+                    modifier = Modifier.padding(horizontal = spaceLg, vertical = 14.dp)
+                )
+            }
+        }
+    }
+}
+
+// Feedback Card
+
+@Composable
+private fun FeedbackCard(
+    feedback: Feedback,
+    onCardClick: () -> Unit = {},
+    onNavigateToProfile: () -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
+    val expandedMaxLines = 4
+    var isExpanded by remember { mutableStateOf(false) }
+    var hasOverflow by remember { mutableStateOf(false) }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(bgSurface, cardShape)
+            .clickable { onCardClick() }
+            .padding(spaceLg),
+    ) {
+        // Header row: avatar + name/time + category tag
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Avatar(
+                initials = feedback.author.initials,
+                avatarColor = feedback.author.avatarColor,
+                size = 40.dp,
+                onClick = onNavigateToProfile,
+            )
+
+            Spacer(modifier = Modifier.width(spaceMd))
+
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spaceXs)) {
+                Text(
+                    text = feedback.author.fullName.split(" ").first(),
+                    style = FreakTheme.textStyles.labelSemibold,
+                    color = textPrimary,
+                )
+                Text(
+                    text = feedback.createdAt,
+                    style = FreakTheme.textStyles.bodyMedium,
+                    color = textSecondary,
+                )
+            }
+
+            CategoryTag(type = feedback.type)
+        }
+
+        Spacer(modifier = Modifier.height(spaceMd))
+
+        // Message preview
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Box(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = feedback.message,
+                    style = FreakTheme.textStyles.bodyLarge,
+                    color = textSecondary,
+                    maxLines = if (isExpanded) expandedMaxLines else 2,
+                    overflow = if (isExpanded) TextOverflow.Ellipsis else TextOverflow.Clip,
+                    onTextLayout = { result ->
+                        // Only update overflow when in collapsed state to avoid it being
+                        // reset to false once the text is expanded.
+                        if (!isExpanded) hasOverflow = result.hasVisualOverflow
+                    },
+                )
+
+                if (hasOverflow && !isExpanded) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .height(32.dp)
+                            .background(
+                                Brush.verticalGradient(
+                                    colors = listOf(
+                                        Color.Transparent,
+                                        bgSurface
+                                    )
+                                )
+                            )
+                    )
+                }
+            }
+
+            if (hasOverflow || isExpanded) {
+                Spacer(modifier = Modifier.height(spaceSm))
+
+                Text(
+                    text = if (isExpanded) "Show less" else "Read more",
+                    style = FreakTheme.textStyles.labelSemibold,
+                    color = accentDefault,
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .clickable { isExpanded = !isExpanded },
+                )
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFF1A1B17)
+@Composable
+fun HomeScreenPreview() {
+    FreakTheme {
+        HomeScreen()
     }
 }

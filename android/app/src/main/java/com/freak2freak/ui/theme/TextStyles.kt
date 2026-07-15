@@ -3,7 +3,10 @@ package com.freak2freak.ui.theme
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+val AvatarDefaultSize = 40.dp
 
 data class FreakTextStyles(
     val headingLarge: TextStyle = TextStyle(
@@ -59,6 +62,12 @@ data class FreakTextStyles(
         fontWeight = FontWeight.Bold,
         fontSize = 16.sp,
         lineHeight = 22.sp
+    ),
+    val avatarLabel: TextStyle = TextStyle(
+        fontFamily = Inter,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 15.sp,
+        lineHeight = 15.sp
     ),
 )
 

@@ -111,7 +111,12 @@ fun AppNavigation() {
                    )
                 }
                 composable<Routes.Home> {
-                    HomeScreen()
+                    HomeScreen(
+                        onNavigateToProfile = {
+                            selectedItemIndex = 2
+                            navController.navigate(Routes.Profile)
+                        }
+                    )
                 }
                 composable<Routes.NewFeedback> {
                     NewFeedbackScreen()
