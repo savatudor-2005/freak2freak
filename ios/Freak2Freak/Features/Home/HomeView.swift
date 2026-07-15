@@ -10,6 +10,7 @@ struct HomeView: View {
             } else if let greeting = viewModel.greeting {
                 Text(greeting)
                     .font(.inter(.medium, size: 40))              
+                    .foregroundStyle(Color.accentColor)
             } else if let error = viewModel.error {
                 Text(error.localizedDescription)
                     .font(.body())
