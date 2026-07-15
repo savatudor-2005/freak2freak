@@ -5,15 +5,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +21,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.freak2freak.ui.components.FreakBottomBar
 import com.freak2freak.ui.screens.HomeScreen
 import com.freak2freak.ui.screens.LoginScreen
 import com.freak2freak.ui.screens.NewFeedbackScreen
@@ -46,7 +42,8 @@ fun AppNavigation() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
 
-    val showBottomBar = currentDestination?.hasRoute<Routes.Login>() != true
+    val showBottomBar = currentDestination?.hasRoute<Routes.Login>() != true &&
+            currentDestination?.hasRoute<Routes.FakeSplashScreen>() != true
 
     val items = listOf(
         BottomNavigationItem("Home", Icons.Filled.Home, Icons.Outlined.Home, false),
@@ -64,47 +61,36 @@ fun AppNavigation() {
             bottomBar = {
                 if (showBottomBar) {
                     NavigationBar {
-                        items.forEachIndexed { index, item ->
-                            NavigationBarItem(
-                                selected = selectedItemIndex == index,
-                                onClick = {
-                                    selectedItemIndex = index
-                                    when (selectedItemIndex) {
-                                        0 -> navController.navigate(Routes.Home)
-                                        1 -> navController.navigate(Routes.NewFeedback)
-                                        2 -> navController.navigate(Routes.Profile)
-                                    }
-                                },
-                                label = { Text(text = item.title) },
-                                icon = {
-                                    BadgedBox(
-                                        badge = {
-                                            if (item.badgeCount != null) {
-                                                Badge { Text(text = item.badgeCount.toString()) }
-                                            } else if (item.hasNews) {
-                                                Badge()
-                                            }
-                                        }
-                                    ) {
-                                        Icon(
-                                            imageVector = if (index == selectedItemIndex) {
-                                                item.selectedIcon
-                                            } else item.unselectedIcon,
-                                            contentDescription = item.title
-                                        )
-                                    }
+                        FreakBottomBar(
+                            items = items,
+                            selectedItemIndex = selectedItemIndex,
+                            onItemSelected = { index ->
+                                selectedItemIndex = index
+                                when (index) {
+                                    0 -> navController.navigate(Routes.Home)
+                                    1 -> navController.navigate(Routes.NewFeedback)
+                                    2 -> navController.navigate(Routes.Profile)
                                 }
-                            )
-                        }
+                            }
+                        )
                     }
                 }
             }
         ) { innerPadding ->
             NavHost(
                 navController = navController,
-                startDestination = Routes.Login,
+                startDestination = Routes.FakeSplashScreen,
                 modifier = Modifier.fillMaxSize().padding(innerPadding)
             ) {
+                composable<Routes.FakeSplashScreen>{
+                    SplashScreen(
+                        onNavigateToLogin = {
+                            navController.navigate(Routes.Login) {
+                                popUpTo(Routes.FakeSplashScreen) { inclusive = true }
+                            }
+                        }
+                    )
+                }
                 composable<Routes.Login> {
                    LoginScreen(
                        onLoginClick = { navController.navigate(Routes.Home) }

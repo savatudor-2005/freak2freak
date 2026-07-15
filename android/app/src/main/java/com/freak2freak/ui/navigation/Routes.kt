@@ -11,4 +11,6 @@ sealed class Routes{
     data object Profile
     @Serializable
     data object Login
+    @Serializable
+    data object FakeSplashScreen
 }

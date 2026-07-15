@@ -38,6 +38,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.androidx.compose.material3.lint)
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
     androidTestImplementation(composeBom)
@@ -66,5 +67,7 @@ dependencies {
 
 
     implementation(libs.kotlinx.serialization.json)
+    implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.compose.material:material-icons-extended:1.6.8")
 
 }
