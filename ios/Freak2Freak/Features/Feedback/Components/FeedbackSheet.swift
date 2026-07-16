@@ -2,19 +2,7 @@ import SwiftUI
 
 struct FeedbackSheet: View {
     var body: some View {
-        ZStack {
-            Color.bgSurface
-
-            VStack(alignment: .leading) {
-                Spacer(minLength: Padding.xxl)
-
-                topStack
-
-                Spacer(minLength: .infinity)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .ignoresSafeArea()
+        topStack
     }
     private var topStack: some View {
         HStack {
@@ -27,10 +15,10 @@ struct FeedbackSheet: View {
             Text("New Feedback")
                 .font(.spacegrotesk(.bold, size: 22))
                 .padding(.leading, Padding.sm2)
+            
+            Spacer()
         }
         .foregroundStyle(Color.textPrimary)
-        .padding(.leading, Padding.lg2)
-        .padding(.top, Padding.xxl)
     }
 }
 

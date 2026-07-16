@@ -8,6 +8,7 @@ struct RecipientSelectorView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Padding.sm) {
             textFor
+                .padding(.leading, Padding.xl)
             
             HStack(alignment: .center, spacing: Padding.md) {
                 textSelectedInitials
@@ -19,8 +20,7 @@ struct RecipientSelectorView: View {
             .padding(Padding.md)
             .background(Color.bgSurface)
             .clipShape(RoundedRectangle(cornerRadius: Radius.card))
-            .padding(.leading, Padding.xxl)
-            .padding(.trailing, Padding.xxl)
+            .padding(.horizontal, Padding.xl2)
         }
     }
     
@@ -28,7 +28,6 @@ struct RecipientSelectorView: View {
         Text("FOR")
             .font(.inter(.semibold,size: 12))
             .foregroundColor(Color.textMuted)
-            .padding(.leading, Padding.xl)
     }
     
     private var textSelectedInitials: some View {

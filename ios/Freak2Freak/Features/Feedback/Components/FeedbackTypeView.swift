@@ -17,11 +17,10 @@ struct FeedbackTypeView: View {
             
             HStack(spacing: Padding.sm) {
                 feedbackButton(for: .kudos)
-                    .padding(.leading, Padding.xl)
                 
                 feedbackButton(for: .grow)
-                    .padding(.trailing, Padding.xl)
             }
+            .padding(.horizontal, Padding.xxl)
         }
     }
     

@@ -6,8 +6,6 @@ struct FeedbackButton: View {
     let boltSizes: CGFloat = 18
     
     var body: some View {
-        Spacer(minLength: 100)
-
         submitButton
     }
 
@@ -24,15 +22,13 @@ struct FeedbackButton: View {
                     .padding(.leading, Padding.sm)
             }
             .foregroundStyle(Color.textPrimary)
-            .frame(maxWidth: textAreaMaxWidth)
-            .padding(.vertical, Padding.lg2)
-            .padding(.leading, Padding.lg2)
+            .frame(maxWidth: .infinity)
+            .frame(height: 56)
             .background(
                 RoundedRectangle(cornerRadius: Radius.card)
                     .fill(Color.accentDefault)
             )
         }
-        .padding(.bottom, logInButtonPadding)
     }
 }
 
