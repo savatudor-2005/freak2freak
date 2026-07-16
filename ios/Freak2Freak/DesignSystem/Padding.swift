@@ -19,6 +19,8 @@ enum Padding {
     static let lg2: CGFloat = 20
     /// 24 pts
     static let xl: CGFloat = 24
+    /// 28 pts
+    static let xl2: CGFloat = 28
     /// 32 pts
     static let xxl: CGFloat = 32
     /// 44 pts

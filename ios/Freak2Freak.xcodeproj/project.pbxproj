@@ -72,6 +72,7 @@
 		97508B8B3000E17B00609FD0 /* Login */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Login; sourceTree = "<group>"; };
 		97662C2730050F7F00280FFC /* Components */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Components; sourceTree = "<group>"; };
 		A1928B9D300772A8004627FE /* Feedback */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Feedback; sourceTree = "<group>"; };
+		A1928B9130076C80004627FE /* Profile */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Profile; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -197,6 +198,7 @@
 			isa = PBXGroup;
 			children = (
 				A1928B9D300772A8004627FE /* Feedback */,
+				A1928B9130076C80004627FE /* Profile */,
 				1FBC008C063A24B3458A977E /* Home */,
 				A1BCC4BF3000E20700FFE131 /* Splash */,
 				97508B8B3000E17B00609FD0 /* Login */,
@@ -249,6 +251,7 @@
 				97508B8B3000E17B00609FD0 /* Login */,
 				97662C2730050F7F00280FFC /* Components */,
 				A1928B9D300772A8004627FE /* Feedback */,
+				A1928B9130076C80004627FE /* Profile */,
 			);
 			name = Freak2Freak;
 			productName = Freak2Freak;
