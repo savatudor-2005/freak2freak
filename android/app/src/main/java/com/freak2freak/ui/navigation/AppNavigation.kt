@@ -24,7 +24,7 @@ import androidx.navigation.compose.rememberNavController
 import com.freak2freak.ui.components.FreakBottomBar
 import com.freak2freak.ui.screens.HomeScreen
 import com.freak2freak.ui.screens.LoginScreen
-import com.freak2freak.ui.screens.NewFeedbackScreen
+import com.freak2freak.ui.screens.PickAFreakScreen
 import com.freak2freak.ui.screens.ProfileScreen
 
 data class BottomNavigationItem(
@@ -43,7 +43,8 @@ fun AppNavigation() {
     val currentDestination = navBackStackEntry?.destination
 
     val showBottomBar = currentDestination?.hasRoute<Routes.Login>() != true &&
-            currentDestination?.hasRoute<Routes.FakeSplashScreen>() != true
+            currentDestination?.hasRoute<Routes.FakeSplashScreen>() != true &&
+            currentDestination?.hasRoute<Routes.PickAFreak>() != true
 
     val items = listOf(
         BottomNavigationItem("Home", Icons.Filled.Home, Icons.Outlined.Home, false),
@@ -68,7 +69,7 @@ fun AppNavigation() {
                                 selectedItemIndex = index
                                 when (index) {
                                     0 -> navController.navigate(Routes.Home)
-                                    1 -> navController.navigate(Routes.NewFeedback)
+                                    1 -> navController.navigate(Routes.PickAFreak)
                                     2 -> navController.navigate(Routes.Profile)
                                 }
                             }
@@ -104,8 +105,8 @@ fun AppNavigation() {
                         }
                     )
                 }
-                composable<Routes.NewFeedback> {
-                    NewFeedbackScreen()
+                composable<Routes.PickAFreak> {
+                    PickAFreakScreen()
                 }
                 composable<Routes.Profile> {
                     ProfileScreen()

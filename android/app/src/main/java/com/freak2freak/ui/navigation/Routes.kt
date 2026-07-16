@@ -6,7 +6,7 @@ sealed class Routes{
     @Serializable
     data object Home
     @Serializable
-    data object NewFeedback
+    data object PickAFreak
     @Serializable
     data object Profile
     @Serializable

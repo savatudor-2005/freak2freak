@@ -1,4 +1,9 @@
 <resources>
     <string name="app_name">Freak2FreakAndroidApp</string>
     <string name="FreakHeader_subtitle">Feedback, not evaluations.\nFrom one freak to another.</string>
+    <string name="search_placeholder">Search by name or team...</string>
+    <string name="blank_pickafreak_query_text">ALL FREAKS • %1$d</string>
+    <string name="pickafreak_query_results_text">%1$d RESULTS</string>
+    <string name="continue_with_freak_button_text">Continue with %1$s</string>
+    <string name="pickafreak_screen_heading">Pick a freak</string>
 </resources>
