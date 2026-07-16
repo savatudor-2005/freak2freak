@@ -7,11 +7,7 @@ struct HeaderHomeView: View {
     let userInitials: String
     
     var body: some View {
-        ZStack {
-            Color.bgBase
-                .ignoresSafeArea()
-            
-            VStack() {
+       
                 HStack() {
                     VStack(alignment: .leading, spacing: Padding.xs) {
                         Text(Date(), format:
@@ -29,7 +25,7 @@ struct HeaderHomeView: View {
                     .padding(.top, Padding.xs)
                     .padding(.leading, Padding.xl)
                     
-                    Spacer()
+                    
                     
                     Text(userInitials)
                         .font(.system(size: 15))
@@ -42,9 +38,7 @@ struct HeaderHomeView: View {
                 }
                 .padding(.trailing, Padding.xxl)
                 
-                Spacer()
-            }
-        }
+               
     }
 }
 

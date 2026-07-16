@@ -2,24 +2,46 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var viewModel = HomeViewModel()
-
+    let headerPadding: CGFloat = 60
+    let cardsTopPadding: CGFloat = 23
     var body: some View {
-        VStack {
-            if viewModel.isLoading {
-                ProgressView()
-            } else if let greeting = viewModel.greeting {
-                Text(greeting)
-                    .font(.inter(.medium, size: 40))
-                    .foregroundStyle(Color.accentColor)
-            } else if let error = viewModel.error {
-                Text(error.localizedDescription)
-                    .font(.body())
+        ZStack {
+            Color.bgBase
+                .ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                HeaderHomeView(userName: "Andrei", userInitials: "AP")
+                    .padding(.top, Padding.sm2)
+
+                RecievedGivenSegment()
+                    .padding(.top, Padding.xxl)
+
+                ScrollView {
+                    VStack(spacing: Padding.lg) {
+                        FeedbackCard(
+                            userName: "Mihai",
+                            userInitials: "MI",
+                            timeAgo: "2 hours ago",
+                            message:
+                                "Great job fixing the retry bug — you saved our sprint. The way you traced it back to the exponential backoff config and added the jitter was exactly right, and documenting it in the runbook means nobody hits this again.",
+                            badgeText: "KUDOS"
+                        )
+
+                        FeedbackCard(
+                            userName: "Raluca",
+                            userInitials: "RD",
+                            timeAgo: "Yesterday",
+                            message:
+                                "Try to speak up earlier when the client scope changes.",
+                            badgeText: "Grow"
+                        )
+                    }
+                    .padding(.top, cardsTopPadding)
+                }
+                .frame(maxHeight: .infinity)
+
+                BottomTabComponent()
             }
-        }
-        .padding(Padding.md)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .task {
-            await viewModel.load()
         }
     }
 }

@@ -2,17 +2,17 @@ import SwiftUI
 
 struct RecievedGivenSegment: View {
     @State private var selected: String = "Received"
-    
+
     @Namespace var name
-    
-    enum Selection:String{
+
+    enum Selection: String {
         case received = "Received"
         case given = "Given"
     }
-    
+
     let segments: [Selection] = [Selection.received, Selection.given]
     let topSpacing: CGFloat = 180
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             HStack(spacing: Padding.none) {
@@ -27,7 +27,7 @@ struct RecievedGivenSegment: View {
                                     selected == segment.rawValue
                                         ? .textPrimary : .textMuted
                                 )
-                            
+
                             ZStack {
                                 Capsule()
                                     .fill(Color.clear)
@@ -47,12 +47,8 @@ struct RecievedGivenSegment: View {
                     }
                 }
             }
-            .background(.bgSurface)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, topSpacing)
-
-        Spacer()
     }
 }
 

@@ -2,14 +2,13 @@ import SwiftUI
 
 struct BottomTabComponent: View {
     @State private var tap = false
-    
+
     let componentSpacing: CGFloat = 76
     let buttonSize: CGFloat = 64
     let plusSize: CGFloat = 20
 
     var body: some View {
         VStack {
-            Spacer()
             HStack {
                 Button {
 
@@ -47,7 +46,7 @@ struct BottomTabComponent: View {
             .scaledToFill()
             .frame(width: Padding.xl, height: Padding.xl)
     }
-    
+
     private var plusImage: some View {
         Image(systemName: "plus")
             .resizable()
