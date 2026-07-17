@@ -9,6 +9,7 @@ struct SearchCard: View {
     let frameSize: CGFloat = 55
     let itemsWidth: CGFloat = 320
     let cardWidth: CGFloat = 350
+    let nameWidth: CGFloat = 75
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -17,6 +18,7 @@ struct SearchCard: View {
 
                 VStack {
                     personName
+                        .padding(.trailing, nameWidth)
                     personDescription
                 }
             }
@@ -46,9 +48,20 @@ struct SearchCard: View {
     }
 
     private var personDescription: some View {
-        Text("Test")
-            .foregroundStyle(Color.textSecondary)
-            .font(Font.system(size: descriptionFontSize))
+        HStack {
+            Text("Role")
+                .foregroundStyle(Color.textSecondary)
+                .font(Font.system(size: descriptionFontSize))
+
+            Image(systemName: "circle.fill")
+                .font(.system(size: 3))
+                .foregroundStyle(Color.textSecondary)
+
+            Text("Location")
+                .foregroundStyle(Color.textSecondary)
+                .font(Font.system(size: descriptionFontSize))
+        }
+
     }
 }
 
