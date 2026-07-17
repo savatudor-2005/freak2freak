@@ -2,15 +2,17 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var viewModel = HomeViewModel()
+    
     let headerPadding: CGFloat = 60
     let cardsTopPadding: CGFloat = 23
+    
     var body: some View {
         ZStack {
             Color.bgBase
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                HeaderHomeView(userName: "Andrei", userInitials: "AP")
+                HeaderProfileView(userName: "Andrei", userInitials: "AP")
                     .padding(.top, Padding.sm2)
 
                 RecievedGivenSegment()
@@ -18,7 +20,7 @@ struct HomeView: View {
 
                 ScrollView {
                     VStack(spacing: Padding.lg) {
-                        FeedbackCard(
+                        HomeFeedbackCard(
                             userName: "Mihai",
                             userInitials: "MI",
                             timeAgo: "2 hours ago",
@@ -27,7 +29,7 @@ struct HomeView: View {
                             badgeText: "KUDOS"
                         )
 
-                        FeedbackCard(
+                        HomeFeedbackCard(
                             userName: "Raluca",
                             userInitials: "RD",
                             timeAgo: "Yesterday",
@@ -40,7 +42,7 @@ struct HomeView: View {
                 }
                 .frame(maxHeight: .infinity)
 
-                BottomTabComponent()
+                BottomNavComponents()
             }
         }
     }

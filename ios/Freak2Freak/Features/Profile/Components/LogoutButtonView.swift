@@ -14,7 +14,7 @@ struct LogoutButtonView: View {
                     .padding(.leading, Padding.lg)
                 
                 Text("Log out")
-                    .font(.inter(.medium, size: 15))
+                    .font(.inter(.medium, 15))
                     .foregroundColor(Color.destructive)
                     .padding(.leading, Padding.md)
                 
@@ -26,7 +26,6 @@ struct LogoutButtonView: View {
             .background(Color.bgSurface)
             .clipShape(RoundedRectangle(cornerRadius: Radius.card))
         }
-       // .padding(.horizontal, Padding.xl2)
         .buttonStyle(.plain)
     }
 }

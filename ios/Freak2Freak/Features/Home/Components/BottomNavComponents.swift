@@ -1,16 +1,14 @@
 import SwiftUI
 
-struct BottomTabView: View {
+struct BottomNavComponents: View {
     @State private var tap = false
-    
+
     let componentSpacing: CGFloat = 76
     let buttonSize: CGFloat = 64
     let plusSize: CGFloat = 20
 
     var body: some View {
         VStack {
-            Spacer()
-            
             HStack {
                 Button {
 
@@ -40,7 +38,6 @@ struct BottomTabView: View {
                 .foregroundStyle(tap ? Color.accentDefault : Color.textMuted)
             }
         }
-        .frame(height: 100)
     }
 
     private var profileImage: some View {
@@ -49,7 +46,7 @@ struct BottomTabView: View {
             .scaledToFill()
             .frame(width: Padding.xl, height: Padding.xl)
     }
-    
+
     private var plusImage: some View {
         Image(systemName: "plus")
             .resizable()
@@ -66,5 +63,6 @@ struct BottomTabView: View {
 }
 
 #Preview {
-    BottomTabComponent()
+    BottomNavComponents()
+
 }

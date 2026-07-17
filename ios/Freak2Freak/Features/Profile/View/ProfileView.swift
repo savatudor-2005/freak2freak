@@ -3,7 +3,7 @@ import SwiftUI
 struct ProfileView: View {
     var body: some View {
         
-        VStack(spacing: 0) {
+        VStack(spacing: Padding.none) {
             ProfileCard(
                 userInitials: "AP",
                 userName: "Andrei Popescu",
@@ -20,7 +20,7 @@ struct ProfileView: View {
             VStack(spacing: Padding.none) {
                 LogoutButtonView()
                     .padding(.horizontal, Padding.xl2)
-                    .padding(.bottom, Padding.xl)
+                    .padding(.bottom, Padding.lg)
                 
                 BottomTabView()
             }

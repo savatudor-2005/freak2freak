@@ -8,8 +8,8 @@ struct Freak2FreakApp: App {
         WindowGroup {
             NavigationStack(path: $router.path) {
                 SplashView()
+                    .withAppRouter()
             }
-            .withAppRouter()
             .environment(router)
         }
     }

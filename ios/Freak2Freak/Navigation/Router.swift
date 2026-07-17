@@ -32,15 +32,12 @@ extension View {
             case .splash:
                 SplashView()
                     .navigationBarBackButtonHidden(true)
-
             case .login:
                 LoginView()
                     .navigationBarBackButtonHidden(true)
-
             case .home:
                 HomeView()
                     .navigationBarBackButtonHidden(true)
-
             }
         }
     }

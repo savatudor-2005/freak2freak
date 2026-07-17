@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct FeedbackCard: View {
+struct HomeFeedbackCard: View {
     let userName: String
     let userInitials: String
     let timeAgo: String
@@ -24,8 +24,11 @@ struct FeedbackCard: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     iconUserInitials
+
                     authorDetailsStack
+
                     Spacer()
+
                     feedbackBadge
                 }
                 .padding(.top, Padding.lg)
@@ -110,7 +113,7 @@ struct FeedbackCard: View {
 }
 
 #Preview {
-    FeedbackCard(
+    HomeFeedbackCard(
         userName: "Raluca",
         userInitials: "RD",
         timeAgo: "Yesterday",

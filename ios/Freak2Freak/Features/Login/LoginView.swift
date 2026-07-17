@@ -7,43 +7,40 @@ struct LoginView: View {
     @State private var password: String = ""
     @State private var isSecure = true
 
-    let text: String = "freak\n2freak"
+    let titleApp: String = "freak\n2freak"
+    let titleDescription: String = "Feedback, not evaluations.\nFrom one freak to another."
     let topSpacing: CGFloat = 180
-    let textAreaMaxWidth: CGFloat = 326
-    let logInButtonPadding: CGFloat = 56
+    let logInButtonPadding: CGFloat = 52
 
     var body: some View {
         ZStack(alignment: .center) {
             Color.bgBase
+                .ignoresSafeArea()
 
-            title
+            titleComponents
 
             loginFields
         }
-        .ignoresSafeArea()
     }
 
-    private var title: some View {
+    private var titleComponents: some View {
         VStack(alignment: .leading) {
             Spacer(minLength: topSpacing)
 
             Image("logo")
                 .padding(.horizontal, Padding.xl)
 
-            Text(text)
-                .font(.largeTitle)
+            Text(titleApp)
+                .font(.spaceGroteskTitle)
                 .foregroundStyle(.textPrimary)
                 .padding(.horizontal, Padding.xxl)
                 .padding(.top, Padding.md)
 
-            Text("Feedback, not evaluations.")
+            Text(titleDescription)
+                .font(.interBody)
                 .foregroundStyle(.textSecondary)
                 .padding(.horizontal, Padding.xxl)
                 .padding(.top, Padding.sm2)
-
-            Text("From one freak to another.")
-                .foregroundStyle(.textSecondary)
-                .padding(.horizontal, Padding.xxl)
 
             Spacer(minLength: .infinity)
 
@@ -61,36 +58,24 @@ struct LoginView: View {
                 prompt: Text("Enter your email")
                     .foregroundColor(.textMuted)
             )
-            .frame(maxWidth: textAreaMaxWidth)
             .padding(.vertical, Padding.lg2)
             .padding(.leading, Padding.lg2)
-            .foregroundColor(.white)
             .foregroundStyle(Color.textPrimary)
             .background(
                 RoundedRectangle(cornerRadius: Radius.card)
                     .fill(Color.bgSurface)
             )
+            .padding(.horizontal, Padding.xxl)
 
             CustomSecureField()
                 .padding(.top, Padding.md)
+                .padding(.horizontal, Padding.xxl)
 
-            Button(action: {
+            PrimaryButton(label: "Log In", systemImage: "arrow.right") {
                 router.navigate(to: .home)
-            }) {
-                Text("Log In")
-                Image(systemName: "arrow.right")
-                    .padding(.leading, Padding.sm)
             }
-            .foregroundColor(.white)
-            .frame(maxWidth: textAreaMaxWidth)
-            .padding(.vertical, Padding.lg2)
-            .padding(.leading, Padding.lg2)
-            .background(
-                RoundedRectangle(cornerRadius: Radius.card)
-                    .fill(Color.accentDefault)
-            )
-            .font(.body).fontWeight(.bold)
             .padding(.top, Padding.lg)
+            .padding(.horizontal, Padding.xxl)
         }
         .padding(.bottom, logInButtonPadding)
     }

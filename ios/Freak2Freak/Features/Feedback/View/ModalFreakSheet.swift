@@ -1,11 +1,9 @@
 import SwiftUI
 
-struct FreakDrawer: View {
+struct ModalFreakSheet: View {
     @State private var search: String = ""
     @State private var numberofFreaks: Int = 6
     @State private var nameSelected: String = "name"
-
-    let textAreaMaxWidth: CGFloat = 326
 
     var body: some View {
         ZStack {
@@ -21,41 +19,30 @@ struct FreakDrawer: View {
                 .cornerRadius(Radius.card)
                 .padding(.horizontal, Padding.xl)
 
-                VStack {
-                    HStack {
-                        Text("ALL FREAKS")
-                            .font(.inter(.semibold, size: 12))
-
-                        Image(systemName: "circle.fill")
-                            .font(.system(size: 3))
-
-                        Text("\(numberofFreaks)")
-                            .font(.inter(.semibold, size: 12))
-                    }
-                    .foregroundStyle(Color.textMuted)
-                    .padding(.leading, Padding.xl2)
-                    .padding(.top, Padding.xl2)
-                }
+                freakScroll
 
                 ZStack(alignment: .bottom) {
                     ScrollView {
                         VStack {
                             ForEach((1...6), id: \.self) { _ in
-                                SearchCard()
+                                FreakCard()
                             }
                         }
                         .padding(.bottom, 80)
                     }
 
-                    buttonSelect
+                    PrimaryButton(label: "Continue with \(nameSelected)", systemImage: "arrow.right") {
+                        // Future implementation
+                    }
                         .padding(.bottom, Padding.xxxl)
                 }
-                .padding(.leading, Padding.xl2)
+                .padding(.horizontal, Padding.xl2)
                 Spacer()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
+
     private var title: some View {
         Text("Pick a freak")
             .font(Font.system(size: 30)).fontWeight(.bold)
@@ -82,27 +69,26 @@ struct FreakDrawer: View {
         .padding(.leading, Padding.xl)
     }
 
-    private var buttonSelect: some View {
-        Button(action: {
-            //Future implementation
-        }) {
-            Text("Continue with \(nameSelected)")
-            Image(systemName: "arrow.right")
-                .padding(.leading, Padding.sm)
+    private var freakScroll: some View {
+        VStack {
+            HStack {
+                Text("ALL FREAKS")
+                    .font(.inter(.semibold, 12))
+
+                Image(systemName: "circle.fill")
+                    .font(.system(size: 3))
+
+                Text("\(numberofFreaks)")
+                    .font(.inter(.semibold, 12))
+            }
+            .foregroundStyle(Color.textMuted)
+            .padding(.leading, Padding.xl2)
+            .padding(.top, Padding.xl2)
         }
-        .foregroundColor(.white)
-        .frame(maxWidth: textAreaMaxWidth)
-        .padding(.vertical, Padding.lg2)
-        .padding(.leading, Padding.lg2)
-        .background(
-            RoundedRectangle(cornerRadius: Radius.card)
-                .fill(Color.accentDefault)
-        )
-        .font(.body).fontWeight(.bold)
     }
 }
 
 #Preview {
-    FreakDrawer()
+    ModalFreakSheet()
         .background(.bgBase)
 }

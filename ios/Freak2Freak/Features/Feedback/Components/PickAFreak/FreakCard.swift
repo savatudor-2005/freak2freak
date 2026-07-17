@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct SearchCard: View {
+struct FreakCard: View {
     @State private var avatarColorName: String =
         "avatar\(Int.random(in: 1...10))"
 
@@ -66,5 +66,5 @@ struct SearchCard: View {
 }
 
 #Preview {
-    SearchCard()
+    FreakCard()
 }

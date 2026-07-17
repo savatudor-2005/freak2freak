@@ -25,14 +25,14 @@ struct MessageInputView: View {
     
     private var textMessage: some View {
         Text("MESSAGE")
-            .font(.inter(.semibold,size: 12))
+            .font(.inter(.semibold, 12))
             .foregroundColor(Color.textMuted)
             .padding(.bottom, Padding.sm)
     }
     
     private var textEditor: some View {
         TextEditor(text: $messageText)
-            .font(.inter(.regular,size: 15))
+            .font(.inter(.regular, 15))
             .foregroundColor(Color.textPrimary)
             .scrollContentBackground(.hidden)
             .frame(height: 130)
@@ -47,7 +47,7 @@ struct MessageInputView: View {
     
     private var textMessageCount: some View {
         Text("\(messageText.count) / \(maxCharacters)")
-            .font(.inter(.regular, size: 12))
+            .font(.inter(.regular, 12))
             .foregroundColor(messageText.count < maxCharacters ? Color.textMuted : Color.destructive)
             .frame(maxWidth: .infinity, alignment: .trailing)
             .padding(.top, Padding.sm)

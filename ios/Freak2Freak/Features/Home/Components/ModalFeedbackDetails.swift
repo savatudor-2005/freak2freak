@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct FeedbackDetails: View {
+struct ModalFeedbackDetails: View {
     let badgeText: String = "KUDOS"
     let frameWidth: CGFloat = 50
     let frameHeight: CGFloat = 50
@@ -29,10 +29,7 @@ struct FeedbackDetails: View {
                     .padding(.horizontal, Padding.xl)
                     .padding(.vertical, Padding.xl)
 
-                Text("Enter feedback here")
-                    .font(.inter(.regular, size: 16))
-                    .foregroundStyle(Color.textPrimary)
-                    .padding(.leading, Padding.xl)
+                feedbackBody
 
                 Spacer(minLength: .infinity)
             }
@@ -56,14 +53,14 @@ struct FeedbackDetails: View {
     private var authorDetailsStack: some View {
         VStack(alignment: .leading, spacing: Padding.xs) {
             Text("TEST")
-                .font(.inter(.semibold, size: 17))
+                .font(.inter(.semibold, 17))
                 .fontWeight(.semibold)
                 .foregroundColor(Color.textPrimary)
                 .padding(.top, Padding.lg)
 
             HStack {
                 Text("2 hours ago")
-                    .font(.inter(.regular, size: 13))
+                    .font(.inter(.regular, 13))
                     .foregroundColor(Color.textMuted)
 
                 Image(systemName: "circle.fill")
@@ -71,7 +68,7 @@ struct FeedbackDetails: View {
                     .foregroundStyle(Color.textMuted)
 
                 Text("Received")
-                    .font(.inter(.regular, size: 13))
+                    .font(.inter(.regular,13))
                     .foregroundColor(Color.textMuted)
             }
         }
@@ -79,7 +76,7 @@ struct FeedbackDetails: View {
 
     private var feedbackBadge: some View {
         Text(badgeText)
-            .font(.inter(.semibold, size: 11))
+            .font(.interLabel)
             .foregroundColor(
                 badgeText == "KUDOS" ? .textPrimary : .textSecondary
             )
@@ -93,8 +90,15 @@ struct FeedbackDetails: View {
             .padding(.top, Padding.lg2)
             .padding(.leading, badgeSpacing)
     }
+
+    private var feedbackBody: some View {
+        Text("Enter feedback here")
+            .font(.inter(.regular, 16))
+            .foregroundStyle(Color.textPrimary)
+            .padding(.leading, Padding.xl)
+    }
 }
 
 #Preview {
-    FeedbackDetails()
+    ModalFeedbackDetails()
 }

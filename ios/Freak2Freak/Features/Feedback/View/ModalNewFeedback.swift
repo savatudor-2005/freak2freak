@@ -1,21 +1,24 @@
 import SwiftUI
 
-struct FeedbackView: View {
+struct ModalNewFeedback: View {
     var body: some View {
         VStack(spacing: Padding.xl) {
             FeedbackSheet()
                 .padding(.top, Padding.xxl)
                 .padding(.horizontal, Padding.xl)
-                
+
             RecipientSelectorView()
-                
+
             FeedbackTypeView()
-                
+
             MessageInputView()
-                
+
             Spacer()
-                
-            FeedbackButton()
+
+            PrimaryButton(label: "Send It", systemImage: "bolt")
+            {
+                //action
+            }
                 .padding(.horizontal, Padding.xl2)
                 .padding(.bottom, Padding.xl)
         }
@@ -25,5 +28,5 @@ struct FeedbackView: View {
 }
 
 #Preview {
-    FeedbackView()
+    ModalNewFeedback()
 }
