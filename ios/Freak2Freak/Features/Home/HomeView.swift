@@ -47,5 +47,8 @@ struct HomeView: View {
 }
 
 #Preview {
+    let previewRouter = Router()
+
     HomeView()
+        .environment(previewRouter)
 }

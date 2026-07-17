@@ -1,6 +1,8 @@
 import SwiftUI
 
 enum RouterDestination: Hashable {
+    case splash
+    case login
     case home
 }
 
@@ -27,8 +29,18 @@ extension View {
     func withAppRouter() -> some View {
         navigationDestination(for: RouterDestination.self) { destination in
             switch destination {
+            case .splash:
+                SplashView()
+                    .navigationBarBackButtonHidden(true)
+
+            case .login:
+                LoginView()
+                    .navigationBarBackButtonHidden(true)
+
             case .home:
                 HomeView()
+                    .navigationBarBackButtonHidden(true)
+
             }
         }
     }

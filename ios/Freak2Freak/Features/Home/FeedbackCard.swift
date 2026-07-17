@@ -19,6 +19,8 @@ struct FeedbackCard: View {
                 .padding(.trailing, padding)
                 .padding(.leading, padding)
 
+                .clipShape(RoundedRectangle(cornerRadius: Radius.card))
+
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     iconUserInitials

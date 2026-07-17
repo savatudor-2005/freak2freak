@@ -7,9 +7,9 @@ struct Freak2FreakApp: App {
     var body: some Scene {
         WindowGroup {
             NavigationStack(path: $router.path) {
-                ContentView()
-                    .withAppRouter()
+                SplashView()
             }
+            .withAppRouter()
             .environment(router)
         }
     }
