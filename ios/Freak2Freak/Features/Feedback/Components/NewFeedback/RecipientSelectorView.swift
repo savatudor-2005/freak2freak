@@ -1,9 +1,14 @@
 import SwiftUI
 
 struct RecipientSelectorView: View {
-    let selectedInitials: String = "MC"
-    let selectedName: String = "Marius Cimpean"
+    let selectedName: String
     let frameSize: CGFloat = 36
+
+    private var selectedInitials: String {
+        let parts = selectedName.split(separator: " ")
+        let letters = parts.compactMap { $0.first }
+        return String(letters.prefix(2)).uppercased()
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Padding.sm) {
@@ -47,5 +52,5 @@ struct RecipientSelectorView: View {
 }
 
 #Preview {
-    RecipientSelectorView()
+    RecipientSelectorView(selectedName: "Marius Cîmpean")
 }

@@ -1,12 +1,13 @@
 import SwiftUI
 
 struct LogoutButtonView: View {
+    @Environment(Router.self) private var router
     var frameLogoutWidth: CGFloat = 334
     var frameLogoutHeight: CGFloat = 56
     
     var body: some View {
         Button(action: {
-            print("Log out apasat")
+            router.navigate(to: .login)
         }) {
             HStack(spacing: Padding.md) {
                 Image(systemName: "rectangle.portrait.and.arrow.right")

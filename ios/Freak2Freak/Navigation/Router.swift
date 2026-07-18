@@ -36,7 +36,7 @@ extension View {
                 LoginView()
                     .navigationBarBackButtonHidden(true)
             case .home:
-                HomeView()
+                MainTabView()
                     .navigationBarBackButtonHidden(true)
             }
         }

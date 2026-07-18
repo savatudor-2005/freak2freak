@@ -1,6 +1,11 @@
 import SwiftUI
 
 struct FreakCard: View {
+    let name: String
+    let role: String
+    let location: String
+    let isSelected: Bool
+
     @State private var avatarColorName: String =
         "avatar\(Int.random(in: 1...10))"
 
@@ -9,16 +14,19 @@ struct FreakCard: View {
     let frameSize: CGFloat = 55
     let itemsWidth: CGFloat = 320
     let cardWidth: CGFloat = 350
-    let nameWidth: CGFloat = 75
+
+    private var initials: String {
+        let parts = name.split(separator: " ")
+        let letters = parts.compactMap { $0.first }
+        return String(letters.prefix(2)).uppercased()
+    }
 
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
                 avatar
-
-                VStack {
+                VStack(alignment: .leading) {
                     personName
-                        .padding(.trailing, nameWidth)
                     personDescription
                 }
             }
@@ -28,43 +36,60 @@ struct FreakCard: View {
         .padding(.vertical, Padding.sm2)
         .background(
             RoundedRectangle(cornerRadius: Radius.card)
-                .fill(Color.bgSurface)
+                .fill(isSelected ? Color.accentDefault : Color.bgSurface)
         )
     }
 
     private var avatar: some View {
-        Text("IT")
+        Text(initials)
             .font(Font.system(size: nameFontSize))
             .frame(width: frameSize, height: frameSize)
             .background(Color(avatarColorName))
             .cornerRadius(Radius.avatar)
-
     }
 
     private var personName: some View {
-        Text("Test")
+        Text(name)
             .foregroundStyle(Color.textPrimary)
             .font(Font.system(size: nameFontSize))
     }
 
     private var personDescription: some View {
         HStack {
-            Text("Role")
-                .foregroundStyle(Color.textSecondary)
+            Text(role)
+                .foregroundStyle(
+                    isSelected ? Color.textPrimary : Color.textSecondary
+                )
                 .font(Font.system(size: descriptionFontSize))
-
             Image(systemName: "circle.fill")
                 .font(.system(size: 3))
-                .foregroundStyle(Color.textSecondary)
-
-            Text("Location")
-                .foregroundStyle(Color.textSecondary)
+                .foregroundStyle(
+                    isSelected ? Color.textPrimary : Color.textSecondary
+                )
+            Text(location)
+                .foregroundStyle(
+                    isSelected ? Color.textPrimary : Color.textSecondary
+                )
                 .font(Font.system(size: descriptionFontSize))
         }
-
     }
 }
 
 #Preview {
-    FreakCard()
+    VStack {
+        FreakCard(
+            name: "Ana Bogdan",
+            role: "Frontend",
+            location: "Sibiu",
+            isSelected: false
+        )
+        FreakCard(
+            name: "Marius Cîmpean",
+            role: "Backend",
+            location: "Sibiu",
+            isSelected: true
+        )
+    }
+    .padding()
+    .background(Color.bgBase)
 }

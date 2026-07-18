@@ -47,7 +47,7 @@ struct FeedbackTypeView: View {
         }
         .buttonStyle(.plain)
     }
-    
+
     private var typeTitle: some View {
         Text("TYPE")
             .font(.inter(.semibold, 12))

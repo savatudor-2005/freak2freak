@@ -1,7 +1,13 @@
 import SwiftUI
 
 struct ModalFeedbackDetails: View {
-    let badgeText: String = "KUDOS"
+    let userName: String
+    let userInitials: String
+    let timeAgo: String
+    let message: String
+    let badgeText: String
+    let typeOfCard: String
+
     let frameWidth: CGFloat = 50
     let frameHeight: CGFloat = 50
     let badgeSpacing: CGFloat = 71
@@ -39,7 +45,7 @@ struct ModalFeedbackDetails: View {
     }
 
     private var iconUserInitials: some View {
-        Text("TT")
+        Text(userInitials)
             .font(.spacegrotesk(.bold, size: 18))
             .fontWeight(.bold)
             .foregroundColor(Color.bgBase)
@@ -52,14 +58,14 @@ struct ModalFeedbackDetails: View {
 
     private var authorDetailsStack: some View {
         VStack(alignment: .leading, spacing: Padding.xs) {
-            Text("TEST")
+            Text(userName)
                 .font(.inter(.semibold, 17))
                 .fontWeight(.semibold)
                 .foregroundColor(Color.textPrimary)
                 .padding(.top, Padding.lg)
 
             HStack {
-                Text("2 hours ago")
+                Text(timeAgo)
                     .font(.inter(.regular, 13))
                     .foregroundColor(Color.textMuted)
 
@@ -67,8 +73,8 @@ struct ModalFeedbackDetails: View {
                     .font(.system(size: 4))
                     .foregroundStyle(Color.textMuted)
 
-                Text("Received")
-                    .font(.inter(.regular,13))
+                Text(typeOfCard)
+                    .font(.inter(.regular, 13))
                     .foregroundColor(Color.textMuted)
             }
         }
@@ -92,7 +98,7 @@ struct ModalFeedbackDetails: View {
     }
 
     private var feedbackBody: some View {
-        Text("Enter feedback here")
+        Text(message)
             .font(.inter(.regular, 16))
             .foregroundStyle(Color.textPrimary)
             .padding(.leading, Padding.xl)
@@ -100,5 +106,12 @@ struct ModalFeedbackDetails: View {
 }
 
 #Preview {
-    ModalFeedbackDetails()
+    ModalFeedbackDetails(
+        userName: "Mihai",
+        userInitials: "MI",
+        timeAgo: "2 hours ago",
+        message: "Great job fixing the retry bug — you saved our sprint. The way you traced it back to the exponential backoff config and added the jitter was exactly right, and documenting it in the runbook means nobody hits this again.",
+        badgeText: "KUDOS",
+        typeOfCard: "Received"
+    )
 }

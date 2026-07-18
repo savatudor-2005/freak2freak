@@ -11,6 +11,7 @@ struct Freak2FreakApp: App {
                     .withAppRouter()
             }
             .environment(router)
+            .preferredColorScheme(.dark)
         }
     }
 }

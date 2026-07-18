@@ -2,7 +2,6 @@ import SwiftUI
 
 struct ProfileView: View {
     var body: some View {
-        
         VStack(spacing: Padding.none) {
             ProfileCard(
                 userInitials: "AP",
@@ -14,23 +13,21 @@ struct ProfileView: View {
             )
             .padding(.horizontal, Padding.xl2)
             .padding(.top, Padding.xl)
-            
+
             Spacer()
-            
-            VStack(spacing: Padding.none) {
-                LogoutButtonView()
-                    .padding(.horizontal, Padding.xl2)
-                    .padding(.bottom, Padding.lg)
-                
-                BottomTabView()
-            }
+
+            LogoutButtonView()
+                .padding(.horizontal, Padding.xl2)
+                .padding(.bottom, Padding.lg)
         }
-        .ignoresSafeArea(.all, edges: .bottom)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.bgBase.ignoresSafeArea())
     }
 }
 
 #Preview {
+    let previewRouter = Router()
+
     ProfileView()
+        .environment(previewRouter)
 }

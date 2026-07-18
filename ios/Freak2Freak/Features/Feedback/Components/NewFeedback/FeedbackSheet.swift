@@ -1,14 +1,13 @@
 import SwiftUI
 
 struct FeedbackSheet: View {
+    let recipientName: String?
+    var onBack: () -> Void
+    
     var body: some View {
-        topStack
-    }
-
-    private var topStack: some View {
         HStack {
             Button {
-
+                onBack()
             } label: {
                 Image(systemName: "chevron.left")
             }
@@ -24,5 +23,5 @@ struct FeedbackSheet: View {
 }
 
 #Preview {
-    FeedbackSheet()
+    FeedbackSheet(recipientName: "Mihai", onBack: {})
 }

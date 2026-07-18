@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct RecievedGivenSegment: View {
-    @State private var selected: String = "Received"
+    @Binding var selected: String
 
     @Namespace var name
 
@@ -53,5 +53,5 @@ struct RecievedGivenSegment: View {
 }
 
 #Preview {
-    RecievedGivenSegment()
+    RecievedGivenSegment(selected: .constant("Received"))
 }

@@ -23,9 +23,6 @@ struct PrimaryButton: View {
     }
 }
 
-#Preview{
-    PrimaryButton(label: "Log In", systemImage: "arrow.right")
-    {
-        
-    }
+#Preview {
+    PrimaryButton(label: "Log In", systemImage: "arrow.right") {}
 }
