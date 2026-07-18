@@ -3,9 +3,7 @@ import SwiftUI
 struct LoginView: View {
     @Environment(Router.self) private var router
 
-    @State private var email: String = ""
-    @State private var password: String = ""
-    @State private var isSecure = true
+    @State private var viewModel = LoginViewModel()
 
     let titleApp: String = "freak\n2freak"
     let titleDescription: String = "Feedback, not evaluations.\nFrom one freak to another."
@@ -49,15 +47,20 @@ struct LoginView: View {
     }
 
     private var loginFields: some View {
-        VStack {
+        @Bindable var viewModel = viewModel
+
+        return VStack {
             Spacer()
 
             TextField(
                 "",
-                text: $email,
+                text: $viewModel.email,
                 prompt: Text("Enter your email")
                     .foregroundColor(.textMuted)
             )
+            .textInputAutocapitalization(.never)
+            .keyboardType(.emailAddress)
+            .autocorrectionDisabled()
             .padding(.vertical, Padding.lg2)
             .padding(.leading, Padding.lg2)
             .foregroundStyle(Color.textPrimary)
@@ -67,17 +70,43 @@ struct LoginView: View {
             )
             .padding(.horizontal, Padding.xxl)
 
-            CustomSecureField()
+            CustomSecureField(password: $viewModel.password)
                 .padding(.top, Padding.md)
                 .padding(.horizontal, Padding.xxl)
 
+            if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+                    .font(.interBody)
+                    .foregroundStyle(.destructive)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, Padding.sm2)
+                    .padding(.horizontal, Padding.xxl)
+            }
+
             PrimaryButton(label: "Log In", systemImage: "arrow.right") {
-                router.navigate(to: .home)
+                logIn()
+            }
+            .disabled(!viewModel.canSubmit)
+            .opacity(viewModel.canSubmit ? 1 : 0.6)
+            .overlay {
+                if viewModel.isLoading {
+                    ProgressView()
+                        .tint(.white)
+                }
             }
             .padding(.top, Padding.lg)
             .padding(.horizontal, Padding.xxl)
         }
         .padding(.bottom, logInButtonPadding)
+    }
+
+    private func logIn() {
+        Task {
+            await viewModel.logIn()
+            if viewModel.didAuthenticate {
+                router.navigate(to: .home)
+            }
+        }
     }
 }
 

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct CustomSecureField: View {
-    @State private var password: String = ""
+    @Binding var password: String
     @State private var isSecure: Bool = false
 
     var body: some View {
@@ -49,5 +49,5 @@ struct CustomSecureField: View {
 }
 
 #Preview {
-    CustomSecureField()
+    CustomSecureField(password: .constant(""))
 }

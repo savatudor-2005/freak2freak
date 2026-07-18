@@ -2,13 +2,14 @@ import SwiftUI
 
 struct LogoutButtonView: View {
     @Environment(Router.self) private var router
+
+    private let authRepository: AuthRepository = DefaultAuthRepository()
+
     var frameLogoutWidth: CGFloat = 334
     var frameLogoutHeight: CGFloat = 56
-    
+
     var body: some View {
-        Button(action: {
-            router.navigate(to: .login)
-        }) {
+        Button(action: logOut) {
             HStack(spacing: Padding.md) {
                 Image(systemName: "rectangle.portrait.and.arrow.right")
                     .fontWeight(.semibold)
@@ -29,8 +30,17 @@ struct LogoutButtonView: View {
         }
         .buttonStyle(.plain)
     }
+
+    private func logOut() {
+        Task {
+            await authRepository.logout()   // revokes + clears the token
+            router.popToRoot()
+            router.navigate(to: .login)
+        }
+    }
 }
 
 #Preview {
     LogoutButtonView()
+        .environment(Router())
 }
