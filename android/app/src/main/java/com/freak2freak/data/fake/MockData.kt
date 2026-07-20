@@ -3,7 +3,10 @@ package com.freak2freak.data.fake
 import com.freak2freak.domain.model.CompactUser
 import com.freak2freak.domain.model.Feedback
 import com.freak2freak.domain.model.FeedbackType
+import com.freak2freak.domain.model.Stats
 import com.freak2freak.domain.model.User
+
+val fakeStats = Stats(12, 9, 4)
 
 val mockUser = User(
     id = "u1",

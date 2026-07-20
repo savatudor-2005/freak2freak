@@ -272,7 +272,10 @@ private fun FeedbackCard(
 
             Spacer(modifier = Modifier.width(spaceMd))
 
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spaceXs)) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(spaceXs)
+            ) {
                 Text(
                     text = feedback.author.fullName.split(" ").first(),
                     style = FreakTheme.textStyles.labelSemibold,

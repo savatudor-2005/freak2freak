@@ -118,7 +118,13 @@ fun AppNavigation() {
                     })
                 }
                 composable<Routes.Profile> {
-                    ProfileScreen()
+                    ProfileScreen(
+                        onLogoutClick = {
+                            navController.navigate(Routes.Login) {
+                                popUpTo(0) { inclusive = true }
+                            }
+                        }
+                    )
                 }
             }
         }

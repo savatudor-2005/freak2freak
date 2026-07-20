@@ -46,7 +46,6 @@ fun FeedbackDetailsContent(
                 initials = feedback.author.initials,
                 avatarColor = feedback.author.avatarColor,
                 size = 48.dp,
-                onClick = onNavigateToProfile,
             )
 
             Spacer(modifier = Modifier.width(spaceMd))
