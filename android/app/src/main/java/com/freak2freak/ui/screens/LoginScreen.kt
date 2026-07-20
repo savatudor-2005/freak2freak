@@ -1,14 +1,18 @@
 package com.freak2freak.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -16,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.SecureTextField
@@ -30,16 +35,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.freak2freak.R
 import com.freak2freak.ui.components.FreakButton
 import com.freak2freak.ui.components.FreakHeader
+import com.freak2freak.ui.theme.FreakTheme
 import com.freak2freak.ui.theme.accentDefault
 import com.freak2freak.ui.theme.bgBase
 import com.freak2freak.ui.theme.bgSurface
 import com.freak2freak.ui.theme.cardShape
+import com.freak2freak.ui.theme.destructive
 import com.freak2freak.ui.theme.spaceLg
+import com.freak2freak.ui.theme.spaceMd
+import com.freak2freak.ui.theme.spaceSm
 import com.freak2freak.ui.theme.spaceXl
 import com.freak2freak.ui.theme.spaceXxl
 import com.freak2freak.ui.theme.textPrimary
@@ -48,6 +59,14 @@ import com.freak2freak.ui.theme.textPrimary
 @Composable
 fun LoginScreen(onLoginClick: () -> Unit)
 {
+    val emailState = rememberTextFieldState()
+    val passwordState = rememberTextFieldState()
+
+    var isError by rememberSaveable { mutableStateOf(false) }
+
+    var passwordHidden by rememberSaveable { mutableStateOf(true)}
+
+
     Box(
         modifier = Modifier.fillMaxSize().background(bgBase),
         contentAlignment = Alignment.BottomCenter,
@@ -67,9 +86,14 @@ fun LoginScreen(onLoginClick: () -> Unit)
             verticalArrangement = Arrangement.Center
         ) {
             TextField(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = spaceXl).height(56.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = spaceXl)
+                    .height(56.dp)
+                    .then(if (isError) Modifier.border(1.dp, destructive, cardShape) else Modifier)
+                ,
                 shape = cardShape,
-                state = rememberTextFieldState(),
+                state = emailState,
                 label = {Text("Enter your email")},
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = bgSurface,
@@ -84,10 +108,11 @@ fun LoginScreen(onLoginClick: () -> Unit)
 
             Spacer(modifier = Modifier.height(spaceLg))
 
-            var passwordHidden by rememberSaveable { mutableStateOf(true)}
-
             SecureTextField(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = spaceXl).height(56.dp),
+                modifier = Modifier.fillMaxWidth()
+                    .padding(horizontal = spaceXl)
+                    .height(56.dp)
+                    . then(if (isError) Modifier.border(1.dp, destructive, cardShape) else Modifier),
                 shape = cardShape,
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = bgSurface,
@@ -98,7 +123,7 @@ fun LoginScreen(onLoginClick: () -> Unit)
                     unfocusedTextColor = textPrimary,
                     cursorColor = accentDefault
                 ),
-                state = rememberTextFieldState(),
+                state = passwordState,
                 label = {Text("Enter your password")},
                 keyboardOptions =
                     KeyboardOptions(
@@ -120,11 +145,42 @@ fun LoginScreen(onLoginClick: () -> Unit)
                 },
             )
 
-            Spacer(modifier = Modifier.height(spaceLg))
+            if (isError) {
+                Spacer(modifier = Modifier.height(spaceMd))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = spaceXl),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.WarningAmber,
+                        contentDescription = "Error",
+                        tint = destructive,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(spaceSm))
+                    Text(
+                        text = stringResource(id = R.string.login_error),
+                        color = destructive,
+                        style = FreakTheme.textStyles.bodyMedium
+                    )
+                }
+                Spacer(modifier = Modifier.height(spaceMd))
+            } else {
+                Spacer(modifier = Modifier.height(spaceLg))
+            }
 
             FreakButton(
                 text = "Log in",
-                onClick = onLoginClick,
+                onClick = {
+                    if (emailState.text.isEmpty() || passwordState.text.isEmpty()) {
+                        isError = true
+                    } else {
+                        isError = false
+                        onLoginClick()
+                    }
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = spaceXl),

@@ -21,6 +21,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.freak2freak.ui.components.FreakBottomBar
 import com.freak2freak.ui.screens.HomeScreen
 import com.freak2freak.ui.screens.LoginScreen
@@ -68,7 +69,7 @@ fun AppNavigation() {
                             onItemSelected = { index ->
                                 selectedItemIndex = index
                                 when (index) {
-                                    0 -> navController.navigate(Routes.Home)
+                                    0 -> navController.navigate(Routes.Home())
                                     1 -> navController.navigate(Routes.PickAFreak)
                                     2 -> navController.navigate(Routes.Profile)
                                 }
@@ -94,11 +95,14 @@ fun AppNavigation() {
                 }
                 composable<Routes.Login> {
                    LoginScreen(
-                       onLoginClick = { navController.navigate(Routes.Home) }
+                       onLoginClick = { navController.navigate(Routes.Home()) }
                    )
                 }
-                composable<Routes.Home> {
+                composable<Routes.Home> { backStackEntry ->
+                    val homeRoute = backStackEntry.toRoute<Routes.Home>()
+
                     HomeScreen(
+                        initialTab = homeRoute.initialTab,
                         onNavigateToProfile = {
                             selectedItemIndex = 2
                             navController.navigate(Routes.Profile)
@@ -106,7 +110,12 @@ fun AppNavigation() {
                     )
                 }
                 composable<Routes.PickAFreak> {
-                    PickAFreakScreen()
+                    PickAFreakScreen(onFeedbackSent = {
+                        selectedItemIndex = 0
+                        navController.navigate(Routes.Home(initialTab = HomeTab.GIVEN)){
+                            popUpTo<Routes.Home> { inclusive = true }
+                        }
+                    })
                 }
                 composable<Routes.Profile> {
                     ProfileScreen()

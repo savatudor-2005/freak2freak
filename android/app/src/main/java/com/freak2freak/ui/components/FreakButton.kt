@@ -13,12 +13,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.freak2freak.ui.theme.FreakTheme
 import com.freak2freak.ui.theme.accentDefault
 import com.freak2freak.ui.theme.cardShape
 import com.freak2freak.ui.theme.spaceLg
+import com.freak2freak.ui.theme.spaceLg2
 import com.freak2freak.ui.theme.spaceSm
 import com.freak2freak.ui.theme.textPrimary
 
@@ -27,21 +29,33 @@ fun FreakButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    icon: ImageVector? = null
+    icon: ImageVector? = null,
+    leadingIcon: ImageVector? = null,
+    containerColor: Color = accentDefault,
+    contentColor: Color = textPrimary
 ) {
     Button(
         onClick = onClick,
         modifier = modifier.height(56.dp),
         shape = cardShape,
         colors = ButtonDefaults.buttonColors(
-            containerColor = accentDefault,
-            contentColor = textPrimary
+            containerColor = containerColor,
+            contentColor = contentColor
         )
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
+            if (leadingIcon != null) {
+                Spacer(modifier = Modifier.width(spaceSm))
+                Icon(
+                    imageVector = leadingIcon,
+                    contentDescription = null,
+                    modifier = Modifier.size(spaceLg2)
+                )
+            }
+
             Text(
                 text = text,
                 style = FreakTheme.textStyles.buttonLabel
@@ -54,7 +68,7 @@ fun FreakButton(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(spaceLg2)
                 )
             }
         }

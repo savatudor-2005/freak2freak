@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import com.freak2freak.R
 import com.freak2freak.domain.model.User
 import com.freak2freak.data.fake.mockTeamMembers
+import com.freak2freak.ui.components.FreakBottomSheet
 import com.freak2freak.ui.components.FreakButton
 import com.freak2freak.ui.components.FreakRow
 import com.freak2freak.ui.components.SearchBar
@@ -41,13 +42,17 @@ import com.freak2freak.ui.theme.textMuted
 import com.freak2freak.ui.theme.textPrimary
 
 @Composable
-fun PickAFreakScreen() {
+fun PickAFreakScreen(
+    onFeedbackSent: () -> Unit
+) {
     var query by remember { mutableStateOf("") }
     var selectedMember by remember { mutableStateOf<User?>(null) }
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val listState = rememberLazyListState()
-    
+
+    var showBottomSheet by remember { mutableStateOf(false) }
+
     val filteredMembers = remember(query) {
         if (query.isBlank()) {
             mockTeamMembers
@@ -55,56 +60,56 @@ fun PickAFreakScreen() {
             mockTeamMembers.filter { it.fullName.contains(query, ignoreCase = true) }
         }
     }
-    
+
     LaunchedEffect(Unit) {
         focusRequester.requestFocus()
     }
-    
+
     LaunchedEffect(listState.isScrollInProgress) {
         if (listState.isScrollInProgress) {
             focusManager.clearFocus()
         }
     }
-    
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(color = bgBase)
-            .padding(spaceXl)
-    ) {
-        Spacer(modifier = Modifier.height(spaceXl))
-            
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(color = bgBase)
+                .padding(spaceXl)
+        ) {
+            Spacer(modifier = Modifier.height(spaceXl))
+
             Text(
                 text = stringResource(R.string.pickafreak_screen_heading),
                 style = FreakTheme.textStyles.headingLarge,
                 color = textPrimary
             )
-            
+
             Spacer(modifier = Modifier.height(spaceXl))
-            
+
             SearchBar(
                 query = query,
                 onQueryChange = { query = it },
                 onClear = { query = "" },
                 focusRequester = focusRequester
             )
-            
+
             Spacer(modifier = Modifier.height(spaceXl))
-            
+
             val headerText = if (query.isBlank()) {
                 stringResource(R.string.blank_pickafreak_query_text, mockTeamMembers.size)
             } else {
                 stringResource(R.string.pickafreak_query_results_text, filteredMembers.size)
             }
-            
+
             Text(
                 text = headerText,
                 style = FreakTheme.textStyles.labelSemibold,
                 color = textMuted
             )
-            
+
             Spacer(modifier = Modifier.height(spaceLg))
-            
+
             LazyColumn(
                 state = listState,
                 modifier = Modifier.weight(1f).fillMaxWidth()
@@ -113,7 +118,7 @@ fun PickAFreakScreen() {
                     FreakRow(
                         user = user,
                         isSelected = user.id == selectedMember?.id,
-                        onClick = { 
+                        onClick = {
                             if (selectedMember?.id == user.id) {
                                 selectedMember = null
                             } else {
@@ -125,27 +130,36 @@ fun PickAFreakScreen() {
                     )
                 }
             }
-            
+
             AnimatedVisibility(visible = selectedMember != null) {
                 Column {
                     Spacer(modifier = Modifier.height(spaceLg))
-                    
+
                     val firstName = selectedMember?.fullName?.substringBefore(" ") ?: ""
                     FreakButton(
                         text = stringResource(R.string.continue_with_freak_button_text, firstName),
-                        onClick = { },
+                        onClick = { showBottomSheet = true },
                         modifier = Modifier.fillMaxWidth(),
                         icon = Icons.AutoMirrored.Filled.ArrowForward
                     )
                 }
             }
         }
+        FreakBottomSheet(
+            user = selectedMember ?: mockTeamMembers.first(),
+            isVisible = showBottomSheet,
+            onDismiss = { showBottomSheet = false },
+            onFeedbackSent = onFeedbackSent
+        )
+    }
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF1A1B17)
 @Composable
 private fun PickAFreakScreenPreview() {
     FreakTheme {
-        PickAFreakScreen()
+        PickAFreakScreen(
+            onFeedbackSent = { }
+        )
     }
 }

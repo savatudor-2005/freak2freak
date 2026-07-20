@@ -6,4 +6,15 @@
     <string name="pickafreak_query_results_text">%1$d RESULTS</string>
     <string name="continue_with_freak_button_text">Continue with %1$s</string>
     <string name="pickafreak_screen_heading">Pick a freak</string>
+    <string name="feedback_textfield_placeholder">Write your feedback here...</string>
+    <string name="login_error">Wrong email or password. Please try again.</string>
+    <string name="new_feedback">New feedback</string>
+    <string name="for_person_bottom_sheet">FOR</string>
+    <string name="type_button_bottom_sheet">TYPE</string>
+    <string name="kudos_bottom_sheet">Kudos</string>
+    <string name="grow_bottom_sheet">Grow</string>
+    <string name="message_box_bottom_sheet">MESSAGE</string>
+    <string name="send_it_bottom_sheet">Send it</string>
+
+
 </resources>

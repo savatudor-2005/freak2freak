@@ -18,15 +18,14 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Surface
 import androidx.compose.material3.SecondaryScrollableTabRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -37,9 +36,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import com.freak2freak.data.fake.mockGivenFeedback
 import com.freak2freak.data.fake.mockReceivedFeedback
 import com.freak2freak.data.fake.mockUser
@@ -48,6 +44,7 @@ import com.freak2freak.domain.model.User
 import com.freak2freak.ui.components.Avatar
 import com.freak2freak.ui.components.CategoryTag
 import com.freak2freak.ui.components.FeedbackDetailsContent
+import com.freak2freak.ui.navigation.HomeTab
 import com.freak2freak.ui.theme.FreakTheme
 import com.freak2freak.ui.theme.accentDefault
 import com.freak2freak.ui.theme.bgSurface
@@ -63,18 +60,24 @@ import com.freak2freak.ui.theme.spaceXs
 import com.freak2freak.ui.theme.textMuted
 import com.freak2freak.ui.theme.textPrimary
 import com.freak2freak.ui.theme.textSecondary
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
+    initialTab: HomeTab = HomeTab.RECEIVED,
     onNavigateToProfile: () -> Unit = {}
 ) {
     val currentUser = mockUser
     val receivedFeedback = mockReceivedFeedback
     val givenFeedback = mockGivenFeedback
 
-    var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedTab by remember { mutableStateOf(initialTab) }
     var selectedFeedback by remember { mutableStateOf<Feedback?>(null) }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
     val tabs = listOf("Received", "Given")
 
     Surface(
@@ -99,14 +102,14 @@ fun HomeScreen(
             // Tab Row
             FeedbackTabRow(
                 tabs = tabs,
-                selectedIndex = selectedTab,
-                onTabSelected = { selectedTab = it },
+                selectedIndex = selectedTab.ordinal,
+                onTabSelected = { selectedTab = HomeTab.entries[it] },
             )
 
             Spacer(modifier = Modifier.height(spaceLg))
 
             // Feedback List
-            val items = if (selectedTab == 0) receivedFeedback else givenFeedback
+            val items = if (selectedTab == HomeTab.RECEIVED) receivedFeedback else givenFeedback
 
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(spaceMd),
@@ -123,7 +126,6 @@ fun HomeScreen(
 
         // Feedback Details Bottom Sheet
         selectedFeedback?.let { feedback ->
-            val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
             ModalBottomSheet(
                 onDismissRequest = { selectedFeedback = null },
@@ -151,11 +153,12 @@ fun HomeScreen(
 
                 FeedbackDetailsContent(
                     feedback = feedback,
-                    isReceivedTab = selectedTab == 0,
+                    isReceivedTab = selectedTab == HomeTab.RECEIVED,
                     onNavigateToProfile = onNavigateToProfile,
                 )
             }
         }
+
     }
 }
 
