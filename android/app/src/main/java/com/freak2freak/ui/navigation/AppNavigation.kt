@@ -90,6 +90,11 @@ fun AppNavigation() {
                             navController.navigate(Routes.Login) {
                                 popUpTo(Routes.FakeSplashScreen) { inclusive = true }
                             }
+                        },
+                        onNavigateToHome = {
+                            navController.navigate(Routes.Home()) {
+                                popUpTo(Routes.FakeSplashScreen) { inclusive = true }
+                            }
                         }
                     )
                 }

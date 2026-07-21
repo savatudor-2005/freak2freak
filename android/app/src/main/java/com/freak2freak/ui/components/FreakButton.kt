@@ -32,10 +32,12 @@ fun FreakButton(
     icon: ImageVector? = null,
     leadingIcon: ImageVector? = null,
     containerColor: Color = accentDefault,
-    contentColor: Color = textPrimary
+    contentColor: Color = textPrimary,
+    enabled: Boolean = true,
 ) {
     Button(
         onClick = onClick,
+        enabled = enabled,
         modifier = modifier.height(56.dp),
         shape = cardShape,
         colors = ButtonDefaults.buttonColors(

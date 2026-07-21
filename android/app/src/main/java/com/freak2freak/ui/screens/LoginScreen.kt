@@ -28,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -39,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.freak2freak.R
 import com.freak2freak.ui.components.FreakButton
 import com.freak2freak.ui.components.FreakHeader
@@ -57,21 +59,29 @@ import com.freak2freak.ui.theme.textPrimary
 
 
 @Composable
-fun LoginScreen(onLoginClick: () -> Unit)
-{
+fun LoginScreen(onLoginClick: () -> Unit) {
+    val viewModel: LoginViewModel = viewModel()
+    val uiState = viewModel.uiState
+
     val emailState = rememberTextFieldState()
     val passwordState = rememberTextFieldState()
-
+    var passwordHidden by rememberSaveable { mutableStateOf(true) }
     var isError by rememberSaveable { mutableStateOf(false) }
 
-    var passwordHidden by rememberSaveable { mutableStateOf(true)}
+    LaunchedEffect(uiState.isLoggedIn) {
+        if (uiState.isLoggedIn) onLoginClick()
+    }
 
+    LaunchedEffect(uiState.error) {
+        if (uiState.error != null) isError = true
+    }
 
     Box(
-        modifier = Modifier.fillMaxSize().background(bgBase),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(bgBase),
         contentAlignment = Alignment.BottomCenter,
-    )
-    {
+    ) {
         FreakHeader(
             titleText = "freak\n2freak",
             horizontalAlignment = Alignment.Start,
@@ -90,17 +100,16 @@ fun LoginScreen(onLoginClick: () -> Unit)
                     .fillMaxWidth()
                     .padding(horizontal = spaceXl)
                     .height(56.dp)
-                    .then(if (isError) Modifier.border(1.dp, destructive, cardShape) else Modifier)
-                ,
+                    .then(if (isError) Modifier.border(1.dp, destructive, cardShape) else Modifier),
                 shape = cardShape,
                 state = emailState,
-                label = {Text("Enter your email")},
+                label = { Text("Enter your email") },
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = bgSurface,
                     unfocusedContainerColor = bgSurface,
                     focusedIndicatorColor = Color.Transparent,
-                     unfocusedIndicatorColor = Color.Transparent,
-                     focusedTextColor = textPrimary,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    focusedTextColor = textPrimary,
                     unfocusedTextColor = textPrimary,
                     cursorColor = accentDefault
                 ),
@@ -109,10 +118,11 @@ fun LoginScreen(onLoginClick: () -> Unit)
             Spacer(modifier = Modifier.height(spaceLg))
 
             SecureTextField(
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
                     .padding(horizontal = spaceXl)
                     .height(56.dp)
-                    . then(if (isError) Modifier.border(1.dp, destructive, cardShape) else Modifier),
+                    .then(if (isError) Modifier.border(1.dp, destructive, cardShape) else Modifier),
                 shape = cardShape,
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = bgSurface,
@@ -124,23 +134,18 @@ fun LoginScreen(onLoginClick: () -> Unit)
                     cursorColor = accentDefault
                 ),
                 state = passwordState,
-                label = {Text("Enter your password")},
-                keyboardOptions =
-                    KeyboardOptions(
-                        autoCorrectEnabled = false,
-                        keyboardType =
-                            if (passwordHidden) KeyboardType.Password else KeyboardType.Text,
-                    ),
-                textObfuscationMode =
-                    if(passwordHidden) TextObfuscationMode.RevealLastTyped
+                label = { Text("Enter your password") },
+                keyboardOptions = KeyboardOptions(
+                    autoCorrectEnabled = false,
+                    keyboardType = if (passwordHidden) KeyboardType.Password else KeyboardType.Text,
+                ),
+                textObfuscationMode = if (passwordHidden) TextObfuscationMode.RevealLastTyped
                 else TextObfuscationMode.Visible,
                 trailingIcon = {
-                    IconButton(onClick = {passwordHidden = !passwordHidden}) {
+                    IconButton(onClick = { passwordHidden = !passwordHidden }) {
                         val visibilityIcon =
-                            if(passwordHidden) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
-
-                        val description = if (passwordHidden) "Show password" else "Hide password"
-                        Icon(imageVector = visibilityIcon, contentDescription = description)
+                            if (passwordHidden) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
+                        Icon(imageVector = visibilityIcon, contentDescription = null)
                     }
                 },
             )
@@ -161,7 +166,7 @@ fun LoginScreen(onLoginClick: () -> Unit)
                     )
                     Spacer(modifier = Modifier.width(spaceSm))
                     Text(
-                        text = stringResource(id = R.string.login_error),
+                        text = uiState.error ?: stringResource(id = R.string.login_error),
                         color = destructive,
                         style = FreakTheme.textStyles.bodyMedium
                     )
@@ -172,20 +177,25 @@ fun LoginScreen(onLoginClick: () -> Unit)
             }
 
             FreakButton(
-                text = "Log in",
+                text = if (uiState.isLoading) "Logging in..." else "Log in",
                 onClick = {
                     if (emailState.text.isEmpty() || passwordState.text.isEmpty()) {
                         isError = true
                     } else {
                         isError = false
-                        onLoginClick()
+                        viewModel.login(
+                            email = emailState.text.toString(),
+                            password = passwordState.text.toString(),
+                        )
                     }
                 },
+                enabled = !uiState.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = spaceXl),
-                icon = Icons.AutoMirrored.Filled.ArrowForward
+                icon = Icons.AutoMirrored.Filled.ArrowForward,
             )
+
             Spacer(modifier = Modifier.height(spaceXxl))
         }
     }

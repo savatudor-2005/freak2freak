@@ -2,6 +2,7 @@ package com.freak2freak.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
@@ -25,18 +26,25 @@ import com.freak2freak.ui.theme.avatar10
 import com.freak2freak.ui.theme.avatarShape
 import com.freak2freak.ui.theme.bgBase
 
-fun avatarColorFromString(colorKey: String) = when (colorKey.lowercase()) {
-    "avatar1" -> avatar1
-    "avatar2" -> avatar2
-    "avatar3" -> avatar3
-    "avatar4" -> avatar4
-    "avatar5" -> avatar5
-    "avatar6" -> avatar6
-    "avatar7" -> avatar7
-    "avatar8" -> avatar8
-    "avatar9" -> avatar9
-    "avatar10" -> avatar10
-    else -> avatar1
+fun avatarColorFromString(colorKey: String): Color {
+    if (colorKey.startsWith("#")) {
+        return try {
+            Color(android.graphics.Color.parseColor(colorKey))
+        } catch (_: Exception) { avatar1 }
+    }
+    return when (colorKey.lowercase()) {
+        "avatar1"  -> avatar1
+        "avatar2"  -> avatar2
+        "avatar3"  -> avatar3
+        "avatar4"  -> avatar4
+        "avatar5"  -> avatar5
+        "avatar6"  -> avatar6
+        "avatar7"  -> avatar7
+        "avatar8"  -> avatar8
+        "avatar9"  -> avatar9
+        "avatar10" -> avatar10
+        else       -> avatar1
+    }
 }
 
 @Composable

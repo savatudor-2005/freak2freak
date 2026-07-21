@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,7 +39,15 @@ import com.freak2freak.ui.theme.textPrimary
 import com.freak2freak.ui.theme.textSecondary
 
 @Composable
-fun ProfileScreen(onLogoutClick: () -> Unit = {}) {
+fun ProfileScreen(
+    onLogoutClick: () -> Unit = {},
+    viewModel: ProfileViewModel = viewModel(),
+) {
+    val uiState = viewModel.uiState
+
+    LaunchedEffect(uiState.loggedOut) {
+        if (uiState.loggedOut) onLogoutClick()
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -114,7 +124,7 @@ fun ProfileScreen(onLogoutClick: () -> Unit = {}) {
         
         Spacer(modifier = Modifier.weight(1f))
         
-        LogOutButton(onClick = onLogoutClick)
+        LogOutButton(onClick = viewModel::logout)
     }
 }
 
