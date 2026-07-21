@@ -2,11 +2,11 @@ import Foundation
 import Testing
 @testable import Freak2Freak
 
-/// End-to-end tests for the login flow against the **local** backend
-/// (`http://localhost:8080/v1`, started with `make run` in `freak2freak-be`).
+/// End-to-end tests for the login flow against the backend
+/// (``APIConfig/baseURL``).
 ///
 /// These are real network + real Keychain tests, not mocks — they prove the
-/// whole stack (Endpoint → APIClient → DTO mapping → TokenStore) works and that
+/// whole stack (Endpoint → APIClient → decoding → TokenStore) works and that
 /// the issued token actually survives a "relaunch".
 struct AuthIntegrationTests {
 
@@ -26,28 +26,27 @@ struct AuthIntegrationTests {
         let store = makeStore()
         await store.clear() // start from a clean slate
 
-        let client = APIClient(tokenStore: store) // baseURL defaults to localhost
-        let repository = DefaultAuthRepository(client: client, tokenStore: store)
+        let client = APIClient(tokenStore: store)
+        let service = LiveAuthService(client: client, tokenStore: store)
 
-        // 1. Real login round-trip against the local backend.
-        let session = try await repository.login(
+        // 1. Real login round-trip against the backend.
+        let user = try await service.login(
             email: "andrei@agilefreaks.com",
             password: "password"
         )
-        #expect(!session.token.isEmpty)
-        #expect(session.user.email == "andrei@agilefreaks.com")
-        #expect(session.user.fullName == "Andrei Popescu")
+        #expect(user.email == "andrei@agilefreaks.com")
+        #expect(user.fullName == "Andrei Popescu")
 
-        // 2. The token was persisted to the Keychain by the repository.
+        // 2. The token was persisted to the Keychain by the service.
         let saved = await store.token
-        #expect(saved == session.token)
+        #expect(saved?.isEmpty == false)
 
         // 3. A BRAND-NEW store instance — exactly what happens on the next app
         //    launch — reads the same token back. This is the "survives relaunch"
         //    proof: nothing is held in memory, it comes from the Keychain.
         let freshStoreAsOnNextLaunch = makeStore()
         let restored = await freshStoreAsOnNextLaunch.token
-        #expect(restored == session.token)
+        #expect(restored == saved)
 
         // 4. Cleanup: clearing (as logout does) removes it for good.
         await freshStoreAsOnNextLaunch.clear()
@@ -58,13 +57,13 @@ struct AuthIntegrationTests {
     @Test
     func loginWithWrongPasswordSurfacesServerError() async throws {
         let store = makeStore()
-        let repository = DefaultAuthRepository(
+        let service = LiveAuthService(
             client: APIClient(tokenStore: store),
             tokenStore: store
         )
 
         do {
-            _ = try await repository.login(
+            _ = try await service.login(
                 email: "andrei@agilefreaks.com",
                 password: "definitely-wrong"
             )
@@ -86,22 +85,26 @@ struct AuthIntegrationTests {
         await store.clear()
 
         let client = APIClient(tokenStore: store)
-        let repository = DefaultAuthRepository(client: client, tokenStore: store)
+        let service = LiveAuthService(client: client, tokenStore: store)
 
-        let session = try await repository.login(
+        _ = try await service.login(
             email: "andrei@agilefreaks.com",
             password: "password"
         )
         let saved = await store.token
-        #expect(saved == session.token)
+        #expect(saved?.isEmpty == false)
 
         // Server-side revocation: the first logout with the valid token returns
         // 204; reusing the SAME token afterwards is rejected because it's now
         // revoked. (We call the client directly so the token isn't cleared yet.)
-        try await client.sendExpectingNoContent(.logout)
+        try await client.sendExpectingNoContent(
+            Endpoint(path: "/auth/logout", method: .post)
+        )
 
         do {
-            try await client.sendExpectingNoContent(.logout)
+            try await client.sendExpectingNoContent(
+                Endpoint(path: "/auth/logout", method: .post)
+            )
             Issue.record("Expected the revoked token to be rejected on reuse")
         } catch let error as APIError {
             guard case let .server(status, _, _) = error else {
@@ -111,9 +114,9 @@ struct AuthIntegrationTests {
             #expect(status == 401)
         }
 
-        // The repository's logout() always clears the local token, even when the
+        // The service's logout() always clears the local token, even when the
         // (already-revoked) server call fails.
-        await repository.logout()
+        await service.logout()
         let afterLogout = await store.token
         #expect(afterLogout == nil)
     }

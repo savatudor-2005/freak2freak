@@ -3,7 +3,7 @@ import SwiftUI
 struct LogoutButtonView: View {
     @Environment(Router.self) private var router
 
-    private let authRepository: AuthRepository = DefaultAuthRepository()
+    private let authService: AuthService = LiveAuthService()
 
     var frameLogoutWidth: CGFloat = 334
     var frameLogoutHeight: CGFloat = 56
@@ -33,7 +33,7 @@ struct LogoutButtonView: View {
 
     private func logOut() {
         Task {
-            await authRepository.logout()   // revokes + clears the token
+            await authService.logout()   // revokes + clears the token
             router.popToRoot()
             router.navigate(to: .login)
         }

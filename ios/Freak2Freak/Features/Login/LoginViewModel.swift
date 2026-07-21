@@ -1,6 +1,6 @@
 import Foundation
 
-/// State + logic for the login screen. Depends only on the ``AuthRepository``
+/// State + logic for the login screen. Depends only on the ``AuthService``
 /// abstraction, and stays navigation-free — it exposes `didAuthenticate` and
 /// the `View` decides where to go next.
 @Observable
@@ -15,10 +15,10 @@ final class LoginViewModel {
     private(set) var errorMessage: String?
     private(set) var didAuthenticate = false
 
-    private let repository: AuthRepository
+    private let service: AuthService
 
-    init(repository: AuthRepository = DefaultAuthRepository()) {
-        self.repository = repository
+    init(service: AuthService = LiveAuthService()) {
+        self.service = service
     }
 
     /// Whether the login button should be enabled.
@@ -34,7 +34,7 @@ final class LoginViewModel {
         defer { isLoading = false }
 
         do {
-            _ = try await repository.login(
+            _ = try await service.login(
                 email: email.trimmingCharacters(in: .whitespacesAndNewlines),
                 password: password
             )

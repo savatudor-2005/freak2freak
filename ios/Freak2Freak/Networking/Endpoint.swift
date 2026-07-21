@@ -1,13 +1,28 @@
 import Foundation
 
 /// A self-describing API endpoint: a value that turns itself into a `URLRequest`.
-/// Declare endpoints as static factories per feature (see `AuthEndpoint.swift`).
+/// Each feature builds its endpoints inline in its own service (see `AuthService`).
 struct Endpoint {
     let path: String                 // appended to APIConfig.baseURL, e.g. "/auth/login"
     let method: HTTPMethod
     var queryItems: [URLQueryItem] = []
     var body: Data? = nil            // already-encoded JSON for POST/PUT
     var requiresAuth: Bool = true    // attaches the bearer token when true
+
+    /// Build an endpoint whose body is an `Encodable` value serialized to JSON.
+    static func json<Body: Encodable>(
+        _ path: String,
+        method: HTTPMethod,
+        body: Body,
+        requiresAuth: Bool = true
+    ) throws -> Endpoint {
+        Endpoint(
+            path: path,
+            method: method,
+            body: try JSONEncoder().encode(body),
+            requiresAuth: requiresAuth
+        )
+    }
 
     func urlRequest(baseURL: URL, token: String?) throws -> URLRequest {
         guard var components = URLComponents(
