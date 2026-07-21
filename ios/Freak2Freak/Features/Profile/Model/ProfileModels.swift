@@ -8,12 +8,14 @@ import Foundation
 // the same shape.
 
 /// The current user's profile plus their feedback counts.
+
 struct Profile: Equatable, Decodable, Sendable {
-    let fullName: String
-    let initials: String
-    let team: String
-    let location: String
-    let receivedCount: Int
-    let givenCount: Int
-    let thisWeekCount: Int
+    let user: User
+    let stats: Stats
+}
+
+struct Stats: Equatable, Decodable, Sendable {
+    let received: Int
+    let given: Int
+    let thisWeek: Int
 }

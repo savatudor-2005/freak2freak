@@ -16,8 +16,6 @@ struct LiveProfileService: ProfileService {
     }
 
     func fetchProfile() async throws -> Profile {
-        // TODO (students): call the real endpoint, e.g.
-        //   try await client.send(Endpoint(path: "/me", method: .get))
-        throw APIError.notAuthenticated
+        return try await client.send(Endpoint(path: "/users/me", method: .get))
     }
 }
