@@ -22,7 +22,7 @@ struct HomeView: View {
                 )
                     .padding(.top, Padding.sm2)
 
-                RecievedGivenSegment(selected: $selectedFilter)
+                ReceivedGivenSegment(selected: $selectedFilter)
                     .padding(.top, Padding.xxl)
 
                 ScrollView {

@@ -6,7 +6,7 @@ struct ProfileView: View {
     var body: some View {
         VStack(spacing: Padding.none) {
             if viewModel.isLoading && viewModel.profile == nil {
-                ProgressView("Se incarca profilul...")
+                ProgressView("Profile is Loading...")
                     .padding(.top, Padding.xl)
             } else if let errorMessage = viewModel.errorMessage {
                 Text(errorMessage)

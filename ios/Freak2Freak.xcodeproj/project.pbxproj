@@ -10,7 +10,6 @@
 		1029A0BE8FBD5986A9935B4D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5B15DB5AF2A709DD87F02198 /* Assets.xcassets */; };
 		144CDD0CB25F6523E59467F6 /* Router.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB23C808E52ECC7E732BF044 /* Router.swift */; };
 		1605FAC70FFDCF04A8208A72 /* Freak2FreakApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D97B4963988BF406509A7D /* Freak2FreakApp.swift */; };
-		35C129236A0067C788545EC9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE1CD5EAD37EE7672BF0382E /* ContentView.swift */; };
 		954D21910BDFB357100F9724 /* Padding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DABBC7E5D805F3B9116F5A5 /* Padding.swift */; };
 		975E742F30066A6900331704 /* Inter18pt-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 975E742B30066A6900331704 /* Inter18pt-Medium.ttf */; };
 		975E743030066A6900331704 /* Inter18pt-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 975E742C30066A6900331704 /* Inter18pt-Regular.ttf */; };
@@ -46,7 +45,6 @@
 		975E743D30066B4B00331704 /* Font+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Font+Extension.swift"; sourceTree = "<group>"; };
 		97AC27623004D405009328F9 /* Radius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Radius.swift; sourceTree = "<group>"; };
 		A1BCC4C03000E25600FFE131 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
-		BE1CD5EAD37EE7672BF0382E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		FB23C808E52ECC7E732BF044 /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -93,7 +91,6 @@
 			isa = PBXGroup;
 			children = (
 				68D97B4963988BF406509A7D /* Freak2FreakApp.swift */,
-				BE1CD5EAD37EE7672BF0382E /* ContentView.swift */,
 				DC36A66A243F86CC8B4B9CA6 /* Navigation */,
 				963E4BF6B41052EB0FA620F3 /* DesignSystem */,
 				2668CA2E06EA082D61F6D4C4 /* Networking */,
@@ -308,7 +305,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				1605FAC70FFDCF04A8208A72 /* Freak2FreakApp.swift in Sources */,
-				35C129236A0067C788545EC9 /* ContentView.swift in Sources */,
 				144CDD0CB25F6523E59467F6 /* Router.swift in Sources */,
 				954D21910BDFB357100F9724 /* Padding.swift in Sources */,
 				EB4B2A3EFE827B2211597B87 /* Typography.swift in Sources */,
