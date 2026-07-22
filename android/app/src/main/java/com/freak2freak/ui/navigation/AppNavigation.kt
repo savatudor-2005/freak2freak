@@ -2,20 +2,12 @@ package com.freak2freak.ui.navigation
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -28,14 +20,6 @@ import com.freak2freak.ui.screens.LoginScreen
 import com.freak2freak.ui.screens.PickAFreakScreen
 import com.freak2freak.ui.screens.ProfileScreen
 
-data class BottomNavigationItem(
-    val title: String,
-    val selectedIcon: ImageVector,
-    val unselectedIcon: ImageVector,
-    val hasNews: Boolean,
-    val badgeCount: Int? = null,
-)
-
 
 @Composable
 fun AppNavigation() {
@@ -47,13 +31,6 @@ fun AppNavigation() {
             currentDestination?.hasRoute<Routes.FakeSplashScreen>() != true &&
             currentDestination?.hasRoute<Routes.PickAFreak>() != true
 
-    val items = listOf(
-        BottomNavigationItem("Home", Icons.Filled.Home, Icons.Outlined.Home, false),
-        BottomNavigationItem("Add", Icons.Filled.Home, Icons.Outlined.Home, false),
-        BottomNavigationItem("Profile", Icons.Filled.Home, Icons.Outlined.Home, false)
-    )
-
-    var selectedItemIndex by rememberSaveable { mutableStateOf(0) }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -62,29 +39,24 @@ fun AppNavigation() {
         Scaffold(
             bottomBar = {
                 if (showBottomBar) {
-                    NavigationBar {
-                        FreakBottomBar(
-                            items = items,
-                            selectedItemIndex = selectedItemIndex,
-                            onItemSelected = { index ->
-                                selectedItemIndex = index
-                                when (index) {
-                                    0 -> navController.navigate(Routes.Home())
-                                    1 -> navController.navigate(Routes.PickAFreak)
-                                    2 -> navController.navigate(Routes.Profile)
-                                }
-                            }
-                        )
-                    }
+                    FreakBottomBar(
+                        items = bottomNavItems,
+                        currentDestination = currentDestination,
+                        onItemSelected = {
+                            navController.navigate(it.route)
+                        }
+                    )
                 }
             }
         ) { innerPadding ->
             NavHost(
                 navController = navController,
                 startDestination = Routes.FakeSplashScreen,
-                modifier = Modifier.fillMaxSize().padding(innerPadding)
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
             ) {
-                composable<Routes.FakeSplashScreen>{
+                composable<Routes.FakeSplashScreen> {
                     SplashScreen(
                         onNavigateToLogin = {
                             navController.navigate(Routes.Login) {
@@ -99,9 +71,9 @@ fun AppNavigation() {
                     )
                 }
                 composable<Routes.Login> {
-                   LoginScreen(
-                       onLoginClick = { navController.navigate(Routes.Home()) }
-                   )
+                    LoginScreen(
+                        onLoginClick = { navController.navigate(Routes.Home()) }
+                    )
                 }
                 composable<Routes.Home> { backStackEntry ->
                     val homeRoute = backStackEntry.toRoute<Routes.Home>()
@@ -109,15 +81,13 @@ fun AppNavigation() {
                     HomeScreen(
                         initialTab = homeRoute.initialTab,
                         onNavigateToProfile = {
-                            selectedItemIndex = 2
                             navController.navigate(Routes.Profile)
                         }
                     )
                 }
                 composable<Routes.PickAFreak> {
                     PickAFreakScreen(onFeedbackSent = {
-                        selectedItemIndex = 0
-                        navController.navigate(Routes.Home(initialTab = HomeTab.GIVEN)){
+                        navController.navigate(Routes.Home(initialTab = HomeTab.GIVEN)) {
                             popUpTo<Routes.Home> { inclusive = true }
                         }
                     })

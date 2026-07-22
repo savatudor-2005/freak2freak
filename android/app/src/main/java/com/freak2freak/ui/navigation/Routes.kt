@@ -1,20 +1,20 @@
 package com.freak2freak.ui.navigation
 
 import kotlinx.serialization.Serializable
-
+@Serializable
 enum class HomeTab{
     RECEIVED,
     GIVEN
 }
 sealed class Routes{
     @Serializable
-    data class Home(val initialTab: HomeTab = HomeTab.RECEIVED)
+    data class Home(val initialTab: HomeTab = HomeTab.RECEIVED) : Routes()
     @Serializable
-    data object PickAFreak
+    data object PickAFreak: Routes()
     @Serializable
-    data object Profile
+    data object Profile: Routes()
     @Serializable
-    data object Login
+    data object Login: Routes()
     @Serializable
-    data object FakeSplashScreen
+    data object FakeSplashScreen: Routes()
 }
