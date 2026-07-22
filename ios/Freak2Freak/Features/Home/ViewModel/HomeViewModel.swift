@@ -1,7 +1,5 @@
 import Foundation
 
-/// State + logic for the home feed. Depends only on the ``HomeService``
-/// abstraction and exposes the received/given split the View renders.
 @Observable
 @MainActor
 final class HomeViewModel {

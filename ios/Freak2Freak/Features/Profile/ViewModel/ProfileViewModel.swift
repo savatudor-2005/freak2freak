@@ -1,10 +1,5 @@
 import Foundation
 
-/// State + logic for the profile screen. Depends only on the ``ProfileService``
-/// abstraction.
-///
-/// TODO (students): call `load()` from `ProfileView` (e.g. in `.task { }`) and
-/// render `profile` instead of the hardcoded sample data.
 @Observable
 @MainActor
 final class ProfileViewModel {

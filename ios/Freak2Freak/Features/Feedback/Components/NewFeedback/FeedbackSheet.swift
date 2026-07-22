@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct FeedbackSheet: View {
-    let recipientName: String?
+    let recipient: Freak?
     var onBack: () -> Void
     
     var body: some View {
@@ -22,6 +22,6 @@ struct FeedbackSheet: View {
     }
 }
 
-#Preview {
-    FeedbackSheet(recipientName: "Mihai", onBack: {})
-}
+//#Preview {
+//    FeedbackSheet()
+//}

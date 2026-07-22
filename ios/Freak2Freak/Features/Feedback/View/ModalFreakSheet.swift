@@ -1,11 +1,9 @@
 import SwiftUI
 
 struct ModalFreakSheet: View {
+    @Bindable var viewModel: NewFeedbackViewModel
     var onSend: () -> Void
 
-    @State private var viewModel = NewFeedbackViewModel()
-
-    @State private var showFeedback: Bool = false
     @State private var currentDetent: PresentationDetent = .fraction(0.8)
 
     var body: some View {
@@ -13,12 +11,12 @@ struct ModalFreakSheet: View {
             Color.bgBase
                 .ignoresSafeArea()
 
-            if showFeedback {
+            if viewModel.step == .newFeedback {
                 ModalNewFeedback(
-                    recipientName: viewModel.selectedFreak?.fullName,
+                    viewModel: viewModel,
                     onBack: {
                         withAnimation(.easeInOut) {
-                            showFeedback = false
+                            viewModel.step = .pickFreak
                         }
                     },
                     onSend: onSend
@@ -75,7 +73,7 @@ struct ModalFreakSheet: View {
                                 systemImage: "arrow.right"
                             ) {
                                 withAnimation(.easeInOut) {
-                                    showFeedback = true
+                                    viewModel.step = .newFeedback
                                 }
                             }
                             .padding(.bottom, Padding.xxxl)
@@ -108,7 +106,6 @@ struct ModalFreakSheet: View {
     private var searchBar: some View {
         TextField(
             "",
-            // Legăm bara de text la manager
             text: $viewModel.searchText,
             prompt: Text("Search by name or team").foregroundStyle(Color.textMuted)
         )
@@ -130,7 +127,6 @@ struct ModalFreakSheet: View {
                 Image(systemName: "circle.fill")
                     .font(.system(size: 3))
 
-                // Afișăm numărul corect de colegi găsiți
                 Text("\(viewModel.filteredFreaks.count)")
                     .font(.inter(.semibold, 12))
             }
@@ -142,5 +138,8 @@ struct ModalFreakSheet: View {
 }
 
 #Preview {
-    ModalFreakSheet(onSend: {})
+    ModalFreakSheet(
+        viewModel: NewFeedbackViewModel(),
+        onSend: {}
+    )
 }

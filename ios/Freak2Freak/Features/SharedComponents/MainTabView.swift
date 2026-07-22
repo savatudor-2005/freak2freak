@@ -5,12 +5,12 @@ enum AppTab {
     case profile
 }
 
-/// Shell that keeps the `BottomTabView` fixed in place and only swaps the
-/// content above it when switching tabs, so the tab bar never moves.
 struct MainTabView: View {
     @State private var selectedTab: AppTab = .home
     @State private var isShowingFeedback = false
     @State private var homeFilter: String = "Received"
+    @State private var viewModel = NewFeedbackViewModel()
+    @State private var homeViewModel = HomeViewModel()
 
     var body: some View {
         VStack(spacing: Padding.none) {
@@ -24,11 +24,27 @@ struct MainTabView: View {
         }
         .background(Color.bgBase.ignoresSafeArea())
         .sheet(isPresented: $isShowingFeedback) {
-            ModalFreakSheet(onSend: {
-                isShowingFeedback = false
-                selectedTab = .home
-                homeFilter = "Given"
-            })
+            ModalFreakSheet(
+                viewModel: viewModel,
+                onSend: {
+                    Task { await viewModel.send() }
+                }
+            )
+        }
+        .background {
+            FeedbackObserver(
+                didSend: viewModel.didSend,
+                onSendAcknowledged: {
+                    isShowingFeedback = false
+                    selectedTab = .home
+                    homeFilter = "Given"
+                    Task { @MainActor in
+                        viewModel.reset()
+                        
+                        await homeViewModel.load()
+                    }
+                }
+            )
         }
     }
 
@@ -36,10 +52,25 @@ struct MainTabView: View {
     private var content: some View {
         switch selectedTab {
         case .home:
-            HomeView(selectedFilter: $homeFilter)
+            HomeView(viewModel: homeViewModel, selectedFilter: $homeFilter)
         case .profile:
             ProfileView()
         }
+    }
+}
+
+private struct FeedbackObserver: View {
+    let didSend: Bool
+    let onSendAcknowledged: () -> Void
+
+    var body: some View {
+        Color.clear
+            .frame(width: 0, height: 0)
+            .onChange(of: didSend, initial: false) { _, newValue in
+                if newValue {
+                    onSendAcknowledged()
+                }
+            }
     }
 }
 

@@ -22,13 +22,16 @@ struct LiveFeedbackService: FeedbackService {
         // TODO (students): call the real endpoint, e.g.
         //   try await client.send(Endpoint(path: "/users", method: .get))
         let response: FreakResponse = try await client.send(Endpoint (path: "/users", method: .get))
-        
+
         return response.items
     }
 
     func submit(_ feedback: NewFeedbackRequest) async throws {
-        // TODO (students): POST the feedback, e.g.
-        //let endpoint = try Endpoint.json("/feedback", method: .post, body: feedback)
-        //try await client.sendExpectingNoContent(endpoint)
+        let endpoint = try Endpoint.json(
+            "/feedback",
+            method: .post,
+            body: feedback
+        )
+        try await client.sendExpectingNoContent(endpoint)
     }
 }

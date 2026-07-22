@@ -1,11 +1,5 @@
 import Foundation
 
-/// A single feedback item shown in the home feed.
-///
-/// The JSON for each item is `author` / `recipient` objects (not flat fields).
-/// The `direction` field is not in the JSON — the service stamps it based on
-/// which `?direction=` query param produced the item, so the ViewModel can
-/// keep its simple filter.
 struct Feedback: Identifiable, Equatable, Sendable {
     let id: String
     let author: FeedbackUser

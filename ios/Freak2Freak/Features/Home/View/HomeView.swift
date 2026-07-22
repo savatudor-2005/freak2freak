@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct HomeView: View {
-    @State private var viewModel = HomeViewModel()
+    var viewModel: HomeViewModel
     @Binding var selectedFilter: String
     @State private var selectedItem: Feedback?
 
@@ -27,9 +27,15 @@ struct HomeView: View {
                     VStack(spacing: Padding.lg) {
                         ForEach(displayedItems) { item in
                             HomeFeedbackCard(
-                                userName: item.author.fullName,
-                                userInitials: item.author.initials,
-                                timeAgo: item.createdAt.formatted(.relative(presentation: .named)),
+                                userName: selectedFilter == "Received"
+                                    ? item.author.fullName
+                                    : item.recipient.fullName,
+                                userInitials: selectedFilter == "Received"
+                                    ? item.author.initials
+                                    : item.recipient.initials,
+                                timeAgo: item.createdAt.formatted(
+                                    .relative(presentation: .named)
+                                ),
                                 message: item.message,
                                 badgeText: item.type.uppercased(),
                                 typeOfCard: selectedFilter,
@@ -41,6 +47,9 @@ struct HomeView: View {
                     .padding(.top, cardsTopPadding)
                 }
                 .frame(maxHeight: .infinity)
+                .refreshable {
+                    await viewModel.load()
+                }
             }
         }
         .task {
@@ -48,9 +57,13 @@ struct HomeView: View {
         }
         .sheet(item: $selectedItem) { item in
             ModalFeedbackDetails(
-                userName: item.author.fullName,
-                userInitials: item.author.initials,
-                timeAgo: item.createdAt.formatted(.relative(presentation: .named)),
+                userName: selectedFilter == "Received"
+                    ? item.author.fullName : item.recipient.fullName,
+                userInitials: selectedFilter == "Received"
+                    ? item.author.initials : item.recipient.initials,
+                timeAgo: item.createdAt.formatted(
+                    .relative(presentation: .named)
+                ),
                 message: item.message,
                 badgeText: item.type.uppercased(),
                 typeOfCard: selectedFilter
@@ -68,6 +81,6 @@ struct HomeView: View {
 #Preview {
     let previewRouter = Router()
 
-    HomeView(selectedFilter: .constant("Received"))
+    HomeView(viewModel: HomeViewModel(), selectedFilter: .constant("Received"))
         .environment(previewRouter)
 }

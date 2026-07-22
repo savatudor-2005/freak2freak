@@ -1,12 +1,7 @@
 import SwiftUI
 
 struct FeedbackTypeView: View {
-    @State private var selectedType: FeedbackType = .kudos
-
-    enum FeedbackType: String {
-        case kudos = "Kudos"
-        case grow = "Grow"
-    }
+    @Binding var selection: FeedbackKind
 
     var body: some View {
         VStack(alignment: .leading, spacing: Padding.sm) {
@@ -21,19 +16,19 @@ struct FeedbackTypeView: View {
         }
     }
 
-    private func feedbackButton(for type: FeedbackType) -> some View {
-        let isSelected = selectedType == type
+    private func feedbackButton(for kind: FeedbackKind) -> some View {
+        let isSelected = selection == kind
         return Button(action: {
             withAnimation(.easeInOut(duration: 0.2)) {
-                selectedType = type
+                selection = kind
             }
         }) {
             HStack {
-                Image(systemName: type == .kudos ? "bolt" : "leaf")
+                Image(systemName: kind == .kudos ? "bolt" : "leaf")
                     .fontWeight(isSelected ? .semibold : .regular)
                     .foregroundColor(Color.textPrimary)
 
-                Text(type.rawValue)
+                Text(kind.displayName)
                     .font(.inter(isSelected ? .semibold : .regular, 15))
                     .foregroundColor(
                         isSelected ? Color.textPrimary : Color.textSecondary
@@ -57,5 +52,5 @@ struct FeedbackTypeView: View {
 }
 
 #Preview {
-    FeedbackTypeView()
+    FeedbackTypeView(selection: .constant(.kudos))
 }

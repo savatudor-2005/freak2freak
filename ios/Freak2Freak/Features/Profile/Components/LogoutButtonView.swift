@@ -33,7 +33,7 @@ struct LogoutButtonView: View {
 
     private func logOut() {
         Task {
-            await authService.logout()   // revokes + clears the token
+            await authService.logout()  
             router.popToRoot()
             router.navigate(to: .login)
         }

@@ -1,12 +1,8 @@
 import Foundation
 
-/// Networking for the home feed. Mirrors `AuthService`: define a protocol the
-/// ViewModel depends on, plus a `Live...` implementation that builds its own
-/// endpoints and calls the shared ``APIClient``.
 protocol HomeService: Sendable {
-    /// Fetch the current user's feedback for a single direction. The service
-    /// stamps `direction` on each item so callers don't need to track it.
     func fetchFeedback(direction: Feedback.DirectionType) async throws -> [Feedback]
+    
     func fetchAllFeedback() async throws -> [Feedback]
 }
 

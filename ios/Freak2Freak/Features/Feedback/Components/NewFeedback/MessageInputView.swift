@@ -1,8 +1,7 @@
 import SwiftUI
 
 struct MessageInputView: View {
-    @State private var messageText: String =
-        "Your code review on the auth PR was really helpful and kind."
+    @Binding var message: String
 
     let maxCharacters: Int = 500
 
@@ -32,25 +31,25 @@ struct MessageInputView: View {
     }
 
     private var textEditor: some View {
-        TextEditor(text: $messageText)
+        TextEditor(text: $message)
             .font(.inter(.regular, 15))
             .foregroundColor(Color.textPrimary)
             .scrollContentBackground(.hidden)
             .frame(height: 130)
             .padding(.horizontal, Padding.lg)
             .padding(.top, Padding.lg)
-            .onChange(of: messageText) { oldValue, newValue in
+            .onChange(of: message) { oldValue, newValue in
                 if newValue.count > maxCharacters {
-                    messageText = String(newValue.prefix(maxCharacters))
+                    message = String(newValue.prefix(maxCharacters))
                 }
             }
     }
 
     private var textMessageCount: some View {
-        Text("\(messageText.count) / \(maxCharacters)")
+        Text("\(message.count) / \(maxCharacters)")
             .font(.inter(.regular, 12))
             .foregroundColor(
-                messageText.count < maxCharacters
+                message.count < maxCharacters
                     ? Color.textMuted : Color.destructive
             )
             .frame(maxWidth: .infinity, alignment: .trailing)
@@ -59,5 +58,5 @@ struct MessageInputView: View {
 }
 
 #Preview {
-    MessageInputView()
+    MessageInputView(message: .constant(""))
 }

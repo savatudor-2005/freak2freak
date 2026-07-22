@@ -1,30 +1,39 @@
 import SwiftUI
 
 struct ModalNewFeedback: View {
-    let recipientName: String?
+    @Bindable var viewModel: NewFeedbackViewModel
     var onBack: () -> Void
     var onSend: () -> Void
 
     var body: some View {
         VStack(spacing: Padding.xl) {
-
-            FeedbackSheet(recipientName: recipientName, onBack: onBack)
+            FeedbackSheet(recipient: viewModel.selectedFreak, onBack: onBack)
                 .padding(.top, Padding.xxxl2)
                 .padding(.horizontal, Padding.xl)
 
-            RecipientSelectorView(selectedName: recipientName ?? "")
+            RecipientSelectorView(selectedName: viewModel.selectedFreak?.fullName ?? "")
 
-            FeedbackTypeView()
+            FeedbackTypeView(selection: $viewModel.type)
 
-            MessageInputView()
+            MessageInputView(message: $viewModel.message)
 
             Spacer()
 
-            PrimaryButton(label: "Send It", systemImage: "bolt") {
-                onSend()
+            PrimaryButton(label: "Send It", systemImage: "bolt", action: onSend)
+                .disabled(!viewModel.canSend)
+                .opacity(viewModel.canSend ? 1 : 0.6)
+                .overlay {
+                    if viewModel.isLoading { ProgressView().tint(.white) }
+                }
+                .padding(.horizontal, Padding.xl2)
+                .padding(.bottom, Padding.xl)
+
+            if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+                    .font(.interBody)
+                    .foregroundStyle(.destructive)
+                    .padding(.horizontal, Padding.xl2)
             }
-            .padding(.horizontal, Padding.xl2)
-            .padding(.bottom, Padding.xl)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.bgBase.ignoresSafeArea())
@@ -32,5 +41,9 @@ struct ModalNewFeedback: View {
 }
 
 #Preview {
-    ModalNewFeedback(recipientName: "Mihai", onBack: {}, onSend: {})
+    ModalNewFeedback(
+        viewModel: NewFeedbackViewModel(),
+        onBack: {},
+        onSend: {}
+    )
 }

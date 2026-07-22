@@ -14,8 +14,6 @@ struct SplashView: View {
         }
         .task {
             try? await Task.sleep(for: .seconds(1.5))
-            // Session restore: skip login if a token was persisted. (Production
-            // would also validate it and fall back to login when expired.)
             let hasSession = await KeychainTokenStore.shared.token != nil
             router.navigate(to: hasSession ? .home : .login)
         }

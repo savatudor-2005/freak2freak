@@ -1,5 +1,4 @@
 import Foundation
-import SwiftUI
 
 /// State + logic for the "Pick a freak" + "New feedback" flow. Depends only on
 /// the ``FeedbackService`` abstraction.
@@ -10,8 +9,13 @@ import SwiftUI
 @Observable
 @MainActor
 final class NewFeedbackViewModel {
-    // Loaded list + selection for the "Pick a freak" step.
-    private(set) var freaks: [Freak] = []
+    enum Step {
+        case pickFreak
+        case newFeedback
+    }
+
+    var step: Step = .pickFreak
+
     var selectedFreak: Freak?
 
     var searchText = ""
@@ -28,8 +32,8 @@ final class NewFeedbackViewModel {
     // Inputs for the "New feedback" step.
     var type: FeedbackKind = .kudos
     var message = ""
-
-    // Outputs the View observes.
+    
+    private(set) var freaks: [Freak] = []
     private(set) var isLoading = false
     private(set) var errorMessage: String?
     private(set) var didSend = false
@@ -41,7 +45,8 @@ final class NewFeedbackViewModel {
     }
 
     var canSend: Bool {
-        selectedFreak != nil && !message.isEmpty && !isLoading
+        let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        return selectedFreak != nil && !trimmed.isEmpty && !isLoading
     }
 
     func loadFreaks() async {
@@ -59,7 +64,7 @@ final class NewFeedbackViewModel {
     }
 
     func send() async {
-        guard let recipient = selectedFreak else { return }
+        guard canSend, let recipient = selectedFreak else { return }
         errorMessage = nil
         isLoading = true
         defer { isLoading = false }
@@ -69,7 +74,9 @@ final class NewFeedbackViewModel {
                 NewFeedbackRequest(
                     recipientId: recipient.id,
                     type: type,
-                    message: message.trimmingCharacters(in: .whitespacesAndNewlines)
+                    message: message.trimmingCharacters(
+                        in: .whitespacesAndNewlines
+                    )
                 )
             )
             didSend = true
@@ -78,5 +85,15 @@ final class NewFeedbackViewModel {
         } catch {
             errorMessage = "Something went wrong. Please try again."
         }
+    }
+
+    func reset() {
+        step = .pickFreak
+        selectedFreak = nil
+        searchText = ""
+        type = .kudos
+        message = ""
+        errorMessage = nil
+        didSend = false
     }
 }
