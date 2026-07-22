@@ -6,12 +6,18 @@ import Foundation
 // feedback to ("freaks"), and the body you POST to create feedback. Plain
 // `Codable` used directly — see `AuthModels.swift` for the reference shape.
 
+struct FreakResponse: Decodable {
+    let items: [Freak]
+}
+
 /// A person you can send feedback to (used by the "Pick a freak" sheet).
 struct Freak: Identifiable, Equatable, Decodable, Sendable {
     let id: String
-    let name: String
-    let role: String
+    let fullName: String
+    let team: String
     let location: String
+    let initials: String
+    let avatarColor: String
 }
 
 /// The JSON body for `POST /feedback`.

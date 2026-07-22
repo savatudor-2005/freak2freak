@@ -3,30 +3,10 @@ import SwiftUI
 struct ModalFreakSheet: View {
     var onSend: () -> Void
 
-    @State private var search: String = ""
-    @State private var nameSelected: String? = nil
+    @State private var viewModel = NewFeedbackViewModel()
+
     @State private var showFeedback: Bool = false
     @State private var currentDetent: PresentationDetent = .fraction(0.8)
-
-    private let freaks = [
-        (name: "Mihai Ionescu", role: "Ruby", location: "Sibiu"),
-        (name: "Raluca Dumitru", role: "Frontend", location: "Cluj"),
-        (name: "Andrei Popescu", role: "Ruby", location: "Sibiu"),
-        (name: "Elena Vasilescu", role: "Backend", location: "Bucharest"),
-        (name: "Cristian Marin", role: "Design", location: "Sibiu"),
-        (name: "Ioana Stan", role: "QA", location: "Cluj"),
-    ]
-
-    private var filteredFreaks: [(name: String, role: String, location: String)]
-    {
-        if search.isEmpty {
-            return freaks
-        }
-        return freaks.filter {
-            $0.name.localizedCaseInsensitiveContains(search)
-                || $0.role.localizedCaseInsensitiveContains(search)
-        }
-    }
 
     var body: some View {
         ZStack {
@@ -34,9 +14,8 @@ struct ModalFreakSheet: View {
                 .ignoresSafeArea()
 
             if showFeedback {
-
                 ModalNewFeedback(
-                    recipientName: nameSelected,
+                    recipientName: viewModel.selectedFreak?.fullName,
                     onBack: {
                         withAnimation(.easeInOut) {
                             showFeedback = false
@@ -60,39 +39,39 @@ struct ModalFreakSheet: View {
 
                     ZStack(alignment: .bottom) {
                         ScrollViewReader { proxy in
-                            ScrollView {
-                                VStack {
-                                    ForEach(filteredFreaks, id: \.name) {
-                                        freak in
-                                        FreakCard(
-                                            name: freak.name,
-                                            role: freak.role,
-                                            location: freak.location,
-                                            isSelected: nameSelected
-                                                == freak.name
-                                        )
-                                        .id(freak.name)
-                                        .onTapGesture {
-                                            withAnimation(.easeInOut) {
-                                                nameSelected = freak.name
-                                                proxy.scrollTo(
-                                                    freak.name,
-                                                    anchor: .center
-                                                )
+                            if viewModel.isLoading {
+                                ProgressView("Loading freaks...")
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            } else if let error = viewModel.errorMessage {
+                                Text(error).foregroundColor(.red)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            } else {
+                                ScrollView {
+                                    VStack {
+                                        ForEach(viewModel.filteredFreaks, id: \.id) { freak in
+                                            FreakCard(
+                                                name: freak.fullName,
+                                                role: freak.team,
+                                                location: freak.location,
+                                                isSelected: viewModel.selectedFreak?.id == freak.id
+                                            )
+                                            .id(freak.id)
+                                            .onTapGesture {
+                                                withAnimation(.easeInOut) {
+                                                    viewModel.selectedFreak = freak
+                                                    proxy.scrollTo(freak.id, anchor: .center)
+                                                }
                                             }
                                         }
                                     }
+                                    .padding(.bottom, viewModel.selectedFreak == nil ? Padding.lg : 120)
                                 }
-                                .padding(
-                                    .bottom,
-                                    nameSelected == nil ? Padding.lg : 120
-                                )
                             }
                         }
 
-                        if let selected = nameSelected {
+                        if let selected = viewModel.selectedFreak {
                             PrimaryButton(
-                                label: "Continue with \(selected)",
+                                label: "Continue with \(selected.fullName)",
                                 systemImage: "arrow.right"
                             ) {
                                 withAnimation(.easeInOut) {
@@ -102,11 +81,9 @@ struct ModalFreakSheet: View {
                             .padding(.bottom, Padding.xxxl)
                         }
                     }
-                    .padding(.horizontal, Padding.xl2)
-                    Spacer()
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .transition(.move(edge: .leading).combined(with: .opacity))
+                .padding(.horizontal, Padding.xl2)
+                Spacer()
             }
         }
         .presentationDetents(
@@ -114,6 +91,9 @@ struct ModalFreakSheet: View {
             selection: $currentDetent
         )
         .presentationDragIndicator(.visible)
+        .task {
+            await viewModel.loadFreaks()
+        }
     }
 
     private var title: some View {
@@ -128,10 +108,9 @@ struct ModalFreakSheet: View {
     private var searchBar: some View {
         TextField(
             "",
-            text: $search,
-            prompt: Text("Search by name or team").foregroundStyle(
-                Color.textMuted
-            )
+            // Legăm bara de text la manager
+            text: $viewModel.searchText,
+            prompt: Text("Search by name or team").foregroundStyle(Color.textMuted)
         )
         .safeAreaInset(edge: .leading) {
             Image(systemName: "magnifyingglass")
@@ -151,7 +130,8 @@ struct ModalFreakSheet: View {
                 Image(systemName: "circle.fill")
                     .font(.system(size: 3))
 
-                Text("\(filteredFreaks.count)")
+                // Afișăm numărul corect de colegi găsiți
+                Text("\(viewModel.filteredFreaks.count)")
                     .font(.inter(.semibold, 12))
             }
             .foregroundStyle(Color.textMuted)
@@ -159,4 +139,8 @@ struct ModalFreakSheet: View {
             .padding(.top, Padding.xl2)
         }
     }
+}
+
+#Preview {
+    ModalFreakSheet(onSend: {})
 }

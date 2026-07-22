@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 /// State + logic for the "Pick a freak" + "New feedback" flow. Depends only on
 /// the ``FeedbackService`` abstraction.
@@ -13,6 +14,17 @@ final class NewFeedbackViewModel {
     private(set) var freaks: [Freak] = []
     var selectedFreak: Freak?
 
+    var searchText = ""
+    
+    var filteredFreaks: [Freak] {
+        if searchText.isEmpty {
+            return freaks
+        }
+        return freaks.filter { freak in
+            freak.fullName.localizedCaseInsensitiveContains(searchText) || freak.team.localizedCaseInsensitiveContains(searchText)
+        }
+    }
+    
     // Inputs for the "New feedback" step.
     var type: FeedbackKind = .kudos
     var message = ""
@@ -33,6 +45,10 @@ final class NewFeedbackViewModel {
     }
 
     func loadFreaks() async {
+        isLoading = true
+        errorMessage = nil
+        defer { isLoading = false }
+        
         do {
             freaks = try await service.fetchFreaks()
         } catch let error as APIError {
