@@ -39,30 +39,50 @@ struct ModalFreakSheet: View {
                         ScrollViewReader { proxy in
                             if viewModel.isLoading {
                                 ProgressView("Loading freaks...")
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .frame(
+                                        maxWidth: .infinity,
+                                        maxHeight: .infinity
+                                    )
                             } else if let error = viewModel.errorMessage {
                                 Text(error).foregroundColor(.red)
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .frame(
+                                        maxWidth: .infinity,
+                                        maxHeight: .infinity
+                                    )
                             } else {
                                 ScrollView {
                                     VStack {
-                                        ForEach(viewModel.filteredFreaks, id: \.id) { freak in
+                                        ForEach(
+                                            viewModel.filteredFreaks,
+                                            id: \.id
+                                        ) { freak in
                                             FreakCard(
                                                 name: freak.fullName,
                                                 role: freak.team,
                                                 location: freak.location,
-                                                isSelected: viewModel.selectedFreak?.id == freak.id
+                                                avatarColor: freak.avatarColor,
+                                                isSelected: viewModel
+                                                    .selectedFreak?.id
+                                                    == freak.id
                                             )
                                             .id(freak.id)
                                             .onTapGesture {
                                                 withAnimation(.easeInOut) {
-                                                    viewModel.selectedFreak = freak
-                                                    proxy.scrollTo(freak.id, anchor: .center)
+                                                    viewModel.selectedFreak =
+                                                        freak
+                                                    proxy.scrollTo(
+                                                        freak.id,
+                                                        anchor: .center
+                                                    )
                                                 }
                                             }
                                         }
                                     }
-                                    .padding(.bottom, viewModel.selectedFreak == nil ? Padding.lg : 120)
+                                    .padding(
+                                        .bottom,
+                                        viewModel.selectedFreak == nil
+                                            ? Padding.lg : 120
+                                    )
                                 }
                             }
                         }
@@ -107,7 +127,9 @@ struct ModalFreakSheet: View {
         TextField(
             "",
             text: $viewModel.searchText,
-            prompt: Text("Search by name or team").foregroundStyle(Color.textMuted)
+            prompt: Text("Search by name or team").foregroundStyle(
+                Color.textMuted
+            )
         )
         .safeAreaInset(edge: .leading) {
             Image(systemName: "magnifyingglass")

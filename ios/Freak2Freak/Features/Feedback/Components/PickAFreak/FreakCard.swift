@@ -4,11 +4,8 @@ struct FreakCard: View {
     let name: String
     let role: String
     let location: String
+    let avatarColor: String
     let isSelected: Bool
-
-    @State private var avatarColorName: String =
-        "avatar\(Int.random(in: 1...10))"
-
     let nameFontSize: CGFloat = 20
     let descriptionFontSize: CGFloat = 15
     let frameSize: CGFloat = 55
@@ -44,7 +41,7 @@ struct FreakCard: View {
         Text(initials)
             .font(Font.system(size: nameFontSize))
             .frame(width: frameSize, height: frameSize)
-            .background(Color(avatarColorName))
+            .background(Color(hex: avatarColor))
             .cornerRadius(Radius.avatar)
     }
 
@@ -81,12 +78,14 @@ struct FreakCard: View {
             name: "Ana Bogdan",
             role: "Frontend",
             location: "Sibiu",
+            avatarColor: "avatar1",
             isSelected: false
         )
         FreakCard(
             name: "Marius Cîmpean",
             role: "Backend",
             location: "Sibiu",
+            avatarColor: "avatar2",
             isSelected: true
         )
     }

@@ -11,6 +11,7 @@
 		144CDD0CB25F6523E59467F6 /* Router.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB23C808E52ECC7E732BF044 /* Router.swift */; };
 		1605FAC70FFDCF04A8208A72 /* Freak2FreakApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D97B4963988BF406509A7D /* Freak2FreakApp.swift */; };
 		954D21910BDFB357100F9724 /* Padding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DABBC7E5D805F3B9116F5A5 /* Padding.swift */; };
+		97301EEA3010F8D300C04946 /* StringToHex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97301EE93010F8D300C04946 /* StringToHex.swift */; };
 		975E742F30066A6900331704 /* Inter18pt-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 975E742B30066A6900331704 /* Inter18pt-Medium.ttf */; };
 		975E743030066A6900331704 /* Inter18pt-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 975E742C30066A6900331704 /* Inter18pt-Regular.ttf */; };
 		975E743130066A6900331704 /* Inter18pt-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 975E742D30066A6900331704 /* Inter18pt-SemiBold.ttf */; };
@@ -38,6 +39,7 @@
 		6DABBC7E5D805F3B9116F5A5 /* Padding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Padding.swift; sourceTree = "<group>"; };
 		70280773EB40796D5BBFCAC9 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
 		87D1F151250A9FF7B6372D46 /* Freak2FreakTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Freak2FreakTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		97301EE93010F8D300C04946 /* StringToHex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringToHex.swift; sourceTree = "<group>"; };
 		975E742B30066A6900331704 /* Inter18pt-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter18pt-Medium.ttf"; sourceTree = "<group>"; };
 		975E742C30066A6900331704 /* Inter18pt-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter18pt-Regular.ttf"; sourceTree = "<group>"; };
 		975E742D30066A6900331704 /* Inter18pt-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter18pt-SemiBold.ttf"; sourceTree = "<group>"; };
@@ -135,6 +137,7 @@
 				6DABBC7E5D805F3B9116F5A5 /* Padding.swift */,
 				97AC27623004D405009328F9 /* Radius.swift */,
 				70280773EB40796D5BBFCAC9 /* Typography.swift */,
+				97301EE93010F8D300C04946 /* StringToHex.swift */,
 			);
 			path = DesignSystem;
 			sourceTree = "<group>";
@@ -309,6 +312,7 @@
 				954D21910BDFB357100F9724 /* Padding.swift in Sources */,
 				EB4B2A3EFE827B2211597B87 /* Typography.swift in Sources */,
 				975E743E30066B4B00331704 /* Font+Extension.swift in Sources */,
+				97301EEA3010F8D300C04946 /* StringToHex.swift in Sources */,
 				A1BCC4C13000E25600FFE131 /* SplashView.swift in Sources */,
 				97AC27633004D405009328F9 /* Radius.swift in Sources */,
 			);
