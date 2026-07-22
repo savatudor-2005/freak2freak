@@ -24,7 +24,8 @@ struct LogoutButtonView: View {
             }
             .padding(Padding.md)
             .foregroundColor(Color.destructive)
-            .frame(width: .infinity, height: frameLogoutHeight)
+            .frame(maxWidth: .infinity)
+            .frame(height: frameLogoutHeight)
             .background(Color.bgSurface)
             .clipShape(RoundedRectangle(cornerRadius: Radius.card))
         }
