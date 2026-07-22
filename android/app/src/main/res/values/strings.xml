@@ -20,4 +20,6 @@
     <string name="received_card_label">received</string>
     <string name="given_card_label">given</string>
     <string name="this_week_card_label">this week</string>
+    <string name="widget_description">View your profile feedback stats at a glance</string>
+    <string name="feedback_overview_widget_title">Feedback Overview</string>
 </resources>

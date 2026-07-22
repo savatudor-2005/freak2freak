@@ -43,6 +43,10 @@ android {
         compose = true
         buildConfig = true
     }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.15"
+    }
 }
 kotlin {
     compilerOptions {
@@ -52,6 +56,7 @@ kotlin {
 
 dependencies {
     implementation(libs.androidx.compose.material3.lint)
+    implementation(libs.androidx.glance.preview)
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
     androidTestImplementation(composeBom)
@@ -83,6 +88,11 @@ dependencies {
     implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("androidx.compose.material:material-icons-extended:1.6.8")
 
+    ///App widgets
+    implementation("androidx.glance:glance-appwidget:1.2.0-rc01")
+    implementation("androidx.glance:glance-material3:1.2.0-rc01")
+    debugImplementation("androidx.glance:glance-preview:1.2.0-rc01")
+    debugImplementation("androidx.glance:glance-appwidget-preview:1.2.0-rc01")
     // Networking
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)

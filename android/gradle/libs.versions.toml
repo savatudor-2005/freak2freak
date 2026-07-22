@@ -11,6 +11,7 @@ kotlin = "2.2.10"
 composeBom = "2026.02.01"
 serialization = "1.6.3"
 material3Lint = "1.4.0"
+glancePreview = "1.1.1"
 retrofit      = "2.11.0"
 okhttp        = "4.12.0"
 datastore     = "1.1.4"
@@ -35,6 +36,8 @@ androidx-compose-material3 = { group = "androidx.compose.material3", name = "mat
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization"}
 androidx-compose-material-icons = { group = "androidx.compose.material", name = "material-icons-core" }
 androidx-compose-material3-lint = { group = "androidx.compose.material3", name = "material3-lint", version.ref = "material3Lint" }
+androidx-glance-preview = { group = "androidx.glance", name = "glance-preview", version.ref = "glancePreview" }
+
 retrofit              = { group = "com.squareup.retrofit2", name = "retrofit",             version.ref = "retrofit"  }
 retrofit-gson         = { group = "com.squareup.retrofit2", name = "converter-gson",       version.ref = "retrofit"  }
 okhttp-logging        = { group = "com.squareup.okhttp3",  name = "logging-interceptor",  version.ref = "okhttp"    }
