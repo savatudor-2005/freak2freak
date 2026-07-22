@@ -17,7 +17,9 @@ struct HomeView: View {
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                HeaderProfileView(userName: "Andrei", userInitials: "AP")
+                HeaderProfileView(userName: viewModel.user?.fullName ?? "",
+                                  userInitials: viewModel.user?.initials ?? ""
+                )
                     .padding(.top, Padding.sm2)
 
                 RecievedGivenSegment(selected: $selectedFilter)
@@ -77,10 +79,23 @@ struct HomeView: View {
         selectedItem = item
     }
 }
-
 #Preview {
     let previewRouter = Router()
+    
+    let mockViewModel: HomeViewModel = {
+        let vm = HomeViewModel()
+        vm.user = User(
+            id: "1",
+            fullName: "Andrei",
+            initials: "AP",
+            email: "andrei@agilefreaks.com",
+            team: "Backend",
+            location: "Sibiu",
+            avatarColor: "blue"
+        )
+        return vm
+    }()
 
-    HomeView(viewModel: HomeViewModel(), selectedFilter: .constant("Received"))
+    HomeView(viewModel: mockViewModel, selectedFilter: .constant("Received"))
         .environment(previewRouter)
 }
