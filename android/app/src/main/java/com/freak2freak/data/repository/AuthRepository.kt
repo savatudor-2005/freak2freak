@@ -3,7 +3,7 @@ package com.freak2freak.data.repository
 import com.freak2freak.data.datastore.UserStore
 import com.freak2freak.data.remote.api.FreakApiService
 import com.freak2freak.data.remote.api.LoginRequest
-import org.json.JSONObject
+import com.freak2freak.data.remote.parseErrorMessage
 import retrofit2.HttpException
 
 class AuthRepository(
@@ -16,7 +16,7 @@ class AuthRepository(
             userStore.saveAuthToken(response.token)
             Result.success(Unit)
         } catch (e: HttpException) {
-            val message = parseErrorMessage(e) ?: "Login failed"
+            val message = e.parseErrorMessage()
             Result.failure(Exception(message))
         } catch (e: Exception) {
             Result.failure(e)
@@ -31,9 +31,5 @@ class AuthRepository(
             userStore.clearAuthToken()
         }
     }
-
-    private fun parseErrorMessage(e: HttpException): String? = try {
-        val body = e.response()?.errorBody()?.string() ?: return null
-        JSONObject(body).optString("message")
-    } catch (_: Exception) { null }
 }
+
