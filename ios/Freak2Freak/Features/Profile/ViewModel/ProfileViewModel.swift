@@ -2,10 +2,10 @@ import Foundation
 
 @Observable
 @MainActor
-final class ProfileViewModel {
+final class ProfileViewModel: LoadableViewModel {
     private(set) var profile: Profile?
-    private(set) var isLoading = false
-    private(set) var errorMessage: String?
+    var isLoading = false
+    var errorMessage: String?
 
     private let service: ProfileService
 
@@ -14,16 +14,8 @@ final class ProfileViewModel {
     }
 
     func load() async {
-        errorMessage = nil
-        isLoading = true
-        defer { isLoading = false }
-
-        do {
+        await perform {
             profile = try await service.fetchProfile()
-        } catch let error as APIError {
-            errorMessage = error.userMessage
-        } catch {
-            errorMessage = "Something went wrong. Please try again."
         }
     }
 }
