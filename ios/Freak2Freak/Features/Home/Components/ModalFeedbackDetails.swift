@@ -10,7 +10,6 @@ struct ModalFeedbackDetails: View {
 
     let frameWidth: CGFloat = 50
     let frameHeight: CGFloat = 50
-    let badgeSpacing: CGFloat = 71
     let padding: CGFloat = 28
     let dividerHeight: CGFloat = 1
 
@@ -19,14 +18,16 @@ struct ModalFeedbackDetails: View {
             Color.bgBase
 
             VStack(alignment: .leading) {
-                HStack {
+                HStack(alignment: .center, spacing: Padding.md) {
                     iconUserInitials
 
                     authorDetailsStack
-                        .padding(.leading, Padding.lg)
+
+                    Spacer()
 
                     feedbackBadge
                 }
+                .padding(.horizontal, Padding.lg2)
                 .padding(.top, Padding.xxxl2)
 
                 Divider()
@@ -52,8 +53,6 @@ struct ModalFeedbackDetails: View {
             .frame(width: frameWidth, height: frameHeight)
             .background(Color.avatar1)
             .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
-            .padding(.top, Padding.lg)
-            .padding(.leading, Padding.lg2)
     }
 
     private var authorDetailsStack: some View {
@@ -62,9 +61,8 @@ struct ModalFeedbackDetails: View {
                 .font(.inter(.semibold, 17))
                 .fontWeight(.semibold)
                 .foregroundColor(Color.textPrimary)
-                .padding(.top, Padding.lg)
 
-            HStack {
+            HStack(spacing: Padding.xs) {
                 Text(timeAgo)
                     .font(.inter(.regular, 13))
                     .foregroundColor(Color.textMuted)
@@ -93,15 +91,14 @@ struct ModalFeedbackDetails: View {
             )
             .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
             .multilineTextAlignment(.center)
-            .padding(.top, Padding.lg2)
-            .padding(.leading, badgeSpacing)
     }
 
     private var feedbackBody: some View {
         Text(message)
             .font(.inter(.regular, 16))
             .foregroundStyle(Color.textPrimary)
-            .padding(.leading, Padding.xl)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Padding.xl)
     }
 }
 

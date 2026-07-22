@@ -1,26 +1,42 @@
 import Foundation
 
-// MARK: - TODO (students)
-//
-// Model the JSON the backend returns for the home feed. These are plain
-// `Codable` structs used directly by the service and ViewModel — there is no
-// separate DTO/domain split (see `AuthModels.swift` for the reference shape).
-//
-// Adjust the fields below to match the real API response, then wire them up in
-// `HomeService` and `HomeViewModel`.
-
 /// A single feedback item shown in the home feed.
-struct Feedback: Identifiable, Equatable, Decodable, Sendable {
+///
+/// The JSON for each item is `author` / `recipient` objects (not flat fields).
+/// The `direction` field is not in the JSON — the service stamps it based on
+/// which `?direction=` query param produced the item, so the ViewModel can
+/// keep its simple filter.
+struct Feedback: Identifiable, Equatable, Sendable {
     let id: String
-    let authorName: String
-    let authorInitials: String
+    let author: FeedbackUser
+    let recipient: FeedbackUser
+    let type: String
     let message: String
-    let type: String          // e.g. "KUDOS" / "GROW"
-    let direction: Direction  // received vs. given, relative to the current user
     let createdAt: Date
+    let direction: DirectionType
 
-    enum Direction: String, Decodable, Sendable {
+    enum DirectionType: String, Sendable {
         case received
         case given
     }
+}
+
+struct FeedbackUser: Identifiable, Equatable, Sendable, Decodable {
+    let id: String
+    let fullName: String
+    let initials: String
+    let avatarColor: String
+}
+
+struct HomeFeedResponse: Decodable, Sendable {
+    let items: [FeedbackDTO]
+}
+
+struct FeedbackDTO: Decodable, Sendable {
+    let id: String
+    let author: FeedbackUser
+    let recipient: FeedbackUser
+    let type: String
+    let message: String
+    let createdAt: Date
 }

@@ -2,9 +2,6 @@ import Foundation
 
 /// State + logic for the home feed. Depends only on the ``HomeService``
 /// abstraction and exposes the received/given split the View renders.
-///
-/// TODO (students): call `load()` from `HomeView` (e.g. in `.task { }`) and
-/// render `received` / `given` instead of the hardcoded sample data.
 @Observable
 @MainActor
 final class HomeViewModel {
@@ -13,13 +10,13 @@ final class HomeViewModel {
     private(set) var errorMessage: String?
 
     private let service: HomeService
+    
+    var received: [Feedback] { feedback.filter { $0.direction == .received } }
+    var given: [Feedback] { feedback.filter { $0.direction == .given } }
 
     init(service: HomeService = LiveHomeService()) {
         self.service = service
     }
-
-    var received: [Feedback] { feedback.filter { $0.direction == .received } }
-    var given: [Feedback] { feedback.filter { $0.direction == .given } }
 
     func load() async {
         errorMessage = nil
@@ -27,7 +24,7 @@ final class HomeViewModel {
         defer { isLoading = false }
 
         do {
-            feedback = try await service.fetchFeedback()
+            feedback = try await service.fetchAllFeedback()
         } catch let error as APIError {
             errorMessage = error.userMessage
         } catch {

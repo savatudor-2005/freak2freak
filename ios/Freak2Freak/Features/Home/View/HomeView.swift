@@ -3,38 +3,12 @@ import SwiftUI
 struct HomeView: View {
     @State private var viewModel = HomeViewModel()
     @Binding var selectedFilter: String
-    @State private var isShowingDetails = false
-    @State private var selectedIndex: Int = 0
+    @State private var selectedItem: Feedback?
 
     let cardsTopPadding: CGFloat = 23
 
-    private let feedbackItems = [
-        (
-            userName: "Mihai",
-            userInitials: "MI",
-            timeAgo: "2 hours ago",
-            message:
-                "Great job fixing the retry bug — you saved our sprint. The way you traced it back to the exponential backoff config and added the jitter was exactly right, and documenting it in the runbook means nobody hits this again.",
-            badgeText: "KUDOS",
-            typeOfCard: "Received"
-        ),
-        (
-            userName: "Raluca",
-            userInitials: "RD",
-            timeAgo: "Yesterday",
-            message: "Try to speak up earlier when the client scope changes.",
-            badgeText: "Grow",
-            typeOfCard: "Given"
-        ),
-    ]
-
-    private var filteredItems:
-        [(
-            userName: String, userInitials: String, timeAgo: String,
-            message: String, badgeText: String, typeOfCard: String
-        )]
-    {
-        feedbackItems.filter { $0.typeOfCard == selectedFilter }
+    private var displayedItems: [Feedback] {
+        selectedFilter == "Received" ? viewModel.received : viewModel.given
     }
 
     var body: some View {
@@ -51,24 +25,17 @@ struct HomeView: View {
 
                 ScrollView {
                     VStack(spacing: Padding.lg) {
-                        ForEach(Array(filteredItems.enumerated()), id: \.offset)
-                        { index, item in
+                        ForEach(displayedItems) { item in
                             HomeFeedbackCard(
-                                userName: item.userName,
-                                userInitials: item.userInitials,
-                                timeAgo: item.timeAgo,
+                                userName: item.author.fullName,
+                                userInitials: item.author.initials,
+                                timeAgo: item.createdAt.formatted(.relative(presentation: .named)),
                                 message: item.message,
-                                badgeText: item.badgeText,
-                                typeOfCard: item.typeOfCard,
-                                onReadMore: {
-                                    selectedIndex = index
-                                    isShowingDetails = true
-                                }
+                                badgeText: item.type.uppercased(),
+                                typeOfCard: selectedFilter,
+                                onReadMore: { openDetails(for: item) }
                             )
-                            .onTapGesture {
-                                selectedIndex = index
-                                isShowingDetails = true
-                            }
+                            .onTapGesture { openDetails(for: item) }
                         }
                     }
                     .padding(.top, cardsTopPadding)
@@ -76,19 +43,25 @@ struct HomeView: View {
                 .frame(maxHeight: .infinity)
             }
         }
-        .sheet(isPresented: $isShowingDetails) {
-            let item = filteredItems[selectedIndex]
+        .task {
+            await viewModel.load()
+        }
+        .sheet(item: $selectedItem) { item in
             ModalFeedbackDetails(
-                userName: item.userName,
-                userInitials: item.userInitials,
-                timeAgo: item.timeAgo,
+                userName: item.author.fullName,
+                userInitials: item.author.initials,
+                timeAgo: item.createdAt.formatted(.relative(presentation: .named)),
                 message: item.message,
-                badgeText: item.badgeText,
-                typeOfCard: item.typeOfCard
+                badgeText: item.type.uppercased(),
+                typeOfCard: selectedFilter
             )
             .presentationDetents([.fraction(0.75), .large])
             .presentationDragIndicator(.visible)
         }
+    }
+
+    private func openDetails(for item: Feedback) {
+        selectedItem = item
     }
 }
 
