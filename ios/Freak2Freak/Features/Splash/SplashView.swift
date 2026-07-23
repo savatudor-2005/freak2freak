@@ -29,6 +29,7 @@ struct SplashView: View {
 
             Text("freak2freak")
                 .padding(.top, Padding.xl)
+                .padding(.bottom, Padding.sm2)
                 .font(.spacegrotesk(.bold, size: 32)).foregroundColor(
                     Color.textPrimary
                 )
@@ -38,7 +39,7 @@ struct SplashView: View {
                 Text("Feedback, not evaluations.")
                 Text("From one freak to another.")
             }
-            .padding(.top, Padding.md)
+            //.padding(.top, Padding.sm2)
             .font(.inter(.regular, 16))
             .foregroundColor(Color.textSecondary)
             .multilineTextAlignment(.center)

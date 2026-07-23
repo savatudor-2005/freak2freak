@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CustomSecureField: View {
     @Binding var password: String
+    var hasError: Bool = false
     @State private var isSecure: Bool = false
 
     var body: some View {
@@ -45,9 +46,17 @@ struct CustomSecureField: View {
             RoundedRectangle(cornerRadius: Radius.card)
                 .fill(Color.bgSurface)
         )
+        .overlay(
+            RoundedRectangle(cornerRadius: Radius.card)
+                .stroke(hasError ? Color.destructive : Color.clear, lineWidth: 1)
+        )
     }
 }
 
 #Preview {
-    CustomSecureField(password: .constant(""))
+    VStack(spacing: 20) {
+        CustomSecureField(password: .constant(""))
+        CustomSecureField(password: .constant(""), hasError: true)
+    }
+    .padding()
 }

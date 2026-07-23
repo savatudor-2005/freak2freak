@@ -10,6 +10,10 @@ struct LoginView: View {
     let topSpacing: CGFloat = 180
     let logInButtonPadding: CGFloat = 52
 
+    private var hasError: Bool {
+        viewModel.errorMessage != nil
+    }
+
     var body: some View {
         ZStack(alignment: .center) {
             Color.bgBase
@@ -68,19 +72,29 @@ struct LoginView: View {
                 RoundedRectangle(cornerRadius: Radius.card)
                     .fill(Color.bgSurface)
             )
+            .overlay(
+                RoundedRectangle(cornerRadius: Radius.card)
+                    .stroke(hasError ? Color.destructive : Color.clear, lineWidth: 1)
+            )
             .padding(.horizontal, Padding.xxl)
 
-            CustomSecureField(password: $viewModel.password)
+            CustomSecureField(password: $viewModel.password, hasError: hasError)
                 .padding(.top, Padding.md)
                 .padding(.horizontal, Padding.xxl)
 
             if let errorMessage = viewModel.errorMessage {
-                Text(errorMessage)
-                    .font(.interBody)
-                    .foregroundStyle(.destructive)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, Padding.sm2)
-                    .padding(.horizontal, Padding.xxl)
+                HStack(spacing: Padding.xs) {
+                    Image(systemName: "exclamationmark.triangle")
+                        .foregroundStyle(Color.destructive)
+                        .padding(.trailing, Padding.sm)
+
+                    Text(errorMessage)
+                        .font(.interLabel)
+                        .foregroundStyle(.destructive)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, Padding.sm2)
+                .padding(.horizontal, Padding.xxl)
             }
 
             PrimaryButton(label: "Log In", systemImage: "arrow.right") {
