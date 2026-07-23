@@ -1,38 +1,30 @@
 import SwiftUI
 
 struct ReceivedGivenSegment: View {
-    @Binding var selected: String
+    @Binding var selected: Feedback.DirectionType
 
     @Namespace var name
 
-    enum Selection: String {
-        case received = "Received"
-        case given = "Given"
-    }
-
-    let segments: [Selection] = [Selection.received, Selection.given]
-    let topSpacing: CGFloat = 180
+    let segments: [Feedback.DirectionType] = [.received, .given]
+        let topSpacing: CGFloat = 180
 
     var body: some View {
         VStack(alignment: .leading) {
             HStack(spacing: Padding.none) {
                 ForEach(segments, id: \.self) { segment in
                     Button {
-                        (selected = segment.rawValue)
+                        selected = segment
                     } label: {
                         VStack {
-                            Text(segment.rawValue)
+                            Text(segment.rawValue.capitalized)
                                 .fontWeight(.bold)
-                                .foregroundColor(
-                                    selected == segment.rawValue
-                                        ? .textPrimary : .textMuted
-                                )
+                                .foregroundColor(selected == segment ? .textPrimary : .textMuted)
 
                             ZStack {
                                 Capsule()
                                     .fill(Color.clear)
                                     .frame(width: 100, height: 4)
-                                if selected == segment.rawValue {
+                                if selected == segment {
                                     Capsule()
                                         .fill(Color.accentDefault)
                                         .frame(width: 80, height: 4)
@@ -53,5 +45,5 @@ struct ReceivedGivenSegment: View {
 }
 
 #Preview {
-    ReceivedGivenSegment(selected: .constant("Received"))
+    ReceivedGivenSegment(selected: .constant(.received))
 }

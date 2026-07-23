@@ -2,13 +2,13 @@ import SwiftUI
 
 struct HomeView: View {
     var viewModel: HomeViewModel
-    @Binding var selectedFilter: String
+    @Binding var selectedFilter: Feedback.DirectionType
     @State private var selectedItem: Feedback?
 
     let cardsTopPadding: CGFloat = 23
 
     private var displayedItems: [Feedback] {
-        selectedFilter == "Received" ? viewModel.received : viewModel.given
+        selectedFilter == .received ? viewModel.received : viewModel.given
     }
 
     var body: some View {
@@ -29,10 +29,10 @@ struct HomeView: View {
                     VStack(spacing: Padding.lg) {
                         ForEach(displayedItems) { item in
                             HomeFeedbackCard(
-                                userName: selectedFilter == "Received"
+                                userName: selectedFilter == .received
                                     ? item.author.fullName
                                     : item.recipient.fullName,
-                                userInitials: selectedFilter == "Received"
+                                userInitials: selectedFilter == .received
                                     ? item.author.initials
                                     : item.recipient.initials,
                                 timeAgo: item.createdAt.formatted(
@@ -40,7 +40,7 @@ struct HomeView: View {
                                 ),
                                 message: item.message,
                                 kind: item.type,
-                                typeOfCard: selectedFilter,
+                                typeOfCard: selectedFilter.rawValue.capitalized,
                                 onReadMore: { openDetails(for: item) }
                             )
                             .onTapGesture { openDetails(for: item) }
@@ -59,16 +59,16 @@ struct HomeView: View {
         }
         .sheet(item: $selectedItem) { item in
             ModalFeedbackDetails(
-                userName: selectedFilter == "Received"
+                userName: selectedFilter == .received
                     ? item.author.fullName : item.recipient.fullName,
-                userInitials: selectedFilter == "Received"
+                userInitials: selectedFilter == .received
                     ? item.author.initials : item.recipient.initials,
                 timeAgo: item.createdAt.formatted(
                     .relative(presentation: .named)
                 ),
                 message: item.message,
                 kind: item.type,
-                typeOfCard: selectedFilter
+                typeOfCard: selectedFilter.rawValue.capitalized
             )
             .presentationDetents([.fraction(0.75), .large])
             .presentationDragIndicator(.visible)
@@ -96,6 +96,6 @@ struct HomeView: View {
         return vm
     }()
 
-    HomeView(viewModel: mockViewModel, selectedFilter: .constant("Received"))
+    HomeView(viewModel: mockViewModel, selectedFilter: .constant(.received))
         .environment(previewRouter)
 }

@@ -8,7 +8,7 @@ enum AppTab {
 struct MainTabView: View {
     @State private var selectedTab: AppTab = .home
     @State private var isShowingFeedback = false
-    @State private var homeFilter: String = "Received"
+    @State private var homeFilter: Feedback.DirectionType = .received
     @State private var viewModel = NewFeedbackViewModel()
     @State private var homeViewModel = HomeViewModel()
 
@@ -37,7 +37,7 @@ struct MainTabView: View {
                 onSendAcknowledged: {
                     isShowingFeedback = false
                     selectedTab = .home
-                    homeFilter = "Given"
+                    homeFilter = .given
                     Task { @MainActor in
                         viewModel.reset()
                         
