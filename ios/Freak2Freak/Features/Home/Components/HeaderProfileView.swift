@@ -28,14 +28,8 @@ struct HeaderProfileView: View {
             .padding(.top, Padding.xs)
             .padding(.leading, Padding.xl)
 
-            Text(userInitials)
-                .font(.system(size: 15))
-                .fontWeight(.bold)
-                .foregroundColor(Color.bgBase)
-                .frame(width: frameSize, height: frameSize)
-                .background(Color.avatar6)
-                .clipShape(RoundedRectangle(cornerRadius: Radius.card))
-                .padding(.leading, avatarArea)
+            AvatarView(initials: userInitials, color: Color.avatar6)
+                    .padding(.leading, avatarArea)
         }
         .padding(.trailing, Padding.xxl)
     }

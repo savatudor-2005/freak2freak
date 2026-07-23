@@ -2,13 +2,6 @@ import SwiftUI
 
 struct RecipientSelectorView: View {
     let selectedName: String
-    let frameSize: CGFloat = 36
-
-    private var selectedInitials: String {
-        let parts = selectedName.split(separator: " ")
-        let letters = parts.compactMap { $0.first }
-        return String(letters.prefix(2)).uppercased()
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Padding.sm) {
@@ -16,7 +9,7 @@ struct RecipientSelectorView: View {
                 .padding(.leading, Padding.xl)
 
             HStack(alignment: .center, spacing: Padding.md) {
-                textSelectedInitials
+                AvatarView(initials: selectedName.initials, color: Color.avatar5, size: 36)
 
                 textSelectedName
 
@@ -33,15 +26,6 @@ struct RecipientSelectorView: View {
         Text("FOR")
             .font(.inter(.semibold, 12))
             .foregroundColor(Color.textMuted)
-    }
-
-    private var textSelectedInitials: some View {
-        Text(selectedInitials)
-            .font(.spacegrotesk(.bold, size: 12))
-            .foregroundColor(Color.bgBase)
-            .frame(width: frameSize, height: frameSize)
-            .background(Color.avatar5)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
     }
 
     private var textSelectedName: some View {

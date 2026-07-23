@@ -8,20 +8,18 @@ struct FreakCard: View {
     let isSelected: Bool
     let nameFontSize: CGFloat = 20
     let descriptionFontSize: CGFloat = 15
-    let frameSize: CGFloat = 55
     let itemsWidth: CGFloat = 320
     let cardWidth: CGFloat = 350
-
-    private var initials: String {
-        let parts = name.split(separator: " ")
-        let letters = parts.compactMap { $0.first }
-        return String(letters.prefix(2)).uppercased()
-    }
 
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
-                avatar
+                AvatarView(
+                    initials: name.initials,
+                    color: Color(hex: avatarColor),
+                    size: 55
+                )
+                
                 VStack(alignment: .leading) {
                     personName
                     personDescription
@@ -35,14 +33,6 @@ struct FreakCard: View {
             RoundedRectangle(cornerRadius: Radius.card)
                 .fill(isSelected ? Color.accentDefault : Color.bgSurface)
         )
-    }
-
-    private var avatar: some View {
-        Text(initials)
-            .font(Font.system(size: nameFontSize))
-            .frame(width: frameSize, height: frameSize)
-            .background(Color(hex: avatarColor))
-            .cornerRadius(Radius.avatar)
     }
 
     private var personName: some View {

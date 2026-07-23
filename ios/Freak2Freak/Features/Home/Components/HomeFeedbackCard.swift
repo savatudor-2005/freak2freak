@@ -7,7 +7,6 @@ struct HomeFeedbackCard: View {
     let message: String
     let kind: FeedbackKind
     let typeOfCard: String
-    let frameSize: CGFloat = 48
     var onReadMore: () -> Void = {}
 
     private var isKudos: Bool {
@@ -21,7 +20,7 @@ struct HomeFeedbackCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Padding.md) {
             HStack(alignment: .center, spacing: Padding.md) {
-                iconUserInitials
+                AvatarView(initials: userInitials, color: Color.avatar1)
 
                 authorDetailsStack
 
@@ -61,16 +60,6 @@ struct HomeFeedbackCard: View {
             .font(.system(size: 13))
             .fontWeight(.medium)
             .foregroundColor(Color.accentDefault)
-    }
-
-    private var iconUserInitials: some View {
-        Text(userInitials)
-            .font(.system(size: 14))
-            .fontWeight(.bold)
-            .foregroundColor(Color.bgBase)
-            .frame(width: frameSize, height: frameSize)
-            .background(Color.avatar1)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
     }
 
     private var authorDetailsStack: some View {

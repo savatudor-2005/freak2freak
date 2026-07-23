@@ -8,8 +8,6 @@ struct ModalFeedbackDetails: View {
     let kind: FeedbackKind
     let typeOfCard: String
 
-    let frameWidth: CGFloat = 50
-    let frameHeight: CGFloat = 50
     let padding: CGFloat = 28
     let dividerHeight: CGFloat = 1
 
@@ -23,7 +21,7 @@ struct ModalFeedbackDetails: View {
 
             VStack(alignment: .leading) {
                 HStack(alignment: .center, spacing: Padding.md) {
-                    iconUserInitials
+                    AvatarView(initials: userInitials, color: Color.avatar1, size: 50)
 
                     authorDetailsStack
 
@@ -47,16 +45,6 @@ struct ModalFeedbackDetails: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .ignoresSafeArea()
-    }
-
-    private var iconUserInitials: some View {
-        Text(userInitials)
-            .font(.spacegrotesk(.bold, size: 18))
-            .fontWeight(.bold)
-            .foregroundColor(Color.bgBase)
-            .frame(width: frameWidth, height: frameHeight)
-            .background(Color.avatar1)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
     }
 
     private var authorDetailsStack: some View {
