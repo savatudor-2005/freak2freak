@@ -3,8 +3,12 @@ import Foundation
 @Observable
 @MainActor
 final class LoginViewModel {
-    var email = ""
-    var password = ""
+    var email = "" {
+        didSet { clearErrorOnEdit() }
+    }
+    var password = "" {
+        didSet { clearErrorOnEdit() }
+    }
 
     private(set) var isLoading = false
     private(set) var errorMessage: String?
@@ -18,6 +22,12 @@ final class LoginViewModel {
 
     var canSubmit: Bool {
         !email.isEmpty && !password.isEmpty && !isLoading
+    }
+
+    private func clearErrorOnEdit() {
+        if errorMessage != nil {
+            errorMessage = nil
+        }
     }
 
     func reset() {
