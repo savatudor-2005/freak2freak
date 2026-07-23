@@ -145,7 +145,6 @@ fun HomeScreen(
                             feedback = feedback,
                             isReceivedTab = isReceivedTab,
                             onCardClick = { selectedFeedback = feedback },
-                            onNavigateToProfile = onNavigateToProfile,
                         )
                     }
 
@@ -282,7 +281,6 @@ private fun FeedbackCard(
     feedback: Feedback,
     isReceivedTab: Boolean,
     onCardClick: () -> Unit = {},
-    onNavigateToProfile: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val expandedMaxLines = 4
@@ -306,7 +304,6 @@ private fun FeedbackCard(
                 initials = displayUser.initials,
                 avatarColor = displayUser.avatarColor,
                 size = 40.dp,
-                onClick = onNavigateToProfile,
             )
 
             Spacer(modifier = Modifier.width(spaceMd))
