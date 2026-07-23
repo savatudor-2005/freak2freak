@@ -7,6 +7,7 @@ struct ProfileCard: View {
     let receivedCount: String
     let givenCount: String
     let thisWeekCount: String
+    let avatarColor: String
     let frameSize: CGFloat = 64
     let numberLeading: CGFloat = 19
 
@@ -39,7 +40,7 @@ struct ProfileCard: View {
             .fontWeight(.bold)
             .foregroundColor(Color.bgBase)
             .frame(width: frameSize, height: frameSize)
-            .background(Color.avatar6)
+            .background(Color(hex: avatarColor))
             .clipShape(RoundedRectangle(cornerRadius: Radius.card))
             .rotationEffect(.degrees(4))
     }
@@ -88,6 +89,7 @@ struct ProfileCard: View {
         userDetails: "Ruby team · Sibiu",
         receivedCount: "12",
         givenCount: "9",
-        thisWeekCount: "4"
+        thisWeekCount: "4",
+        avatarColor: "avatar6"
     )
 }

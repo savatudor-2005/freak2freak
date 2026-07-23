@@ -3,17 +3,21 @@ import SwiftUI
 struct AvatarView: View {
     let initials: String
     let color: Color
-    var size: CGFloat = 48
+    var size: CGFloat = 12
     
     var body: some View {
-        Text(initials)
-            .font(.system(size: size * 0.3125))
-            .fontWeight(.bold)
-            .foregroundColor(Color.bgBase)
-            .frame(width: size, height: size)
-            .background(color)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.card))
+        ZStack(alignment: .center) {
+            Color(color)
+                .frame(width: 48, height: 48)
+                .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
             
+            Text(initials)
+                .font(.system(size: 15))
+                .fontWeight(.bold)
+                .foregroundColor(Color.bgBase)
+                .padding(.vertical, Padding.md)
+                .padding(.horizontal, Padding.sm2)
+        }
     }
 }
 
@@ -22,3 +26,4 @@ struct AvatarView: View {
         AvatarView(initials: "AP", color: Color.avatar6)
     }
 }
+

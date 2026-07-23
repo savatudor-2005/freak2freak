@@ -16,10 +16,11 @@ struct HomeView: View {
             Color.bgBase
                 .ignoresSafeArea()
 
-            VStack(spacing: 0) {
+            VStack(spacing: Padding.none) {
                 HeaderProfileView(
                     userName: viewModel.user?.firstName ?? "",
-                    userInitials: viewModel.user?.initials ?? ""
+                    userInitials: viewModel.user?.initials ?? "",
+                    avatarColor: viewModel.user?.avatarColor ?? "avatar1"
                 )
                     .padding(.top, Padding.sm2)
 
@@ -41,7 +42,8 @@ struct HomeView: View {
                                 ),
                                 message: item.message,
                                 kind: item.type,
-                                onReadMore: { openDetails(for: item) }
+                                typeOfCard: selectedFilter.rawValue.capitalized,
+                                avatarColor: selectedFilter == .received ? item.author.avatarColor : item.recipient.avatarColor, onReadMore: { openDetails(for: item) }
                             )
                             .onTapGesture { openDetails(for: item) }
                         }
@@ -68,7 +70,8 @@ struct HomeView: View {
                 ),
                 message: item.message,
                 kind: item.type,
-                typeOfCard: selectedFilter.rawValue.capitalized
+                typeOfCard: selectedFilter.rawValue.capitalized,
+                avatarColor: selectedFilter == .received ? item.author.avatarColor : item.recipient.avatarColor
             )
             .presentationDetents([.fraction(0.75), .large])
             .presentationDragIndicator(.visible)

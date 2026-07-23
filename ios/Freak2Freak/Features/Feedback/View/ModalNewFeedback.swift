@@ -11,7 +11,8 @@ struct ModalNewFeedback: View {
                 .padding(.top, Padding.xxxl2)
                 .padding(.horizontal, Padding.xl)
 
-            RecipientSelectorView(selectedName: viewModel.selectedFreak?.fullName ?? "")
+            RecipientSelectorView( selectedName: viewModel.selectedFreak?.fullName ?? "", avatarColor: viewModel.selectedFreak?.avatarColor ?? "avatar1"
+                    )
 
             FeedbackTypeView(selection: $viewModel.type)
 

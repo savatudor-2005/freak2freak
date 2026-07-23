@@ -7,9 +7,9 @@ struct ModalFeedbackDetails: View {
     let message: String
     let kind: FeedbackKind
     let typeOfCard: String
-
-    let frameWidth: CGFloat = 50
-    let frameHeight: CGFloat = 50
+    let avatarColor: String
+    
+    let padding: CGFloat = 28
     let dividerHeight: CGFloat = 1
 
     var body: some View {
@@ -18,8 +18,8 @@ struct ModalFeedbackDetails: View {
 
             VStack(alignment: .leading) {
                 HStack(alignment: .center, spacing: Padding.md) {
-                    AvatarView(initials: userInitials, color: Color.avatar1, size: 50)
-
+                    AvatarView(initials: userInitials, color: Color(hex: avatarColor), size: 50)
+                    
                     authorDetailsStack
 
                     Spacer()
@@ -83,6 +83,7 @@ struct ModalFeedbackDetails: View {
         timeAgo: "2 hours ago",
         message: "Great job fixing the retry bug — you saved our sprint. The way you traced it back to the exponential backoff config and added the jitter was exactly right, and documenting it in the runbook means nobody hits this again.",
         kind: .kudos,
-        typeOfCard: "Received"
+        typeOfCard: "Received",
+        avatarColor: "avatar1"
     )
 }

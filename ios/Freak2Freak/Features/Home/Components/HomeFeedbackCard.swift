@@ -6,6 +6,8 @@ struct HomeFeedbackCard: View {
     let timeAgo: String
     let message: String
     let kind: FeedbackKind
+    let typeOfCard: String
+    let avatarColor: String
     var onReadMore: () -> Void = {}
 
     private var isTruncated: Bool {
@@ -15,7 +17,7 @@ struct HomeFeedbackCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Padding.md) {
             HStack(alignment: .center, spacing: Padding.md) {
-                AvatarView(initials: userInitials, color: Color.avatar1)
+                AvatarView(initials: userInitials, color: Color(hex: avatarColor))
 
                 authorDetailsStack
 
@@ -106,7 +108,9 @@ struct HomeFeedbackCard: View {
             timeAgo: "2 hours ago",
             message:
                 "Great job fixing the retry bug — you saved our sprint. The way you traced it back to the exponential backoff config and added the jitter was exactly right.",
-            kind: .kudos
+            kind: .kudos,
+            typeOfCard: "Received",
+            avatarColor: "avatar1"
         )
 
         HomeFeedbackCard(
@@ -114,7 +118,9 @@ struct HomeFeedbackCard: View {
             userInitials: "RD",
             timeAgo: "Yesterday",
             message: "Try to speak up earlier when the client scope changes.",
-            kind: .grow
+            kind: .grow,
+            typeOfCard: "Given",
+            avatarColor: "avatar2"
         )
     }
     .frame(maxHeight: .infinity)

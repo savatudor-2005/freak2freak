@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RecipientSelectorView: View {
     let selectedName: String
+    let avatarColor: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: Padding.sm) {
@@ -9,7 +10,7 @@ struct RecipientSelectorView: View {
                 .padding(.leading, Padding.xl)
 
             HStack(alignment: .center, spacing: Padding.md) {
-                AvatarView(initials: selectedName.initials, color: Color.avatar5, size: 36)
+                AvatarView(initials: selectedName.initials, color: Color(hex: avatarColor), size: 12)
 
                 textSelectedName
 
@@ -36,5 +37,5 @@ struct RecipientSelectorView: View {
 }
 
 #Preview {
-    RecipientSelectorView(selectedName: "Marius Cîmpean")
+    RecipientSelectorView(selectedName: "Marius Cîmpean", avatarColor: "avatar5")
 }

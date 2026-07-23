@@ -19,7 +19,8 @@ struct ProfileView: View {
                     userDetails: "\(currentProfile.user.team) · \(currentProfile.user.location)",
                     receivedCount: "\(currentProfile.stats.received)",
                     givenCount: "\(currentProfile.stats.given)",
-                    thisWeekCount: "\(currentProfile.stats.thisWeek)"
+                    thisWeekCount: "\(currentProfile.stats.thisWeek)",
+                    avatarColor: currentProfile.user.avatarColor
                 )
                 .padding(.horizontal, Padding.xl2)
                 .padding(.top, Padding.xl)

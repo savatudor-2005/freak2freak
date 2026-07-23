@@ -5,11 +5,11 @@ struct HeaderProfileView: View {
     let frameSize: CGFloat = 48
     let userName: String
     let userInitials: String
-
+    let avatarColor: String
     var body: some View {
 
-        HStack {
-            VStack(alignment: .leading, spacing: Padding.xs) {
+        HStack(spacing: Padding.none) {
+            VStack(alignment: .leading, spacing: Padding.none) {
                 Text(
                     Date(),
                     format:
@@ -27,14 +27,15 @@ struct HeaderProfileView: View {
             }
             .padding(.top, Padding.xs)
             .padding(.leading, Padding.xl)
-
-            AvatarView(initials: userInitials, color: Color.avatar6)
-                    .padding(.leading, avatarArea)
+            
+            AvatarView(initials: userInitials, color: Color(hex: avatarColor))
+            .padding(.leading, avatarArea)
+            
         }
         .padding(.trailing, Padding.xxl)
     }
 }
 
 #Preview {
-    HeaderProfileView(userName: "Andrei", userInitials: "AP")
+    HeaderProfileView(userName: "Andrei", userInitials: "AP", avatarColor: "avatar6")
 }
