@@ -4,7 +4,7 @@ struct Feedback: Identifiable, Equatable, Sendable {
     let id: String
     let author: FeedbackUser
     let recipient: FeedbackUser
-    let type: String
+    let type: FeedbackKind
     let message: String
     let createdAt: Date
     let direction: DirectionType
@@ -30,7 +30,7 @@ struct FeedbackDTO: Decodable, Sendable {
     let id: String
     let author: FeedbackUser
     let recipient: FeedbackUser
-    let type: String
+    let type: FeedbackKind
     let message: String
     let createdAt: Date
 }

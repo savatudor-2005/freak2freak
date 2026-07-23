@@ -39,7 +39,7 @@ struct HomeView: View {
                                     .relative(presentation: .named)
                                 ),
                                 message: item.message,
-                                badgeText: item.type.uppercased(),
+                                kind: item.type,
                                 typeOfCard: selectedFilter,
                                 onReadMore: { openDetails(for: item) }
                             )
@@ -67,7 +67,7 @@ struct HomeView: View {
                     .relative(presentation: .named)
                 ),
                 message: item.message,
-                badgeText: item.type.uppercased(),
+                kind: item.type,
                 typeOfCard: selectedFilter
             )
             .presentationDetents([.fraction(0.75), .large])

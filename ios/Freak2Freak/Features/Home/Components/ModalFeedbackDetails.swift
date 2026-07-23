@@ -5,13 +5,17 @@ struct ModalFeedbackDetails: View {
     let userInitials: String
     let timeAgo: String
     let message: String
-    let badgeText: String
+    let kind: FeedbackKind
     let typeOfCard: String
 
     let frameWidth: CGFloat = 50
     let frameHeight: CGFloat = 50
     let padding: CGFloat = 28
     let dividerHeight: CGFloat = 1
+
+    private var isKudos: Bool {
+        kind == .kudos
+    }
 
     var body: some View {
         ZStack {
@@ -79,15 +83,15 @@ struct ModalFeedbackDetails: View {
     }
 
     private var feedbackBadge: some View {
-        Text(badgeText)
+        Text(kind.displayName.uppercased())
             .font(.interLabel)
             .foregroundColor(
-                badgeText == "KUDOS" ? .textPrimary : .textSecondary
+                isKudos ? .textPrimary : .textSecondary
             )
             .padding(.horizontal, Padding.md)
             .padding(.vertical, Padding.xs2)
             .background(
-                badgeText == "KUDOS" ? Color.accentDefault : Color.bgSurface
+                isKudos ? Color.accentDefault : Color.bgSurface
             )
             .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
             .multilineTextAlignment(.center)
@@ -108,7 +112,7 @@ struct ModalFeedbackDetails: View {
         userInitials: "MI",
         timeAgo: "2 hours ago",
         message: "Great job fixing the retry bug — you saved our sprint. The way you traced it back to the exponential backoff config and added the jitter was exactly right, and documenting it in the runbook means nobody hits this again.",
-        badgeText: "KUDOS",
+        kind: .kudos,
         typeOfCard: "Received"
     )
 }

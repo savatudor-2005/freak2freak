@@ -20,7 +20,7 @@ struct NewFeedbackRequest: Encodable {
     let message: String
 }
 
-enum FeedbackKind: String, Encodable, Sendable {
+enum FeedbackKind: String, Codable, Sendable  {
     case kudos = "kudos"
     case grow = "grow"
 
