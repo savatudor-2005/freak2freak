@@ -20,6 +20,13 @@ final class LoginViewModel {
         !email.isEmpty && !password.isEmpty && !isLoading
     }
 
+    func reset() {
+        email = ""
+        password = ""
+        errorMessage = nil
+        didAuthenticate = false
+    }
+
     func logIn() async {
         errorMessage = nil
         isLoading = true

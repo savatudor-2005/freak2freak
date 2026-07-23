@@ -4,6 +4,7 @@ struct LoginView: View {
     @Environment(Router.self) private var router
 
     @State private var viewModel = LoginViewModel()
+    @State private var isPasswordRevealed = false
 
     let titleApp: String = "freak\n2freak"
     let titleDescription: String = "Feedback, not evaluations.\nFrom one freak to another."
@@ -22,6 +23,10 @@ struct LoginView: View {
             titleComponents
 
             loginFields
+        }
+        .onAppear {
+            viewModel.reset()
+            isPasswordRevealed = false
         }
     }
 
@@ -78,7 +83,11 @@ struct LoginView: View {
             )
             .padding(.horizontal, Padding.xxl)
 
-            CustomSecureField(password: $viewModel.password, hasError: hasError)
+            CustomSecureField(
+                password: $viewModel.password,
+                isSecure: $isPasswordRevealed,
+                hasError: hasError
+            )
                 .padding(.top, Padding.md)
                 .padding(.horizontal, Padding.xxl)
 

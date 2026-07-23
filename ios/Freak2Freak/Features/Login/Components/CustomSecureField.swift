@@ -2,8 +2,8 @@ import SwiftUI
 
 struct CustomSecureField: View {
     @Binding var password: String
+    @Binding var isSecure: Bool
     var hasError: Bool = false
-    @State private var isSecure: Bool = false
 
     var body: some View {
         HStack {
@@ -55,8 +55,8 @@ struct CustomSecureField: View {
 
 #Preview {
     VStack(spacing: 20) {
-        CustomSecureField(password: .constant(""))
-        CustomSecureField(password: .constant(""), hasError: true)
+        CustomSecureField(password: .constant(""), isSecure: .constant(false))
+        CustomSecureField(password: .constant(""), isSecure: .constant(false), hasError: true)
     }
     .padding()
 }
