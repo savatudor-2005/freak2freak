@@ -12,8 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +28,7 @@ import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,19 +40,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.freak2freak.data.fake.mockGivenFeedback
-import com.freak2freak.data.fake.mockReceivedFeedback
-import com.freak2freak.data.fake.mockUser
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.freak2freak.domain.model.Feedback
+import com.freak2freak.domain.model.FeedbackDirection
 import com.freak2freak.domain.model.User
 import com.freak2freak.ui.components.Avatar
 import com.freak2freak.ui.components.CategoryTag
 import com.freak2freak.ui.components.FeedbackDetailsContent
+import com.freak2freak.ui.components.LoadingSpinner
 import com.freak2freak.ui.navigation.HomeTab
 import com.freak2freak.ui.theme.FreakTheme
 import com.freak2freak.ui.theme.accentDefault
 import com.freak2freak.ui.theme.bgSurface
 import com.freak2freak.ui.theme.cardShape
+import com.freak2freak.ui.theme.destructive
 import com.freak2freak.ui.theme.pillShape
 import com.freak2freak.ui.theme.scrim
 import com.freak2freak.ui.theme.sheetShape
@@ -60,6 +65,7 @@ import com.freak2freak.ui.theme.spaceXs
 import com.freak2freak.ui.theme.textMuted
 import com.freak2freak.ui.theme.textPrimary
 import com.freak2freak.ui.theme.textSecondary
+import com.freak2freak.util.toRelativeTimeString
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -68,11 +74,10 @@ import java.util.Locale
 @Composable
 fun HomeScreen(
     initialTab: HomeTab = HomeTab.RECEIVED,
-    onNavigateToProfile: () -> Unit = {}
+    onNavigateToProfile: () -> Unit = {},
+    viewModel: HomeViewModel = viewModel(),
 ) {
-    val currentUser = mockUser
-    val receivedFeedback = mockReceivedFeedback
-    val givenFeedback = mockGivenFeedback
+    val uiState = viewModel.uiState
 
     var selectedTab by remember { mutableStateOf(initialTab) }
     var selectedFeedback by remember { mutableStateOf<Feedback?>(null) }
@@ -91,15 +96,24 @@ fun HomeScreen(
         ) {
             Spacer(modifier = Modifier.height(spaceXl))
 
-            // Top Section: date + greeting + avatar
-            TopSection(
-                user = currentUser,
-                onNavigateToProfile = onNavigateToProfile
-            )
+            uiState.error?.let { errorMessage ->
+                Text(
+                    text = errorMessage,
+                    style = FreakTheme.textStyles.bodyMedium,
+                    color = destructive,
+                    modifier = Modifier.padding(bottom = spaceSm)
+                )
+            }
 
-            Spacer(modifier = Modifier.height(spaceXl))
+            uiState.user?.let { currentUser ->
+                TopSection(
+                    user = currentUser,
+                    onNavigateToProfile = onNavigateToProfile
+                )
 
-            // Tab Row
+                Spacer(modifier = Modifier.height(spaceXl))
+            }
+
             FeedbackTabRow(
                 tabs = tabs,
                 selectedIndex = selectedTab.ordinal,
@@ -108,23 +122,47 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(spaceLg))
 
-            // Feedback List
-            val items = if (selectedTab == HomeTab.RECEIVED) receivedFeedback else givenFeedback
+            val isReceivedTab = selectedTab == HomeTab.RECEIVED
+            val items = if (isReceivedTab) uiState.receivedFeedback else uiState.givenFeedback
+            val isPaginating = if (isReceivedTab) uiState.isPaginatingReceived else uiState.isPaginatingGiven
 
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(spaceMd),
-            ) {
-                items(items, key = { it.id }) { feedback ->
-                    FeedbackCard(
-                        feedback = feedback,
-                        onCardClick = { selectedFeedback = feedback },
-                        onNavigateToProfile = onNavigateToProfile,
-                    )
+            if (uiState.isLoading) {
+                LoadingSpinner(modifier = Modifier.fillMaxSize())
+            } else {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(spaceMd),
+                ) {
+                    itemsIndexed(items, key = { _, feedback -> feedback.id }) { index, feedback ->
+                        if (index >= items.size - 1) {
+                            LaunchedEffect(items.size) {
+                                viewModel.loadMoreFeedback(
+                                    if (isReceivedTab) FeedbackDirection.RECEIVED else FeedbackDirection.GIVEN
+                                )
+                            }
+                        }
+
+                        FeedbackCard(
+                            feedback = feedback,
+                            isReceivedTab = isReceivedTab,
+                            onCardClick = { selectedFeedback = feedback },
+                            onNavigateToProfile = onNavigateToProfile,
+                        )
+                    }
+
+                    if (isPaginating) {
+                        item {
+                            LoadingSpinner(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(spaceMd),
+                                size = 24.dp,
+                            )
+                        }
+                    }
                 }
             }
         }
 
-        // Feedback Details Bottom Sheet
         selectedFeedback?.let { feedback ->
 
             ModalBottomSheet(
@@ -137,7 +175,6 @@ fun HomeScreen(
             ) {
                 Spacer(modifier = Modifier.height(spaceLg))
 
-                // Drag handle
                 Box(
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
@@ -243,6 +280,7 @@ private fun FeedbackTabRow(
 @Composable
 private fun FeedbackCard(
     feedback: Feedback,
+    isReceivedTab: Boolean,
     onCardClick: () -> Unit = {},
     onNavigateToProfile: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -250,6 +288,7 @@ private fun FeedbackCard(
     val expandedMaxLines = 4
     var isExpanded by remember { mutableStateOf(false) }
     var hasOverflow by remember { mutableStateOf(false) }
+    val displayUser = if (isReceivedTab) feedback.author else feedback.recipient
 
     Column(
         modifier = modifier
@@ -264,8 +303,8 @@ private fun FeedbackCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Avatar(
-                initials = feedback.author.initials,
-                avatarColor = feedback.author.avatarColor,
+                initials = displayUser.initials,
+                avatarColor = displayUser.avatarColor,
                 size = 40.dp,
                 onClick = onNavigateToProfile,
             )
@@ -277,12 +316,12 @@ private fun FeedbackCard(
                 verticalArrangement = Arrangement.spacedBy(spaceXs)
             ) {
                 Text(
-                    text = feedback.author.fullName.split(" ").first(),
+                    text = displayUser.fullName,
                     style = FreakTheme.textStyles.labelSemibold,
                     color = textPrimary,
                 )
                 Text(
-                    text = feedback.createdAt,
+                    text = feedback.createdAt.toRelativeTimeString(),
                     style = FreakTheme.textStyles.bodyMedium,
                     color = textSecondary,
                 )

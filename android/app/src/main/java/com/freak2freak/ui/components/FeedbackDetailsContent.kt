@@ -23,6 +23,7 @@ import com.freak2freak.ui.theme.spaceXs
 import com.freak2freak.ui.theme.textMuted
 import com.freak2freak.ui.theme.textPrimary
 import com.freak2freak.ui.theme.textSecondary
+import com.freak2freak.util.toRelativeTimeString
 
 @Composable
 fun FeedbackDetailsContent(
@@ -31,6 +32,8 @@ fun FeedbackDetailsContent(
     modifier: Modifier = Modifier,
     onNavigateToProfile: () -> Unit = {},
 ) {
+    val displayUser = if (isReceivedTab) feedback.author else feedback.recipient
+
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -43,8 +46,8 @@ fun FeedbackDetailsContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Avatar(
-                initials = feedback.author.initials,
-                avatarColor = feedback.author.avatarColor,
+                initials = displayUser.initials,
+                avatarColor = displayUser.avatarColor,
                 size = 48.dp,
             )
 
@@ -55,12 +58,12 @@ fun FeedbackDetailsContent(
                 verticalArrangement = Arrangement.spacedBy(spaceXs),
             ) {
                 Text(
-                    text = feedback.author.fullName.split(" ").first(),
+                    text = displayUser.fullName,
                     style = FreakTheme.textStyles.labelSemibold,
                     color = textPrimary,
                 )
                 Text(
-                    text = "${feedback.createdAt} · ${if (isReceivedTab) "Received" else "Given"}",
+                    text = "${feedback.createdAt.toRelativeTimeString()} · ${if (isReceivedTab) "Received" else "Given"}",
                     style = FreakTheme.textStyles.bodyMedium,
                     color = textSecondary,
                 )

@@ -8,6 +8,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.freak2freak.FreakApp
 import com.freak2freak.data.repository.AuthRepository
+import com.freak2freak.widget.ProfileStatsWidget
+import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.launch
 
 data class LoginUiState(
@@ -30,10 +32,11 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             uiState = uiState.copy(isLoading = true, error = null)
             val result = authRepository.login(email, password)
-            uiState = if (result.isSuccess) {
-                uiState.copy(isLoading = false, isLoggedIn = true)
+            if (result.isSuccess) {
+                ProfileStatsWidget().updateAll(getApplication())
+                uiState = uiState.copy(isLoading = false, isLoggedIn = true)
             } else {
-                uiState.copy(
+                uiState = uiState.copy(
                     isLoading = false,
                     error = result.exceptionOrNull()?.message ?: "Login failed",
                 )
