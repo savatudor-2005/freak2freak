@@ -1,5 +1,8 @@
 package com.freak2freak.ui.screens
 
+import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -9,8 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.foundation.background
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,14 +24,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.freak2freak.R
 import com.freak2freak.domain.model.User
-import com.freak2freak.data.fake.mockTeamMembers
 import com.freak2freak.ui.components.FreakBottomSheet
 import com.freak2freak.ui.components.FreakButton
 import com.freak2freak.ui.components.FreakRow
@@ -45,19 +47,41 @@ import com.freak2freak.ui.theme.textPrimary
 fun PickAFreakScreen(
     onFeedbackSent: () -> Unit
 ) {
+    val viewModel: PickAFreakViewModel = viewModel()
+    val uiState = viewModel.uiState
+
+    val allUsers = uiState.allUsers
+
     var query by remember { mutableStateOf("") }
     var selectedMember by remember { mutableStateOf<User?>(null) }
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val listState = rememberLazyListState()
-
+    val context = LocalContext.current
     var showBottomSheet by remember { mutableStateOf(false) }
 
-    val filteredMembers = remember(query) {
+    LaunchedEffect(uiState.feedbackSentSuccessfully) {
+        if (uiState.feedbackSentSuccessfully) {
+            Toast.makeText(context, "Feedback sent successfully", Toast.LENGTH_SHORT).show()
+            showBottomSheet = false
+            selectedMember = null
+            onFeedbackSent()
+
+            viewModel.resetFeedbackState()
+        }
+    }
+
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let { eroare ->
+            Toast.makeText(context, "Eroare server: $eroare", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    val filteredMembers = remember(query, allUsers) {
         if (query.isBlank()) {
-            mockTeamMembers
+            allUsers
         } else {
-            mockTeamMembers.filter { it.fullName.contains(query, ignoreCase = true) }
+            allUsers.filter { it.fullName.contains(query, ignoreCase = true) }
         }
     }
 
@@ -97,7 +121,7 @@ fun PickAFreakScreen(
             Spacer(modifier = Modifier.height(spaceXl))
 
             val headerText = if (query.isBlank()) {
-                stringResource(R.string.blank_pickafreak_query_text, mockTeamMembers.size)
+                stringResource(R.string.blank_pickafreak_query_text, allUsers.size)
             } else {
                 stringResource(R.string.pickafreak_query_results_text, filteredMembers.size)
             }
@@ -119,10 +143,10 @@ fun PickAFreakScreen(
                         user = user,
                         isSelected = user.id == selectedMember?.id,
                         onClick = {
-                            if (selectedMember?.id == user.id) {
-                                selectedMember = null
+                            selectedMember = if (selectedMember?.id == user.id) {
+                                null
                             } else {
-                                selectedMember = user
+                                user
                             }
                             focusManager.clearFocus()
                         },
@@ -145,12 +169,16 @@ fun PickAFreakScreen(
                 }
             }
         }
-        FreakBottomSheet(
-            user = selectedMember ?: mockTeamMembers.first(),
-            isVisible = showBottomSheet,
-            onDismiss = { showBottomSheet = false },
-            onFeedbackSent = onFeedbackSent
-        )
+        selectedMember?.let { member ->
+            FreakBottomSheet(
+                user = member,
+                isVisible = showBottomSheet,
+                onDismiss = { showBottomSheet = false },
+                onSendFeedback = { feedbackType, textMessage ->
+                    viewModel.sendFeedback(member.id, feedbackType, textMessage)
+                }
+            )
+        }
     }
 }
 

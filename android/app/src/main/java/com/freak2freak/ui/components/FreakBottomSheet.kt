@@ -1,6 +1,5 @@
 package com.freak2freak.ui.components
 
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -30,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
@@ -55,15 +53,13 @@ fun FreakBottomSheet(
     user: User,
     isVisible: Boolean,
     onDismiss: () -> Unit,
-    onFeedbackSent: () -> Unit = {}
+    onSendFeedback: (FeedbackType, String) -> Unit
 ) {
     var message by remember { mutableStateOf("") }
     val maxChars = 1000
     var selectedType by remember { mutableStateOf(FeedbackType.KUDOS) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
-    val context = LocalContext.current
 
 
     if (isVisible) {
@@ -201,14 +197,14 @@ fun FreakBottomSheet(
                 FreakButton(
                     text = stringResource(R.string.send_it_bottom_sheet),
                     onClick = {
-                        Toast.makeText(context, "Feedback sent successfully",Toast.LENGTH_SHORT).show()
+                        onSendFeedback(selectedType, message)
 
                         onDismiss()
-                        onFeedbackSent()
                     },
                     modifier = Modifier.fillMaxWidth(),
                     icon = ImageVector.vectorResource(id = R.drawable.kudosicon)
                 )
+
             }
         }
     }
