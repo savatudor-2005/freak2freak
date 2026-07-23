@@ -34,3 +34,11 @@ struct FeedbackDTO: Decodable, Sendable {
     let message: String
     let createdAt: Date
 }
+
+
+extension User {
+    var firstName: String {
+        let trimmedName = fullName.trimmingCharacters(in: .whitespaces)
+        return trimmedName.split(separator: " ").first.map(String.init) ?? trimmedName
+    }
+}

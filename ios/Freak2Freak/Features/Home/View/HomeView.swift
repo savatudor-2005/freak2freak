@@ -17,8 +17,9 @@ struct HomeView: View {
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                HeaderProfileView(userName: viewModel.user?.fullName ?? "",
-                                  userInitials: viewModel.user?.initials ?? ""
+                HeaderProfileView(
+                    userName: viewModel.user?.firstName ?? "",
+                    userInitials: viewModel.user?.initials ?? ""
                 )
                     .padding(.top, Padding.sm2)
 
