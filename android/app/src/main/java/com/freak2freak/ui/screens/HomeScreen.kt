@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -172,26 +173,32 @@ fun HomeScreen(
                 shape = sheetShape,
                 dragHandle = null,
             ) {
-                Spacer(modifier = Modifier.height(spaceLg))
-
-                Box(
+                Column(
                     modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .width(32.dp)
-                        .height(4.dp)
-                        .background(
-                            color = textMuted.copy(alpha = 0.4f),
-                            shape = pillShape,
-                        ),
-                )
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.66f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Spacer(modifier = Modifier.height(spaceLg))
 
-                Spacer(modifier = Modifier.height(spaceLg))
+                    Box(
+                        modifier = Modifier
+                            .width(32.dp)
+                            .height(4.dp)
+                            .background(
+                                color = textMuted.copy(alpha = 0.4f),
+                                shape = pillShape,
+                            ),
+                    )
 
-                FeedbackDetailsContent(
-                    feedback = feedback,
-                    isReceivedTab = selectedTab == HomeTab.RECEIVED,
-                    onNavigateToProfile = onNavigateToProfile,
-                )
+                    Spacer(modifier = Modifier.height(spaceLg))
+
+                    FeedbackDetailsContent(
+                        feedback = feedback,
+                        isReceivedTab = selectedTab == HomeTab.RECEIVED,
+                        onNavigateToProfile = onNavigateToProfile,
+                    )
+                }
             }
         }
 
