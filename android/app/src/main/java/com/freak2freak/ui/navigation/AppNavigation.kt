@@ -72,7 +72,11 @@ fun AppNavigation() {
                 }
                 composable<Routes.Login> {
                     LoginScreen(
-                        onLoginClick = { navController.navigate(Routes.Home()) }
+                        onLoginClick = {
+                            navController.navigate(Routes.Home()) {
+                                popUpTo(Routes.Login) { inclusive = true }
+                            }
+                        }
                     )
                 }
                 composable<Routes.Home> { backStackEntry ->
