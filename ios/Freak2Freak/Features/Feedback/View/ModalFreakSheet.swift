@@ -23,17 +23,19 @@ struct ModalFreakSheet: View {
                 )
                 .transition(.move(edge: .trailing).combined(with: .opacity))
             } else {
-                VStack(alignment: .leading) {
+                VStack(alignment: .leading, spacing: Padding.none) {
                     title
+                        .padding(.leading, Padding.xl2)
 
-                    VStack {
-                        searchBar
-                    }
-                    .background(.bgSurface)
-                    .cornerRadius(Radius.card)
-                    .padding(.horizontal, Padding.xl)
+                    searchBar
+                        .background(.bgSurface)
+                        .cornerRadius(Radius.card)
+                        .padding(.top, Padding.md)
+                        .padding(.horizontal, Padding.xl2)
 
                     freakScroll
+                        .padding(.top, Padding.lg)
+                        .padding(.horizontal, Padding.xl2)
 
                     ZStack(alignment: .bottom) {
                         ScrollViewReader { proxy in
@@ -51,7 +53,7 @@ struct ModalFreakSheet: View {
                                     )
                             } else {
                                 ScrollView {
-                                    VStack {
+                                    VStack(spacing: Padding.sm) {
                                         ForEach(
                                             viewModel.filteredFreaks,
                                             id: \.id
@@ -78,6 +80,7 @@ struct ModalFreakSheet: View {
                                             }
                                         }
                                     }
+                                    .padding(.top, Padding.md)
                                     .padding(
                                         .bottom,
                                         viewModel.selectedFreak == nil
@@ -99,9 +102,8 @@ struct ModalFreakSheet: View {
                             .padding(.bottom, Padding.xxxl)
                         }
                     }
+                    .padding(.horizontal, Padding.xl2)
                 }
-                .padding(.horizontal, Padding.xl2)
-                Spacer()
             }
         }
         .presentationDetents(
@@ -118,44 +120,40 @@ struct ModalFreakSheet: View {
         Text("Pick a freak")
             .font(Font.system(size: 30)).fontWeight(.bold)
             .foregroundStyle(Color.textPrimary)
-            .padding(.leading, Padding.lg2)
-            .padding(.bottom, Padding.md)
             .padding(.top, Padding.lg2)
     }
 
     private var searchBar: some View {
-        TextField(
-            "",
-            text: $viewModel.searchText,
-            prompt: Text("Search by name or team").foregroundStyle(
-                Color.textMuted
-            )
-        )
-        .safeAreaInset(edge: .leading) {
+        HStack(spacing: Padding.sm) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(Color.textMuted)
+
+            TextField(
+                "",
+                text: $viewModel.searchText,
+                prompt: Text("Search by name or team").foregroundStyle(
+                    Color.textMuted
+                )
+            )
+            .foregroundStyle(Color.textPrimary)
         }
-        .foregroundStyle(Color.textPrimary)
-        .frame(height: 50)
-        .padding(.leading, Padding.xl)
+        .padding(.horizontal, Padding.md)
+        .frame(height: 54)
+        .frame(maxWidth: .infinity)
     }
 
     private var freakScroll: some View {
-        VStack {
-            HStack {
-                Text("ALL FREAKS")
-                    .font(.inter(.semibold, 12))
+        HStack {
+            Text("ALL FREAKS")
+                .font(.inter(.semibold, 12))
 
-                Image(systemName: "circle.fill")
-                    .font(.system(size: 3))
+            Image(systemName: "circle.fill")
+                .font(.system(size: 3))
 
-                Text("\(viewModel.filteredFreaks.count)")
-                    .font(.inter(.semibold, 12))
-            }
-            .foregroundStyle(Color.textMuted)
-            .padding(.leading, Padding.xl2)
-            .padding(.top, Padding.xl2)
+            Text("\(viewModel.filteredFreaks.count)")
+                .font(.inter(.semibold, 12))
         }
+        .foregroundStyle(Color.textMuted)
     }
 }
 
