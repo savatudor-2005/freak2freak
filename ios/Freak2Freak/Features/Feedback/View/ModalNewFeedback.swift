@@ -19,7 +19,7 @@ struct ModalNewFeedback: View {
 
             Spacer()
 
-            PrimaryButton(label: "Send It", systemImage: "bolt", action: onSend)
+            PrimaryButton(label: "Send It", systemImage: viewModel.type.iconName, action: onSend)
                 .disabled(!viewModel.canSend)
                 .opacity(viewModel.canSend ? 1 : 0.6)
                 .overlay {

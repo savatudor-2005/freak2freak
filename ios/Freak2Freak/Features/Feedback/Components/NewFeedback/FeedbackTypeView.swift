@@ -24,7 +24,7 @@ struct FeedbackTypeView: View {
             }
         }) {
             HStack {
-                Image(systemName: kind == .kudos ? "bolt" : "leaf")
+                Image(systemName: kind.iconName)
                     .fontWeight(isSelected ? .semibold : .regular)
                     .foregroundColor(Color.textPrimary)
 
