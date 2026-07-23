@@ -26,8 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
@@ -76,8 +74,8 @@ fun PickAFreakScreen(
     }
 
     LaunchedEffect(uiState.error) {
-        uiState.error?.let { eroare ->
-            Toast.makeText(context, "Eroare server: $eroare", Toast.LENGTH_LONG).show()
+        uiState.error?.let { error ->
+            Toast.makeText(context, error, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -148,7 +146,9 @@ fun PickAFreakScreen(
 
             LazyColumn(
                 state = listState,
-                modifier = Modifier.weight(1f).fillMaxWidth()
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
             ) {
                 items(filteredMembers) { user ->
                     FreakRow(
