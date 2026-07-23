@@ -8,12 +8,9 @@ struct ModalFeedbackDetails: View {
     let kind: FeedbackKind
     let typeOfCard: String
 
-    let padding: CGFloat = 28
+    let frameWidth: CGFloat = 50
+    let frameHeight: CGFloat = 50
     let dividerHeight: CGFloat = 1
-
-    private var isKudos: Bool {
-        kind == .kudos
-    }
 
     var body: some View {
         ZStack {
@@ -27,7 +24,7 @@ struct ModalFeedbackDetails: View {
 
                     Spacer()
 
-                    feedbackBadge
+                    FeedbackBadge(kind)
                 }
                 .padding(.horizontal, Padding.lg2)
                 .padding(.top, Padding.xxxl2)
@@ -68,21 +65,6 @@ struct ModalFeedbackDetails: View {
                     .foregroundColor(Color.textMuted)
             }
         }
-    }
-
-    private var feedbackBadge: some View {
-        Text(kind.displayName.uppercased())
-            .font(.interLabel)
-            .foregroundColor(
-                isKudos ? .textPrimary : .textSecondary
-            )
-            .padding(.horizontal, Padding.md)
-            .padding(.vertical, Padding.xs2)
-            .background(
-                isKudos ? Color.accentDefault : Color.bgSurface
-            )
-            .clipShape(RoundedRectangle(cornerRadius: Radius.avatar))
-            .multilineTextAlignment(.center)
     }
 
     private var feedbackBody: some View {

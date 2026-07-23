@@ -41,7 +41,6 @@ struct HomeView: View {
                                 ),
                                 message: item.message,
                                 kind: item.type,
-                                typeOfCard: selectedFilter.rawValue.capitalized,
                                 onReadMore: { openDetails(for: item) }
                             )
                             .onTapGesture { openDetails(for: item) }

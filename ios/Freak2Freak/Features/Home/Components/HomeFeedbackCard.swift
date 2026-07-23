@@ -6,12 +6,7 @@ struct HomeFeedbackCard: View {
     let timeAgo: String
     let message: String
     let kind: FeedbackKind
-    let typeOfCard: String
     var onReadMore: () -> Void = {}
-
-    private var isKudos: Bool {
-        kind == .kudos
-    }
 
     private var isTruncated: Bool {
         message.count > 85
@@ -26,7 +21,7 @@ struct HomeFeedbackCard: View {
 
                 Spacer()
 
-                feedbackBadge
+                FeedbackBadge(kind)
             }
 
             messageBody
@@ -75,17 +70,6 @@ struct HomeFeedbackCard: View {
         }
     }
 
-    private var feedbackBadge: some View {
-        Text(kind.displayName.uppercased())
-            .font(.system(size: 12, weight: .semibold))
-            .kerning(0.5)
-            .foregroundColor(isKudos ? .textPrimary : .textSecondary)
-            .padding(.horizontal, Padding.md)
-            .padding(.vertical, Padding.xs2)
-            .background(isKudos ? Color.accentDefault : Color.bgBadge)
-            .clipShape(Capsule())
-    }
-
     private var messageBody: some View {
         Text(message)
             .font(.system(size: 15))
@@ -122,8 +106,7 @@ struct HomeFeedbackCard: View {
             timeAgo: "2 hours ago",
             message:
                 "Great job fixing the retry bug — you saved our sprint. The way you traced it back to the exponential backoff config and added the jitter was exactly right.",
-            kind: .kudos,
-            typeOfCard: "Received"
+            kind: .kudos
         )
 
         HomeFeedbackCard(
@@ -131,8 +114,7 @@ struct HomeFeedbackCard: View {
             userInitials: "RD",
             timeAgo: "Yesterday",
             message: "Try to speak up earlier when the client scope changes.",
-            kind: .grow,
-            typeOfCard: "Given"
+            kind: .grow
         )
     }
     .frame(maxHeight: .infinity)
