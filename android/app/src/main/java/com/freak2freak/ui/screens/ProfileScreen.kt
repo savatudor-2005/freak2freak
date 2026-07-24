@@ -52,7 +52,7 @@ fun ProfileScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(bgBase)
-            .padding(spaceXl)
+            .padding(horizontal = spaceXl),
     ) {
         uiState.error?.let { errorMessage ->
             Text(
@@ -84,9 +84,9 @@ fun ProfileScreen(
                         size = 72.dp,
                         modifier = Modifier.rotate(4f)
                     )
-                    
+
                     Spacer(modifier = Modifier.width(spaceLg))
-                    
+
                     Column {
                         Text(
                             text = user.fullName,
@@ -105,7 +105,7 @@ fun ProfileScreen(
                         )
                     }
                 }
-                
+
                 Spacer(modifier = Modifier.height(spaceXl))
 
                 Row(
@@ -133,9 +133,9 @@ fun ProfileScreen(
                 }
             }
         }
-        
+
         Spacer(modifier = Modifier.weight(1f))
-        
+
         LogOutButton(onClick = viewModel::logout)
     }
 }

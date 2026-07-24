@@ -29,9 +29,7 @@ fun AppNavigation() {
     val currentDestination = navBackStackEntry?.destination
 
     val showBottomBar = currentDestination?.hasRoute<Routes.Login>() != true &&
-            currentDestination?.hasRoute<Routes.FakeSplashScreen>() != true &&
-            currentDestination?.hasRoute<Routes.PickAFreak>() != true
-
+            currentDestination?.hasRoute<Routes.FakeSplashScreen>() != true
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -45,7 +43,7 @@ fun AppNavigation() {
                         currentDestination = currentDestination,
                         onItemSelected = { item ->
                             navController.navigate(item.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
+                                popUpTo<Routes.Home> {
                                     saveState = true
                                 }
                                 launchSingleTop = true

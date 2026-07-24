@@ -2,6 +2,7 @@ package com.freak2freak.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
@@ -38,7 +40,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -70,6 +75,7 @@ fun LoginScreen(onLoginClick: () -> Unit) {
     var passwordHidden by rememberSaveable { mutableStateOf(true) }
     var isError by rememberSaveable { mutableStateOf(false) }
     val scrollState = rememberScrollState()
+    val focusManager = LocalFocusManager.current
 
     LaunchedEffect(uiState.isLoggedIn) {
         if (uiState.isLoggedIn) onLoginClick()
@@ -79,12 +85,21 @@ fun LoginScreen(onLoginClick: () -> Unit) {
         if (uiState.error != null) isError = true
     }
 
-    Column (
+    LaunchedEffect(emailState.text, passwordState.text) {
+        isError = false
+    }
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(bgBase)
+            .imePadding()
             .verticalScroll(scrollState)
-            .imePadding(),
+            .pointerInput(Unit) {
+                detectTapGestures(onTap = {
+                    focusManager.clearFocus()
+                })
+            },
 
         verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.Start
@@ -111,6 +126,11 @@ fun LoginScreen(onLoginClick: () -> Unit) {
                 shape = cardShape,
                 state = emailState,
                 label = { Text("Enter your email") },
+                lineLimits = TextFieldLineLimits.SingleLine,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Email,
+                    imeAction = ImeAction.Next
+                ),
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = bgSurface,
                     unfocusedContainerColor = bgSurface,
@@ -145,11 +165,28 @@ fun LoginScreen(onLoginClick: () -> Unit) {
                 keyboardOptions = KeyboardOptions(
                     autoCorrectEnabled = false,
                     keyboardType = if (passwordHidden) KeyboardType.Password else KeyboardType.Text,
+                    imeAction = ImeAction.Done
                 ),
+                onKeyboardAction = {
+                    //focusManager.clearFocus()
+                    if (emailState.text.isEmpty() || passwordState.text.isEmpty()) {
+                        isError = true
+                    } else {
+                        isError = false
+                        viewModel.login(
+                            email = emailState.text.toString(),
+                            password = passwordState.text.toString(),
+                        )
+                    }
+                },
                 textObfuscationMode = if (passwordHidden) TextObfuscationMode.RevealLastTyped
                 else TextObfuscationMode.Visible,
                 trailingIcon = {
-                    IconButton(onClick = { passwordHidden = !passwordHidden }) {
+                    IconButton(onClick = {
+                        passwordHidden = !passwordHidden
+                        focusManager.clearFocus()
+
+                    }) {
                         val visibilityIcon =
                             if (passwordHidden) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
                         Icon(imageVector = visibilityIcon, contentDescription = null)

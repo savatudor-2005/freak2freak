@@ -109,7 +109,7 @@ fun PickAFreakScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(color = bgBase)
-                .padding(spaceXl)
+                .padding(horizontal = spaceXl)
         ) {
             Spacer(modifier = Modifier.height(spaceXl))
 
